@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RobotDockingStation</AssemblyName>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(ONI_MANAGED)</ManagedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Translations/*.json" LogicalName="RDS.Translations.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Icons/skill_*.rgba" LogicalName="RDS.Icons.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Icons/stat_*.rgba" LogicalName="RDS.Icons.%(Filename)%(Extension)" />
+    <PackageReference Include="PLib" Version="4.26.0" PrivateAssets="all" />
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.48" PrivateAssets="all" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(ManagedDir)/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(ManagedDir)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(ManagedDir)/Unity.TextMeshPro.dll" Private="false" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(ManagedDir)/Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="FMODUnity" HintPath="$(ManagedDir)/FMODUnity.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(ManagedDir)/0Harmony.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(ManagedDir)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(ManagedDir)/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(ManagedDir)/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+</Project>

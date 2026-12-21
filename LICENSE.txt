@@ -1,0 +1,82 @@
+ROBOT DOCKING STATION (RDS) — PROJECT TERMS / TERMOS DO PROJETO
+Copyright 2026 DOUGLASDFS, to the extent of rights held.
+Version 1.0 of the project terms, 20 December 2026.
+
+ENGLISH
+
+1. Scope. These terms apply only to RDS material for which DOUGLASDFS holds
+the relevant rights. They do not claim ownership of Oxygen Not Included,
+its content, PLib, or any other third-party material. Third-party rights and
+licenses remain unaffected; see THIRD_PARTY_NOTICES.txt.
+
+2. Permission. Users may download and install authorized copies of RDS,
+play with the mod, keep private backups, and make private local adjustments
+for personal, non-commercial use, subject to applicable game/platform
+terms. Sharing links to the official distribution is welcome.
+
+3. Reserved rights. Public redistribution, republication, or distribution
+of modified copies of the RDS package, code or original artwork, in whole or
+in part, requires prior permission from DOUGLASDFS to the extent those
+rights are held. Commercial distribution of such RDS material is not
+authorized by these terms. Applicable legal exceptions are not restricted.
+Do not misrepresent the origin of the mod or imply endorsement.
+
+4. Community translations. RDS translation templates and standalone JSON
+translations have a separate express permission described in
+TRANSLATION_LICENSE.txt. This exception allows community translation
+and sharing without requesting prior approval for each translation.
+It does not authorize distribution of the full RDS mod.
+
+5. Contributions and compatibility. Independently created translations,
+compatibility tools and integrations are welcome. No transfer of rights
+in contributors' own work is implied. Request permission before including
+or redistributing protected RDS material outside the permissions above.
+
+6. Platform and third parties. These terms do not override applicable
+Steam Workshop or game terms, mandatory law, independently licensed
+components, or separate authorizations. RDS is an independent mod, not
+an official Klei or Valve product.
+
+7. No warranty. The mod is provided as available, without guarantees of
+compatibility or fitness. Keep save backups. Nothing in these terms
+excludes rights or remedies that cannot lawfully be excluded.
+
+PORTUGUÊS (BRASIL)
+
+1. Escopo. Estes termos se aplicam exclusivamente ao material do RDS
+sobre o qual DOUGLASDFS detém os direitos pertinentes. Não reivindicam
+direitos sobre Oxygen Not Included, seu conteúdo, PLib ou outros
+materiais de terceiros. Direitos e licenças de terceiros são preservados;
+consulte THIRD_PARTY_NOTICES.txt.
+
+2. Permissão. O usuário pode baixar e instalar cópias autorizadas do RDS,
+jogar com o mod, manter backups privados e fazer ajustes locais privados
+para uso pessoal e não comercial, respeitados os termos do jogo e da
+plataforma. Compartilhar links da distribuição oficial é bem-vindo.
+
+3. Direitos reservados. Redistribuir, republicar ou distribuir versões
+modificadas do pacote RDS, código ou arte original, no todo ou em parte,
+exige autorização prévia de DOUGLASDFS na medida dos direitos que detém.
+A distribuição comercial desse material do RDS não é autorizada por
+estes termos. Exceções legais aplicáveis não são restringidas. Não
+atribua falsamente a origem do mod nem sugira endosso.
+
+4. Traduções comunitárias. Os modelos de tradução do RDS e traduções JSON
+independentes têm permissão expressa separada em TRANSLATION_LICENSE.txt.
+Essa exceção permite traduzir e compartilhar sem pedir autorização prévia
+para cada tradução. Não autoriza a distribuição do mod completo.
+
+5. Contribuições e compatibilidade. Traduções, ferramentas de compatibilidade
+e integrações criadas independentemente são bem-vindas. Não há cessão
+implícita dos direitos sobre o trabalho dos colaboradores. Solicite
+autorização antes de incorporar ou redistribuir material protegido do RDS
+fora das permissões acima.
+
+6. Plataforma e terceiros. Estes termos não prevalecem sobre condições
+aplicáveis do Steam Workshop ou do jogo, normas legais obrigatórias,
+componentes licenciados separadamente ou autorizações específicas.
+O RDS é um mod independente, não um produto oficial de Klei ou Valve.
+
+7. Sem garantias. O mod é fornecido conforme disponível, sem garantia de
+compatibilidade ou adequação. Mantenha backups dos saves. Nada aqui exclui
+direitos ou garantias que não possam ser legalmente excluídos.

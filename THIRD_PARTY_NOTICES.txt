@@ -1,0 +1,46 @@
+Robot Docking Station — Third-party notices
+
+PLib (PeterHan.PLib), version 4.26.0
+Author: Peter Han
+Copyright 2025 Peter Han
+Project: https://github.com/peterhaneve/ONIMods
+Package: https://www.nuget.org/packages/PLib/4.26.0
+Package repository commit: 2faede0016540dd5bd994558333fb1d4e95148d3
+License: MIT (https://licenses.nuget.org/MIT)
+PLib is merged into RobotDockingStation.dll at build time.
+
+MIT License
+
+Copyright (c) 2024 Peter Han
+Copyright 2025 Peter Han
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This notice applies to PLib; it does not define a license for the RDS project.
+
+Upstream license verification (2026-12-21):
+Repository commit: 2faede0016540dd5bd994558333fb1d4e95148d3
+Repository code copyright: Copyright (c) 2024 Peter Han
+NuGet package copyright: Copyright 2025 Peter Han
+Repository code license: MIT
+Repository images: CC BY-NC-SA 4.0
+The NuGet package icon.png is not included in the RDS distribution.
+No PLib image manifest resources were identified in the audited DLLs.
+
+Build tool: ILRepack.Lib.MSBuild.Task 2.0.48 (not distributed as a separate runtime library).

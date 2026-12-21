@@ -1,0 +1,55 @@
+RDS — COMMUNITY TRANSLATION PERMISSION / PERMISSÃO DE TRADUÇÃO COMUNITÁRIA
+Copyright 2026 DOUGLASDFS, to the extent of rights held.
+Version 1.0, 20 December 2026.
+
+ENGLISH
+
+For the RDS localization JSON templates and strings over which DOUGLASDFS
+holds the relevant rights, you may copy, edit, translate, adapt, use and
+share standalone translation catalogs (including edits to existing
+languages and partial catalogs) for free, without prior individual
+authorization.
+
+When sharing a catalog, identify it as a community translation for
+Robot Docking Station (RDS), credit DOUGLASDFS for the original RDS,
+retain this permission notice with the shared catalog, and identify
+the translator and changes when known. A short accompanying README is
+sufficient; no modification of the JSON schema is required.
+
+Do not include the full RDS mod, its executable, source code, artwork
+or proprietary game/third-party files merely because they are associated
+with translating RDS. This permission does not authorize sale of the
+RDS-owned catalogs or grant any rights in third-party material.
+
+Translators retain rights in their own contributions to the extent they
+hold them. Sharing a translation does not automatically transfer those
+rights or authorize incorporation into the official mod; such incorporation
+requires the relevant contributor permission. Independently written
+translations are welcome. Official inclusion is not required for users
+to install external catalogs.
+
+PORTUGUÊS (BRASIL)
+
+Para modelos JSON e textos de localização do RDS sobre os quais DOUGLASDFS
+detém os direitos pertinentes, é permitido copiar, editar, traduzir,
+adaptar, usar e compartilhar gratuitamente catálogos de tradução
+independentes (incluindo edições de idiomas existentes e catálogos
+parciais), sem autorização individual prévia.
+
+Ao compartilhar um catálogo, identifique-o como tradução comunitária para
+Robot Docking Station (RDS), credite DOUGLASDFS pelo RDS original,
+mantenha este aviso de permissão junto ao catálogo e identifique o tradutor
+e as alterações quando conhecidos. Um README curto é suficiente; não é
+necessário modificar o esquema JSON.
+
+Não inclua o mod RDS completo, executável, código-fonte, arte ou arquivos
+proprietários do jogo ou de terceiros simplesmente por estarem associados
+à tradução. Esta permissão não autoriza vender catálogos pertencentes ao
+RDS nem concede direitos sobre material de terceiros.
+
+Tradutores mantêm os direitos sobre suas contribuições na medida em que
+os detêm. Compartilhar uma tradução não transfere automaticamente esses
+direitos nem autoriza a incorporação no mod oficial; tal incorporação
+exige a permissão pertinente do colaborador. Traduções independentes são
+bem-vindas. A inclusão oficial não é necessária para instalar catálogos
+externos.
