@@ -85,7 +85,7 @@ namespace RobotDockingStation
                 allocationCounter = null;
                 UnityEngine.Debug.LogWarning("[RobotDockingStation] RDSPerf allocation counter unavailable: " + error.Message);
             }
-            UnityEngine.Debug.Log("[RobotDockingStation] RDSPerf enabled 1.0.1 interval=60s units=ms inclusive=true alloc_thread=" +
+            UnityEngine.Debug.Log("[RobotDockingStation] RDSPerf enabled 1.0.2 interval=60s units=ms inclusive=true alloc_thread=" +
                 (allocationCounter != null ? "available" : "unavailable"));
         }
 

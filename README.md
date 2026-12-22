@@ -6,7 +6,7 @@
 
 **Park. Recharge. Maintain. Upgrade. Rescue.**
 
-Oxygen Not Included — Version 1.0.1
+Oxygen Not Included — Version 1.0.2
 
 Developed by **DOUGLASDFS**
 
@@ -30,7 +30,7 @@ robot progression and specialized rescue abilities.
 - Five supported languages
 - Community translation support
 
-## What's New in Version 1.0.1
+## What's New in Version 1.0.2
 
 - Improved fleet management performance and responsiveness.
 - Automatic game pause when opening fleet management.

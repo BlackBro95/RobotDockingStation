@@ -1,0 +1,185 @@
+{
+  "bank": "rds_r4_eco_pilot",
+  "atlas": [
+    1024,
+    2048
+  ],
+  "frames": 40,
+  "animations": [
+    {
+      "name": "parked_loop",
+      "frames": 72,
+      "effects": [
+        "eco_pad_glow",
+        "eco_work_lamp_green"
+      ],
+      "fps": 24
+    },
+    {
+      "name": "charging_loop",
+      "frames": 288,
+      "effects": [
+        "eco_pad_glow",
+        "eco_work_lamp_green",
+        "eco_ring_pulse"
+      ],
+      "fps": 24
+    }
+  ],
+  "effects": [
+    {
+      "id": "eco_pad_glow",
+      "bank": "rds_r4_eco_pilot",
+      "kanim": "rds_r4_eco_pilot_kanim",
+      "symbol": "rds_r4_eco_pilot_eco_pad_glow",
+      "clips": [
+        "eco_pad_glow"
+      ],
+      "source": "R3",
+      "group": "eco",
+      "dimensions": [
+        200,
+        100
+      ],
+      "frames": 12,
+      "pivot_px": [
+        100,
+        50
+      ],
+      "anchors_px": [
+        [
+          230,
+          675
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -370,
+          -125
+        ]
+      ],
+      "settings": {
+        "x": 230,
+        "y": 675,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 8,
+        "blend": "source-over",
+        "layer": 15,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "ECO_PARKED_OR_CHARGING",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "eco_work_lamp_green",
+      "bank": "rds_r4_eco_pilot",
+      "kanim": "rds_r4_eco_pilot_kanim",
+      "symbol": "rds_r4_eco_pilot_eco_work_lamp_green",
+      "clips": [
+        "eco_work_lamp_green"
+      ],
+      "source": "LAB",
+      "group": "eco",
+      "dimensions": [
+        256,
+        224
+      ],
+      "frames": 12,
+      "pivot_px": [
+        128,
+        25
+      ],
+      "anchors_px": [
+        [
+          222,
+          350
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -378,
+          -450
+        ]
+      ],
+      "settings": {
+        "x": 222,
+        "y": 350,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 18,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Variação da work_lamp R2: geometria, suavidade, alfa e 12 frames preservados; verde inspirado em eco_ring_pulse. Ativa automaticamente com ECO estacionado ou recarregando. Ajuste a intensidade ou escala conforme preferência.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "eco_ring_pulse",
+      "bank": "rds_r4_eco_pilot",
+      "kanim": "rds_r4_eco_pilot_kanim",
+      "symbol": "rds_r4_eco_pilot_eco_ring_pulse",
+      "clips": [
+        "eco_ring_pulse"
+      ],
+      "source": "R3",
+      "group": "eco",
+      "dimensions": [
+        220,
+        90
+      ],
+      "frames": 16,
+      "pivot_px": [
+        110,
+        45
+      ],
+      "anchors_px": [
+        [
+          230,
+          650
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -370,
+          -150
+        ]
+      ],
+      "settings": {
+        "x": 230,
+        "y": 650,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "source-over",
+        "layer": 20,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "ECO_CHARGING",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    }
+  ],
+  "canvas": [
+    1200,
+    800
+  ],
+  "origin_px": [
+    600,
+    800
+  ],
+  "runtime_material": "inherit_dock_normal_alpha",
+  "note": "Pilot green lamp uses native alpha, not HTML lighter. No other R4 bank installed."
+}

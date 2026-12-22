@@ -1,0 +1,4 @@
+PASS: simultaneous finger/palm composition on map indices 49–56 (8 frames), independent source sampling.
+PASS: 12 effects / 127 pixel-exact source frames / 577 composed frames / 3250 elements.
+PASS: state loops, anchors and phase windows; transparent index zero. Calibrated by video; actual ONI alignment pending.
+Atlas 1024x2048; 8.0 MiB theoretical RGBA, not measured memory.

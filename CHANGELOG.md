@@ -1,3 +1,9 @@
+## v1.0.2 - 2026-12-22
+
+- Improved hydraulic welding arm resting position.
+- Improved animation transitions.
+- No gameplay or balance changes.
+
 # Changelog
 
 ## [1.0.1] - 2026-12-22

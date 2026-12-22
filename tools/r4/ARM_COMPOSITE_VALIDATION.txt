@@ -1,0 +1,9 @@
+PASS canonical rest 1 identical transforms
+PASS canonical battery_cartridge 571 identical transforms
+PASS canonical recovery_disassembly 547 identical transforms
+PASS canonical standby_power_cycle 450 identical transforms
+PASS composite cartridge_fx 571 frames; 89 visible FX frames; exact original arm transforms; FX boosted only at original anchors
+PASS composite repair_fx 547 frames; 144 visible FX frames; exact original arm transforms; FX boosted only at original anchors
+PASS composite dismantle_fx 547 frames; 144 visible FX frames; exact original arm transforms; FX boosted only at original anchors
+PASS composite reset_fx 450 frames; 180 visible FX frames; exact original arm transforms; FX boosted only at original anchors
+PASS all arm pixels and source pivots unchanged; FX RGB identical with stronger alpha; frame timing and coordinates unchanged.

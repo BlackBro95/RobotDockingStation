@@ -1,0 +1,8 @@
+PASS rds_r4_console_01: 11 effects, 107 exact frames, 1024x1024
+PASS rds_r4_eco_01: 10 effects, 140 exact frames, 2048x2048
+PASS rds_r4_flydo_fx_01: 4 effects, 60 exact frames, 2048x2048
+PASS rds_r4_lighting_01: 5 effects, 76 exact frames, 2048x2048
+PASS rds_r4_lighting_02: 5 effects, 60 exact frames, 512x1024
+PASS rds_r4_pipes_01: 2 effects, 32 exact frames, 512x1024
+PASS rds_r4_tool_fx_01: 12 effects, 146 exact frames, 2048x2048
+PASS ALL: 49 effects / 621 pixel-exact frames / 51 clips / 7 banks

@@ -1,0 +1,632 @@
+{
+  "bank": "rds_r4_hydraulic_arm",
+  "atlas": [
+    512,
+    512
+  ],
+  "frames": 8,
+  "animations": {
+    "rest": 1,
+    "battery_cartridge": 571,
+    "recovery_disassembly": 547,
+    "standby_power_cycle": 450
+  },
+  "effects": [
+    {
+      "id": "mount",
+      "bank": "rds_r4_hydraulic_arm",
+      "kanim": "rds_r4_hydraulic_arm_kanim",
+      "symbol": "rds_r4_hydraulic_arm_mount",
+      "clips": [
+        "mount_0"
+      ],
+      "source": "Lab R4",
+      "group": "arm",
+      "dimensions": [
+        184,
+        128
+      ],
+      "frames": 1,
+      "pivot_px": [
+        92,
+        13
+      ],
+      "anchors_px": [
+        [
+          667,
+          300
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          67,
+          -500
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Articulated transform",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "upper",
+      "bank": "rds_r4_hydraulic_arm",
+      "kanim": "rds_r4_hydraulic_arm_kanim",
+      "symbol": "rds_r4_hydraulic_arm_upper",
+      "clips": [
+        "upper_0"
+      ],
+      "source": "Lab R4",
+      "group": "arm",
+      "dimensions": [
+        216,
+        170
+      ],
+      "frames": 1,
+      "pivot_px": [
+        49,
+        35
+      ],
+      "anchors_px": [
+        [
+          667,
+          300
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          67,
+          -500
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Articulated transform",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "lower",
+      "bank": "rds_r4_hydraulic_arm",
+      "kanim": "rds_r4_hydraulic_arm_kanim",
+      "symbol": "rds_r4_hydraulic_arm_lower",
+      "clips": [
+        "lower_0"
+      ],
+      "source": "Lab R4",
+      "group": "arm",
+      "dimensions": [
+        175,
+        121
+      ],
+      "frames": 1,
+      "pivot_px": [
+        131,
+        48
+      ],
+      "anchors_px": [
+        [
+          667,
+          300
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          67,
+          -500
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Articulated transform",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "tool",
+      "bank": "rds_r4_hydraulic_arm",
+      "kanim": "rds_r4_hydraulic_arm_kanim",
+      "symbol": "rds_r4_hydraulic_arm_tool",
+      "clips": [
+        "tool_0"
+      ],
+      "source": "Lab R4",
+      "group": "arm",
+      "dimensions": [
+        99,
+        143
+      ],
+      "frames": 1,
+      "pivot_px": [
+        77,
+        16
+      ],
+      "anchors_px": [
+        [
+          667,
+          300
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          67,
+          -500
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Articulated transform",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "rod",
+      "bank": "rds_r4_hydraulic_arm",
+      "kanim": "rds_r4_hydraulic_arm_kanim",
+      "symbol": "rds_r4_hydraulic_arm_rod",
+      "clips": [
+        "rod_0"
+      ],
+      "source": "Lab R4",
+      "group": "arm",
+      "dimensions": [
+        100,
+        7
+      ],
+      "frames": 1,
+      "pivot_px": [
+        0,
+        3.5
+      ],
+      "anchors_px": [
+        [
+          667,
+          300
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          67,
+          -500
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Articulated transform",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "cylinder",
+      "bank": "rds_r4_hydraulic_arm",
+      "kanim": "rds_r4_hydraulic_arm_kanim",
+      "symbol": "rds_r4_hydraulic_arm_cylinder",
+      "clips": [
+        "cylinder_0"
+      ],
+      "source": "Lab R4",
+      "group": "arm",
+      "dimensions": [
+        100,
+        12
+      ],
+      "frames": 1,
+      "pivot_px": [
+        0,
+        6.0
+      ],
+      "anchors_px": [
+        [
+          667,
+          300
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          67,
+          -500
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Articulated transform",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "seal",
+      "bank": "rds_r4_hydraulic_arm",
+      "kanim": "rds_r4_hydraulic_arm_kanim",
+      "symbol": "rds_r4_hydraulic_arm_seal",
+      "clips": [
+        "seal_0"
+      ],
+      "source": "Lab R4",
+      "group": "arm",
+      "dimensions": [
+        6,
+        11
+      ],
+      "frames": 1,
+      "pivot_px": [
+        3,
+        5.5
+      ],
+      "anchors_px": [
+        [
+          667,
+          300
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          67,
+          -500
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Articulated transform",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "pin",
+      "bank": "rds_r4_hydraulic_arm",
+      "kanim": "rds_r4_hydraulic_arm_kanim",
+      "symbol": "rds_r4_hydraulic_arm_pin",
+      "clips": [
+        "pin_0"
+      ],
+      "source": "Lab R4",
+      "group": "arm",
+      "dimensions": [
+        14,
+        14
+      ],
+      "frames": 1,
+      "pivot_px": [
+        7,
+        7
+      ],
+      "anchors_px": [
+        [
+          667,
+          300
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          67,
+          -500
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Articulated transform",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    }
+  ],
+  "contacts": {
+    "battery_cartridge": [
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      401
+    ],
+    "recovery_disassembly": [
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363
+    ],
+    "standby_power_cycle": []
+  },
+  "fps": 60,
+  "hydraulics": {
+    "enabled": true,
+    "type": "double_acting_piston",
+    "damping": 0.92,
+    "stiffness": 18,
+    "max_velocity_px_s": 210,
+    "max_accel_px_s2": 540,
+    "max_tilt_speed_deg_s": 28,
+    "settle_lock_on_contact": true,
+    "overshoot_px": 0,
+    "idle_drift_px": 0.6,
+    "piston_visual": {
+      "enabled": true,
+      "cylinder_color": "#3d4652",
+      "rod_color": "#b8c4d0",
+      "seal_color": "#d9a441",
+      "cylinder_width": 8,
+      "rod_width": 4,
+      "mount_offset_shoulder": [
+        -18,
+        -12
+      ],
+      "mount_offset_forearm": [
+        0.38,
+        -6
+      ]
+    }
+  },
+  "rest_target": [
+    790,
+    430,
+    -90
+  ],
+  "park_transition_frames": {
+    "battery_cartridge": 120,
+    "recovery_disassembly": 120,
+    "standby_power_cycle": 90
+  },
+  "note": "Baked Lab solver at 120Hz, native transforms at 60Hz; contact hold until tip error <=5px, contact permitted <=8px; original Lab assets only."
+}

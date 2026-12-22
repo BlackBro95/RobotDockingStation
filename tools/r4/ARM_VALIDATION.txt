@@ -1,0 +1,5 @@
+PASS rest: 1 frames, 0 contact samples, closed loop.
+PASS battery_cartridge: 571 frames, 89 contact samples, closed loop.
+PASS recovery_disassembly: 547 frames, 144 contact samples, closed loop.
+PASS standby_power_cycle: 450 frames, 0 contact samples, closed loop.
+PASS source pixels, 8 atlas symbols, 9 elements/frame, articulated joints and pins, native generated contact intervals.

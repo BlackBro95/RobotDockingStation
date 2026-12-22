@@ -1,0 +1,2907 @@
+{
+  "schema": "rds-r4-asset-prep/1",
+  "stage": "offline_candidate",
+  "base": "Alpha112j",
+  "calibration_sha256": "6ad26cad24a34fa5fc4f08ff32a8ffe2d86b0c44c51ae226e92106f8c63e3726",
+  "canvas": [
+    1200,
+    800
+  ],
+  "origin_px": [
+    600,
+    800
+  ],
+  "tile_px": 200,
+  "runtime_status": "not installed or registered",
+  "excluded_auto": [
+    "eco_overhead_lamp",
+    "tank_indicator"
+  ],
+  "flydo": {
+    "source": "folder",
+    "clip": "auto",
+    "bay": "service",
+    "width": 210,
+    "service": [
+      643,
+      647
+    ],
+    "eco": [
+      224,
+      606
+    ],
+    "loop": true,
+    "preview_only": true
+  },
+  "arm": {
+    "hydraulics": {
+      "enabled": true,
+      "type": "double_acting_piston",
+      "damping": 0.92,
+      "stiffness": 18,
+      "max_velocity_px_s": 210,
+      "max_accel_px_s2": 540,
+      "max_tilt_speed_deg_s": 28,
+      "settle_lock_on_contact": true,
+      "overshoot_px": 0,
+      "idle_drift_px": 0.6,
+      "piston_visual": {
+        "enabled": true,
+        "cylinder_color": "#3d4652",
+        "rod_color": "#b8c4d0",
+        "seal_color": "#d9a441",
+        "cylinder_width": 8,
+        "rod_width": 4,
+        "mount_offset_shoulder": [
+          -18,
+          -12
+        ],
+        "mount_offset_forearm": [
+          0.38,
+          -6
+        ]
+      }
+    },
+    "shoulder_design": "round",
+    "mode": "articulated",
+    "speed": 1,
+    "keyframes": [
+      [
+        0,
+        640,
+        517,
+        5,
+        "Inspeção inicial",
+        false
+      ],
+      [
+        0.8,
+        600,
+        534,
+        -8,
+        "Varredura esquerda",
+        false
+      ],
+      [
+        1.65,
+        600,
+        562,
+        -8,
+        "Intervenção esquerda",
+        true
+      ],
+      [
+        2.3,
+        600,
+        562,
+        -8,
+        "Intervenção esquerda",
+        true
+      ],
+      [
+        2.85,
+        647,
+        525,
+        0,
+        "Reposicionamento",
+        false
+      ],
+      [
+        3.6,
+        704,
+        535,
+        9,
+        "Varredura direita",
+        false
+      ],
+      [
+        4.35,
+        704,
+        564,
+        9,
+        "Intervenção direita",
+        true
+      ],
+      [
+        5.1,
+        704,
+        564,
+        9,
+        "Intervenção direita",
+        true
+      ],
+      [
+        5.7,
+        660,
+        535,
+        1,
+        "Reposicionamento",
+        false
+      ],
+      [
+        6.3,
+        648,
+        565,
+        0,
+        "Intervenção central",
+        true
+      ],
+      [
+        7.1,
+        648,
+        565,
+        0,
+        "Intervenção central",
+        true
+      ],
+      [
+        7.8,
+        640,
+        517,
+        5,
+        "Recuo e inspeção",
+        false
+      ]
+    ],
+    "recorded": [],
+    "manual": {
+      "target": [
+        646,
+        460,
+        0
+      ],
+      "contact": false
+    },
+    "recording_loop": true,
+    "preview_only": true
+  },
+  "arm_presets": {
+    "active_preset": "recovery_disassembly",
+    "state_map": {
+      "battery_change_dead": "battery_cartridge",
+      "power_down_pre": "standby_power_cycle",
+      "power_down_loop": "standby_power_cycle",
+      "power_down_pst": "standby_power_cycle",
+      "power_up": "standby_power_cycle",
+      "maintenance": "recovery_disassembly"
+    },
+    "presets": {
+      "battery_cartridge": {
+        "shoulder_design": "round",
+        "mode": "articulated",
+        "speed": 1,
+        "loop": true,
+        "effects_on_contact": [
+          "tool_tip_glow_cyan"
+        ],
+        "keyframes": [
+          [
+            0,
+            646,
+            460,
+            0,
+            "Repouso elevado",
+            false
+          ],
+          [
+            0.55,
+            602,
+            514,
+            -8,
+            "Alinhar extração",
+            false
+          ],
+          [
+            1,
+            600,
+            566,
+            -7,
+            "Remover bateria/cartucho",
+            true
+          ],
+          [
+            1.45,
+            603,
+            526,
+            -9,
+            "Elevar peça antiga",
+            false
+          ],
+          [
+            2.05,
+            698,
+            516,
+            9,
+            "Posicionar novo módulo",
+            false
+          ],
+          [
+            2.55,
+            702,
+            566,
+            7,
+            "Inserir bateria/cartucho",
+            true
+          ],
+          [
+            2.85,
+            701,
+            560,
+            8,
+            "Click de travamento",
+            true
+          ],
+          [
+            3.35,
+            646,
+            460,
+            0,
+            "Retorno ao repouso elevado",
+            false
+          ]
+        ]
+      },
+      "recovery_disassembly": {
+        "shoulder_design": "round",
+        "mode": "articulated",
+        "speed": 1,
+        "loop": true,
+        "effects_on_contact": [
+          "tool_sparks",
+          "electrical_arcs",
+          "tool_tip_glow"
+        ],
+        "keyframes": [
+          [
+            0,
+            646,
+            460,
+            0,
+            "Repouso elevado",
+            false
+          ],
+          [
+            0.6,
+            646,
+            558,
+            0,
+            "Destravar painel",
+            true
+          ],
+          [
+            1,
+            646,
+            536,
+            2,
+            "Puxar tampa / desmontagem",
+            false
+          ],
+          [
+            1.55,
+            648,
+            567,
+            0,
+            "Recuperação pulso 1",
+            true
+          ],
+          [
+            2,
+            645,
+            559,
+            -2,
+            "Recuperação pulso 2",
+            true
+          ],
+          [
+            2.45,
+            649,
+            566,
+            1,
+            "Selagem final",
+            true
+          ],
+          [
+            3.05,
+            646,
+            488,
+            2,
+            "Recuo vertical",
+            false
+          ],
+          [
+            3.65,
+            646,
+            460,
+            0,
+            "Retorno ao repouso elevado",
+            false
+          ]
+        ]
+      },
+      "standby_power_cycle": {
+        "shoulder_design": "round",
+        "mode": "articulated",
+        "speed": 0.5,
+        "loop": true,
+        "effects_on_contact": [],
+        "keyframes": [
+          [
+            0,
+            646,
+            460,
+            0,
+            "Standby alto",
+            false
+          ],
+          [
+            1.2,
+            646,
+            458,
+            -1,
+            "Respiro leve subir",
+            false
+          ],
+          [
+            2.4,
+            646,
+            462,
+            1,
+            "Respiro leve descer",
+            false
+          ],
+          [
+            3.6,
+            646,
+            460,
+            0,
+            "Standby alto",
+            false
+          ]
+        ]
+      }
+    },
+    "selection": "recovery_disassembly"
+  },
+  "states": {
+    "power": true,
+    "eco": "charging",
+    "maintenance": true,
+    "pipes": true
+  },
+  "banks": [
+    {
+      "bank": "rds_r4_console_01",
+      "atlas": [
+        1024,
+        1024
+      ],
+      "frames": 107,
+      "animations": 13,
+      "effects": [
+        {
+          "id": "palm_touch",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_palm_touch",
+          "clips": [
+            "palm_touch"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            112,
+            112
+          ],
+          "frames": 12,
+          "pivot_px": [
+            56,
+            56
+          ],
+          "anchors_px": [
+            [
+              1047,
+              587
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              447,
+              -213
+            ]
+          ],
+          "settings": {
+            "x": 1047,
+            "y": 587,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": false,
+          "note": "Evento de mão aberta no painel tátil (A4/A5/B4/B5).",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "diagnostic_alert",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_diagnostic_alert",
+          "clips": [
+            "diagnostic_alert"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            96,
+            96
+          ],
+          "frames": 12,
+          "pivot_px": [
+            48,
+            48
+          ],
+          "anchors_px": [
+            [
+              1029,
+              469
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              429,
+              -331
+            ]
+          ],
+          "settings": {
+            "x": 1029,
+            "y": 469,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 31,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Quando o estado do serviço exigir atenção (substitui/sobrepõe a varredura verde).",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "diagnostic_blips",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_diagnostic_blips",
+          "clips": [
+            "diagnostic_blips"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            96,
+            96
+          ],
+          "frames": 12,
+          "pivot_px": [
+            48,
+            48
+          ],
+          "anchors_px": [
+            [
+              1029,
+              469
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              429,
+              -331
+            ]
+          ],
+          "settings": {
+            "x": 1029,
+            "y": 469,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Opcional, junto com diagnostic_scan (mesmo fps e mesma fase).",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "diagnostic_scan",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_diagnostic_scan",
+          "clips": [
+            "diagnostic_scan"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            96,
+            96
+          ],
+          "frames": 12,
+          "pivot_px": [
+            48,
+            48
+          ],
+          "anchors_px": [
+            [
+              1029,
+              469
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              429,
+              -331
+            ]
+          ],
+          "settings": {
+            "x": 1029,
+            "y": 469,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Monitor superior enquanto há serviço ativo.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "button_ack",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_button_ack",
+          "clips": [
+            "button_ack"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            56,
+            56
+          ],
+          "frames": 10,
+          "pivot_px": [
+            28,
+            28
+          ],
+          "anchors_px": [
+            [
+              1124,
+              609
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              524,
+              -191
+            ]
+          ],
+          "settings": {
+            "x": 1124,
+            "y": 609,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": false,
+          "note": "Confirmação em B6 ao tocar com o dedo.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "main_control",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_main_control",
+          "clips": [
+            "main_control"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            44,
+            44
+          ],
+          "frames": 12,
+          "pivot_px": [
+            22,
+            22
+          ],
+          "anchors_px": [
+            [
+              884,
+              609
+            ],
+            [
+              932,
+              609
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              284,
+              -191
+            ],
+            [
+              332,
+              -191
+            ]
+          ],
+          "settings": {
+            "x": 884,
+            "y": 609,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "B1/B2 em operação contínua.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "main_control_touch",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_main_control_touch",
+          "clips": [
+            "main_control_touch"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            44,
+            44
+          ],
+          "frames": 10,
+          "pivot_px": [
+            22,
+            22
+          ],
+          "anchors_px": [
+            [
+              884,
+              609
+            ],
+            [
+              932,
+              609
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              284,
+              -191
+            ],
+            [
+              332,
+              -191
+            ]
+          ],
+          "settings": {
+            "x": 884,
+            "y": 609,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 31,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": false,
+          "note": "Resposta ao gesto do duplicante em B1/B2.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "led_blink_amber",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_led_blink_amber",
+          "clips": [
+            "led_blink_amber"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            24,
+            24
+          ],
+          "frames": 8,
+          "pivot_px": [
+            12,
+            12
+          ],
+          "anchors_px": [
+            [
+              1128,
+              555
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              528,
+              -245
+            ]
+          ],
+          "settings": {
+            "x": 1128,
+            "y": 555,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 10,
+            "blend": "source-over",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "LED amber piscando suavemente (alerta/atividade), uma faixa por cor.",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "led_blink_green",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_led_blink_green",
+          "clips": [
+            "led_blink_green"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            24,
+            24
+          ],
+          "frames": 8,
+          "pivot_px": [
+            12,
+            12
+          ],
+          "anchors_px": [
+            [
+              1113,
+              555
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              513,
+              -245
+            ]
+          ],
+          "settings": {
+            "x": 1113,
+            "y": 555,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 10,
+            "blend": "source-over",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "LED green piscando suavemente (alerta/atividade), uma faixa por cor.",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "led_blink_red",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_led_blink_red",
+          "clips": [
+            "led_blink_red"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            24,
+            24
+          ],
+          "frames": 8,
+          "pivot_px": [
+            12,
+            12
+          ],
+          "anchors_px": [
+            [
+              1143,
+              555
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              543,
+              -245
+            ]
+          ],
+          "settings": {
+            "x": 1143,
+            "y": 555,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 10,
+            "blend": "source-over",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "LED red piscando suavemente (alerta/atividade), uma faixa por cor.",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "status_led",
+          "bank": "rds_r4_console_01",
+          "kanim": "rds_r4_console_01_kanim",
+          "symbol": "rds_r4_console_01_status_led",
+          "clips": [
+            "status_led_0",
+            "status_led_1",
+            "status_led_2"
+          ],
+          "source": "R2",
+          "group": "console",
+          "dimensions": [
+            24,
+            24
+          ],
+          "frames": 3,
+          "pivot_px": [
+            12,
+            12
+          ],
+          "anchors_px": [
+            [
+              1113,
+              555
+            ],
+            [
+              1128,
+              555
+            ],
+            [
+              1143,
+              555
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              513,
+              -245
+            ],
+            [
+              528,
+              -245
+            ],
+            [
+              543,
+              -245
+            ]
+          ],
+          "settings": {
+            "x": 1113,
+            "y": 555,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 0,
+            "blend": "source-over",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "states",
+          "dynamic_preview": false,
+          "note": "Quadro 0=verde, 1=âmbar, 2=vermelho segundo o estado real; nunca em sequência.",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        }
+      ]
+    },
+    {
+      "bank": "rds_r4_eco_01",
+      "atlas": [
+        2048,
+        2048
+      ],
+      "frames": 140,
+      "animations": 10,
+      "effects": [
+        {
+          "id": "eco_particles",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_eco_particles",
+          "clips": [
+            "eco_particles"
+          ],
+          "source": "R3",
+          "group": "eco",
+          "dimensions": [
+            180,
+            180
+          ],
+          "frames": 24,
+          "pivot_px": [
+            90,
+            153
+          ],
+          "anchors_px": [
+            [
+              230,
+              640
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -370,
+              -160
+            ]
+          ],
+          "settings": {
+            "x": 230,
+            "y": 640,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "source-over",
+            "layer": 25,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "ECO_CHARGING",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "eco_work_lamp_green",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_eco_work_lamp_green",
+          "clips": [
+            "eco_work_lamp_green"
+          ],
+          "source": "LAB",
+          "group": "eco",
+          "dimensions": [
+            256,
+            224
+          ],
+          "frames": 12,
+          "pivot_px": [
+            128,
+            25
+          ],
+          "anchors_px": [
+            [
+              222,
+              350
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -378,
+              -450
+            ]
+          ],
+          "settings": {
+            "x": 222,
+            "y": 350,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 18,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Variação da work_lamp R2: geometria, suavidade, alfa e 12 frames preservados; verde inspirado em eco_ring_pulse. Ativa automaticamente com ECO estacionado ou recarregando. Ajuste a intensidade ou escala conforme preferência.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "eco_overhead_lamp",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_eco_overhead_lamp",
+          "clips": [
+            "eco_overhead_lamp"
+          ],
+          "source": "R3",
+          "group": "eco",
+          "dimensions": [
+            180,
+            240
+          ],
+          "frames": 12,
+          "pivot_px": [
+            90,
+            19.2
+          ],
+          "anchors_px": [
+            [
+              222,
+              350
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -378,
+              -450
+            ]
+          ],
+          "settings": {
+            "x": 222,
+            "y": 350,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 8,
+            "blend": "source-over",
+            "layer": 18,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "ECO_AVAILABLE_OR_ACTIVE",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "eco_ring_pulse",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_eco_ring_pulse",
+          "clips": [
+            "eco_ring_pulse"
+          ],
+          "source": "R3",
+          "group": "eco",
+          "dimensions": [
+            220,
+            90
+          ],
+          "frames": 16,
+          "pivot_px": [
+            110,
+            45
+          ],
+          "anchors_px": [
+            [
+              230,
+              650
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -370,
+              -150
+            ]
+          ],
+          "settings": {
+            "x": 230,
+            "y": 650,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "source-over",
+            "layer": 20,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "ECO_CHARGING",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "eco_pad_glow",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_eco_pad_glow",
+          "clips": [
+            "eco_pad_glow"
+          ],
+          "source": "R3",
+          "group": "eco",
+          "dimensions": [
+            200,
+            100
+          ],
+          "frames": 12,
+          "pivot_px": [
+            100,
+            50
+          ],
+          "anchors_px": [
+            [
+              230,
+              675
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -370,
+              -125
+            ]
+          ],
+          "settings": {
+            "x": 230,
+            "y": 675,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 8,
+            "blend": "source-over",
+            "layer": 15,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "ECO_PARKED_OR_CHARGING",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "shutdown_fade",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_shutdown_fade",
+          "clips": [
+            "shutdown_fade"
+          ],
+          "source": "R3",
+          "group": "eco",
+          "dimensions": [
+            200,
+            80
+          ],
+          "frames": 12,
+          "pivot_px": [
+            100,
+            40
+          ],
+          "anchors_px": [
+            [
+              230,
+              650
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -370,
+              -150
+            ]
+          ],
+          "settings": {
+            "x": 230,
+            "y": 650,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 10,
+            "blend": "source-over",
+            "layer": 21,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": false,
+          "note": "SHUTDOWN",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "tank_indicator",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_tank_indicator",
+          "clips": [
+            "tank_indicator"
+          ],
+          "source": "R3",
+          "group": "eco",
+          "dimensions": [
+            250,
+            48
+          ],
+          "frames": 16,
+          "pivot_px": [
+            125,
+            24
+          ],
+          "anchors_px": [
+            [
+              272,
+              180
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -328,
+              -620
+            ]
+          ],
+          "settings": {
+            "x": 272,
+            "y": 180,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 8,
+            "blend": "source-over",
+            "layer": 12,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "ECO_CHARGING",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "eco_burst",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_eco_burst",
+          "clips": [
+            "eco_burst"
+          ],
+          "source": "R2",
+          "group": "eco",
+          "dimensions": [
+            160,
+            80
+          ],
+          "frames": 12,
+          "pivot_px": [
+            80,
+            33
+          ],
+          "anchors_px": [
+            [
+              222,
+              350
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -378,
+              -450
+            ]
+          ],
+          "settings": {
+            "x": 222,
+            "y": 350,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 31,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": false,
+          "note": "Ao iniciar a transferência; sobrepor ao eco_transfer.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "eco_off",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_eco_off",
+          "clips": [
+            "eco_off"
+          ],
+          "source": "R2",
+          "group": "eco",
+          "dimensions": [
+            160,
+            80
+          ],
+          "frames": 12,
+          "pivot_px": [
+            80,
+            33
+          ],
+          "anchors_px": [
+            [
+              222,
+              350
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -378,
+              -450
+            ]
+          ],
+          "settings": {
+            "x": 222,
+            "y": 350,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot_out",
+          "dynamic_preview": false,
+          "note": "Ao encerrar a transferência (começa aceso, termina transparente).",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "eco_transfer",
+          "bank": "rds_r4_eco_01",
+          "kanim": "rds_r4_eco_01_kanim",
+          "symbol": "rds_r4_eco_01_eco_transfer",
+          "clips": [
+            "eco_transfer"
+          ],
+          "source": "R2",
+          "group": "eco",
+          "dimensions": [
+            160,
+            80
+          ],
+          "frames": 12,
+          "pivot_px": [
+            80,
+            33
+          ],
+          "anchors_px": [
+            [
+              222,
+              350
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -378,
+              -450
+            ]
+          ],
+          "settings": {
+            "x": 222,
+            "y": 350,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 14,
+            "blend": "lighter",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Somente quando existe transferência de energia ECO.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        }
+      ]
+    },
+    {
+      "bank": "rds_r4_flydo_fx_01",
+      "atlas": [
+        2048,
+        2048
+      ],
+      "frames": 60,
+      "animations": 4,
+      "effects": [
+        {
+          "id": "activation_halo",
+          "bank": "rds_r4_flydo_fx_01",
+          "kanim": "rds_r4_flydo_fx_01_kanim",
+          "symbol": "rds_r4_flydo_fx_01_activation_halo",
+          "clips": [
+            "activation_halo"
+          ],
+          "source": "R2",
+          "group": "flydo_fx",
+          "dimensions": [
+            256,
+            192
+          ],
+          "frames": 16,
+          "pivot_px": [
+            128,
+            108
+          ],
+          "anchors_px": [
+            [
+              648,
+              548
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              48,
+              -252
+            ]
+          ],
+          "settings": {
+            "x": 648,
+            "y": 548,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 25,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Somente quando o Flydo desperta.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "flydo_charge_aura",
+          "bank": "rds_r4_flydo_fx_01",
+          "kanim": "rds_r4_flydo_fx_01_kanim",
+          "symbol": "rds_r4_flydo_fx_01_flydo_charge_aura",
+          "clips": [
+            "flydo_charge_aura"
+          ],
+          "source": "R2",
+          "group": "flydo_fx",
+          "dimensions": [
+            256,
+            192
+          ],
+          "frames": 16,
+          "pivot_px": [
+            128,
+            108
+          ],
+          "anchors_px": [
+            [
+              648,
+              548
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              48,
+              -252
+            ]
+          ],
+          "settings": {
+            "x": 648,
+            "y": 548,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 14,
+            "blend": "lighter",
+            "layer": 24,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": true,
+          "note": "Durante a troca de bateria/carga.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "flydo_shutdown",
+          "bank": "rds_r4_flydo_fx_01",
+          "kanim": "rds_r4_flydo_fx_01_kanim",
+          "symbol": "rds_r4_flydo_fx_01_flydo_shutdown",
+          "clips": [
+            "flydo_shutdown"
+          ],
+          "source": "R2",
+          "group": "flydo_fx",
+          "dimensions": [
+            256,
+            192
+          ],
+          "frames": 16,
+          "pivot_px": [
+            128,
+            108
+          ],
+          "anchors_px": [
+            [
+              648,
+              548
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              48,
+              -252
+            ]
+          ],
+          "settings": {
+            "x": 648,
+            "y": 548,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 25,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Desligamento (power down).",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "flydo_wake_sparks",
+          "bank": "rds_r4_flydo_fx_01",
+          "kanim": "rds_r4_flydo_fx_01_kanim",
+          "symbol": "rds_r4_flydo_fx_01_flydo_wake_sparks",
+          "clips": [
+            "flydo_wake_sparks"
+          ],
+          "source": "R2",
+          "group": "flydo_fx",
+          "dimensions": [
+            256,
+            192
+          ],
+          "frames": 12,
+          "pivot_px": [
+            128,
+            108
+          ],
+          "anchors_px": [
+            [
+              648,
+              548
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              48,
+              -252
+            ]
+          ],
+          "settings": {
+            "x": 648,
+            "y": 548,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 26,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Despertar, junto com activation_halo.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        }
+      ]
+    },
+    {
+      "bank": "rds_r4_lighting_01",
+      "atlas": [
+        2048,
+        2048
+      ],
+      "frames": 76,
+      "animations": 5,
+      "effects": [
+        {
+          "id": "lamp_dust",
+          "bank": "rds_r4_lighting_01",
+          "kanim": "rds_r4_lighting_01_kanim",
+          "symbol": "rds_r4_lighting_01_lamp_dust",
+          "clips": [
+            "lamp_dust"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            256,
+            224
+          ],
+          "frames": 24,
+          "pivot_px": [
+            128,
+            25
+          ],
+          "anchors_px": [
+            [
+              558,
+              309
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -42,
+              -491
+            ]
+          ],
+          "settings": {
+            "x": 558,
+            "y": 309,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 14,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Opcional, dentro do cone de luz.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "work_lamp",
+          "bank": "rds_r4_lighting_01",
+          "kanim": "rds_r4_lighting_01_kanim",
+          "symbol": "rds_r4_lighting_01_work_lamp",
+          "clips": [
+            "work_lamp"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            256,
+            224
+          ],
+          "frames": 12,
+          "pivot_px": [
+            128,
+            25
+          ],
+          "anchors_px": [
+            [
+              558,
+              309
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -42,
+              -491
+            ]
+          ],
+          "settings": {
+            "x": 558,
+            "y": 309,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 10,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Preparação/trabalho: bancada iluminada. Decorativa, não emite lux.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "work_lamp_flicker",
+          "bank": "rds_r4_lighting_01",
+          "kanim": "rds_r4_lighting_01_kanim",
+          "symbol": "rds_r4_lighting_01_work_lamp_flicker",
+          "clips": [
+            "work_lamp_flicker"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            256,
+            224
+          ],
+          "frames": 12,
+          "pivot_px": [
+            128,
+            25
+          ],
+          "anchors_px": [
+            [
+              558,
+              309
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -42,
+              -491
+            ]
+          ],
+          "settings": {
+            "x": 558,
+            "y": 309,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 13,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": false,
+          "note": "Ao acender a luminária ou em instabilidade elétrica; sobrepor ao work_lamp.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "beacon_beam",
+          "bank": "rds_r4_lighting_01",
+          "kanim": "rds_r4_lighting_01_kanim",
+          "symbol": "rds_r4_lighting_01_beacon_beam",
+          "clips": [
+            "beacon_beam"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            220,
+            110
+          ],
+          "frames": 16,
+          "pivot_px": [
+            110,
+            55
+          ],
+          "anchors_px": [
+            [
+              1048,
+              118
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              448,
+              -682
+            ]
+          ],
+          "settings": {
+            "x": 1048,
+            "y": 118,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 16,
+            "blend": "lighter",
+            "layer": 40,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Junto com beacon_work.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "work_bench_glow",
+          "bank": "rds_r4_lighting_01",
+          "kanim": "rds_r4_lighting_01_kanim",
+          "symbol": "rds_r4_lighting_01_work_bench_glow",
+          "clips": [
+            "work_bench_glow"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            384,
+            80
+          ],
+          "frames": 12,
+          "pivot_px": [
+            192,
+            40
+          ],
+          "anchors_px": [
+            [
+              646,
+              622
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              46,
+              -178
+            ]
+          ],
+          "settings": {
+            "x": 646,
+            "y": 622,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 12,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Junto com work_lamp: luz sobre a cama de serviço.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        }
+      ]
+    },
+    {
+      "bank": "rds_r4_lighting_02",
+      "atlas": [
+        512,
+        1024
+      ],
+      "frames": 60,
+      "animations": 5,
+      "effects": [
+        {
+          "id": "work_lamp_glow",
+          "bank": "rds_r4_lighting_02",
+          "kanim": "rds_r4_lighting_02_kanim",
+          "symbol": "rds_r4_lighting_02_work_lamp_glow",
+          "clips": [
+            "work_lamp_glow"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            176,
+            72
+          ],
+          "frames": 12,
+          "pivot_px": [
+            88,
+            36
+          ],
+          "anchors_px": [
+            [
+              558,
+              312
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -42,
+              -488
+            ]
+          ],
+          "settings": {
+            "x": 558,
+            "y": 312,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 11,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Junto com work_lamp: brilho da barra da luminária.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "beacon_work",
+          "bank": "rds_r4_lighting_02",
+          "kanim": "rds_r4_lighting_02_kanim",
+          "symbol": "rds_r4_lighting_02_beacon_work",
+          "clips": [
+            "beacon_work"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            100,
+            100
+          ],
+          "frames": 12,
+          "pivot_px": [
+            50,
+            50
+          ],
+          "anchors_px": [
+            [
+              1048,
+              118
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              448,
+              -682
+            ]
+          ],
+          "settings": {
+            "x": 1048,
+            "y": 118,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 40,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Trabalho em curso; sem flash agressivo.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "bay_status",
+          "bank": "rds_r4_lighting_02",
+          "kanim": "rds_r4_lighting_02_kanim",
+          "symbol": "rds_r4_lighting_02_bay_status",
+          "clips": [
+            "bay_status"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            32,
+            24
+          ],
+          "frames": 12,
+          "pivot_px": [
+            16,
+            11
+          ],
+          "anchors_px": [
+            [
+              490,
+              696
+            ],
+            [
+              650,
+              696
+            ],
+            [
+              806,
+              696
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -110,
+              -104
+            ],
+            [
+              50,
+              -104
+            ],
+            [
+              206,
+              -104
+            ]
+          ],
+          "settings": {
+            "x": 490,
+            "y": 696,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "source-over",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Indicadores da bancada em trabalho (escolher uma cor por estado).",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "bay_status_green",
+          "bank": "rds_r4_lighting_02",
+          "kanim": "rds_r4_lighting_02_kanim",
+          "symbol": "rds_r4_lighting_02_bay_status_green",
+          "clips": [
+            "bay_status_green"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            32,
+            24
+          ],
+          "frames": 12,
+          "pivot_px": [
+            16,
+            11
+          ],
+          "anchors_px": [
+            [
+              490,
+              696
+            ],
+            [
+              650,
+              696
+            ],
+            [
+              806,
+              696
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -110,
+              -104
+            ],
+            [
+              50,
+              -104
+            ],
+            [
+              206,
+              -104
+            ]
+          ],
+          "settings": {
+            "x": 490,
+            "y": 696,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "source-over",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Indicadores da bancada em trabalho (escolher uma cor por estado).",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "bay_status_red",
+          "bank": "rds_r4_lighting_02",
+          "kanim": "rds_r4_lighting_02_kanim",
+          "symbol": "rds_r4_lighting_02_bay_status_red",
+          "clips": [
+            "bay_status_red"
+          ],
+          "source": "R2",
+          "group": "lighting",
+          "dimensions": [
+            32,
+            24
+          ],
+          "frames": 12,
+          "pivot_px": [
+            16,
+            11
+          ],
+          "anchors_px": [
+            [
+              490,
+              696
+            ],
+            [
+              650,
+              696
+            ],
+            [
+              806,
+              696
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -110,
+              -104
+            ],
+            [
+              50,
+              -104
+            ],
+            [
+              206,
+              -104
+            ]
+          ],
+          "settings": {
+            "x": 490,
+            "y": 696,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "source-over",
+            "layer": 30,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "Indicadores da bancada em trabalho (escolher uma cor por estado).",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        }
+      ]
+    },
+    {
+      "bank": "rds_r4_pipes_01",
+      "atlas": [
+        512,
+        1024
+      ],
+      "frames": 32,
+      "animations": 2,
+      "effects": [
+        {
+          "id": "pipe_pulse_right",
+          "bank": "rds_r4_pipes_01",
+          "kanim": "rds_r4_pipes_01_kanim",
+          "symbol": "rds_r4_pipes_01_pipe_pulse_right",
+          "clips": [
+            "pipe_pulse_right"
+          ],
+          "source": "R3",
+          "group": "pipes",
+          "dimensions": [
+            188,
+            65
+          ],
+          "frames": 16,
+          "pivot_px": [
+            0,
+            0
+          ],
+          "anchors_px": [
+            [
+              780,
+              135
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              180,
+              -665
+            ]
+          ],
+          "settings": {
+            "x": 780,
+            "y": 135,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "source-over",
+            "layer": 22,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "MAINTENANCE_ACTIVE",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        },
+        {
+          "id": "pipe_pulse_left",
+          "bank": "rds_r4_pipes_01",
+          "kanim": "rds_r4_pipes_01_kanim",
+          "symbol": "rds_r4_pipes_01_pipe_pulse_left",
+          "clips": [
+            "pipe_pulse_left"
+          ],
+          "source": "R3",
+          "group": "pipes",
+          "dimensions": [
+            132,
+            74
+          ],
+          "frames": 16,
+          "pivot_px": [
+            0,
+            0
+          ],
+          "anchors_px": [
+            [
+              350,
+              118
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              -250,
+              -682
+            ]
+          ],
+          "settings": {
+            "x": 350,
+            "y": 118,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "source-over",
+            "layer": 22,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": false,
+          "note": "ECO_CHARGING",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": false
+        }
+      ]
+    },
+    {
+      "bank": "rds_r4_tool_fx_01",
+      "atlas": [
+        2048,
+        2048
+      ],
+      "frames": 146,
+      "animations": 12,
+      "effects": [
+        {
+          "id": "maint_motes",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_maint_motes",
+          "clips": [
+            "maint_motes"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            200,
+            240
+          ],
+          "frames": 24,
+          "pivot_px": [
+            100,
+            220
+          ],
+          "anchors_px": [
+            [
+              648,
+              600
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              48,
+              -200
+            ]
+          ],
+          "settings": {
+            "x": 648,
+            "y": 600,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 12,
+            "blend": "lighter",
+            "layer": 18,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": true,
+          "note": "Partículas durante a manutenção.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "electrical_arcs",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_electrical_arcs",
+          "clips": [
+            "electrical_arcs"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            160,
+            140
+          ],
+          "frames": 12,
+          "pivot_px": [
+            80,
+            70
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 21,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Serviço elétrico ocasional; não usar constantemente; alternar variantes.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "electrical_arcs_v2",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_electrical_arcs_v2",
+          "clips": [
+            "electrical_arcs_v2"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            160,
+            140
+          ],
+          "frames": 12,
+          "pivot_px": [
+            80,
+            70
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 21,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Serviço elétrico ocasional; não usar constantemente; alternar variantes.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "electrical_arcs_v3",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_electrical_arcs_v3",
+          "clips": [
+            "electrical_arcs_v3"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            160,
+            140
+          ],
+          "frames": 12,
+          "pivot_px": [
+            80,
+            70
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 21,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Serviço elétrico ocasional; não usar constantemente; alternar variantes.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "tool_sparks",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_tool_sparks",
+          "clips": [
+            "tool_sparks"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            144,
+            144
+          ],
+          "frames": 12,
+          "pivot_px": [
+            72,
+            72
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 20,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Operações apropriadas (contato/soldagem); alternar entre as 3 variantes.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "tool_sparks_v2",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_tool_sparks_v2",
+          "clips": [
+            "tool_sparks_v2"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            144,
+            144
+          ],
+          "frames": 12,
+          "pivot_px": [
+            72,
+            72
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 20,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Operações apropriadas (contato/soldagem); alternar entre as 3 variantes.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "tool_sparks_v3",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_tool_sparks_v3",
+          "clips": [
+            "tool_sparks_v3"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            144,
+            144
+          ],
+          "frames": 12,
+          "pivot_px": [
+            72,
+            72
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 20,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Operações apropriadas (contato/soldagem); alternar entre as 3 variantes.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "maint_steam",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_maint_steam",
+          "clips": [
+            "maint_steam"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            96,
+            112
+          ],
+          "frames": 14,
+          "pivot_px": [
+            48,
+            100
+          ],
+          "anchors_px": [
+            [
+              640,
+              560
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -240
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 560,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 14,
+            "blend": "source-over",
+            "layer": 17,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Baforada de vapor discreta.",
+          "runtime_blend_required": false,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "tool_arcs_small",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_tool_arcs_small",
+          "clips": [
+            "tool_arcs_small"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            96,
+            96
+          ],
+          "frames": 10,
+          "pivot_px": [
+            48,
+            48
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 22,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Pequenos arcos junto à ponta durante o contato.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "tool_arcs_small_v2",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_tool_arcs_small_v2",
+          "clips": [
+            "tool_arcs_small_v2"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            96,
+            96
+          ],
+          "frames": 10,
+          "pivot_px": [
+            48,
+            48
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 20,
+            "blend": "lighter",
+            "layer": 22,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "oneshot",
+          "dynamic_preview": true,
+          "note": "Pequenos arcos junto à ponta durante o contato.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "tool_tip_glow",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_tool_tip_glow",
+          "clips": [
+            "tool_tip_glow"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            64,
+            64
+          ],
+          "frames": 8,
+          "pivot_px": [
+            32,
+            32
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 16,
+            "blend": "lighter",
+            "layer": 19,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": true,
+          "note": "Ferramenta aquecida/energizada.",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        },
+        {
+          "id": "tool_tip_glow_cyan",
+          "bank": "rds_r4_tool_fx_01",
+          "kanim": "rds_r4_tool_fx_01_kanim",
+          "symbol": "rds_r4_tool_fx_01_tool_tip_glow_cyan",
+          "clips": [
+            "tool_tip_glow_cyan"
+          ],
+          "source": "R2",
+          "group": "tool_fx",
+          "dimensions": [
+            64,
+            64
+          ],
+          "frames": 8,
+          "pivot_px": [
+            32,
+            32
+          ],
+          "anchors_px": [
+            [
+              640,
+              556
+            ]
+          ],
+          "anchors_dock_px": [
+            [
+              40,
+              -244
+            ]
+          ],
+          "settings": {
+            "x": 640,
+            "y": 556,
+            "scale": 1,
+            "opacity": 1,
+            "fps": 16,
+            "blend": "lighter",
+            "layer": 19,
+            "mode": "auto",
+            "frame": null
+          },
+          "mode_original": "loop",
+          "dynamic_preview": true,
+          "note": "Ferramenta em serviço elétrico (par com arcos).",
+          "runtime_blend_required": true,
+          "recalc_anchor_on_runtime": true
+        }
+      ]
+    }
+  ],
+  "total_frames": 621,
+  "total_effects": 49,
+  "atlas_rgba_bytes": 75497472
+}

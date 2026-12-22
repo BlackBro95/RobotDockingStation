@@ -1,0 +1,3 @@
+v1.0.2 - Improved hydraulic welding arm resting position and animation transitions for a cleaner industrial appearance. No gameplay or balance changes.
+
+PT-BR: Melhorada a posição de repouso do braço hidráulico de solda e suas transições de animação para uma aparência mais industrial. Sem alterações de mecânica ou balanceamento.

@@ -1,0 +1,140 @@
+{
+  "bank": "rds_r4_pipes",
+  "atlas": [
+    512,
+    1024
+  ],
+  "frames": 32,
+  "animations": [
+    {
+      "name": "pipe_pulse_left",
+      "frames": 16,
+      "fps": 12,
+      "anchors_px": [
+        [
+          350,
+          118
+        ]
+      ]
+    },
+    {
+      "name": "pipe_pulse_right",
+      "frames": 16,
+      "fps": 12,
+      "anchors_px": [
+        [
+          780,
+          135
+        ]
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "pipe_pulse_left",
+      "bank": "rds_r4_pipes",
+      "kanim": "rds_r4_pipes_kanim",
+      "symbol": "rds_r4_pipes_pipe_pulse_left",
+      "clips": [
+        "pipe_pulse_left"
+      ],
+      "source": "R3",
+      "group": "pipes",
+      "dimensions": [
+        132,
+        74
+      ],
+      "frames": 16,
+      "pivot_px": [
+        0,
+        0
+      ],
+      "anchors_px": [
+        [
+          350,
+          118
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -250,
+          -682
+        ]
+      ],
+      "settings": {
+        "x": 350,
+        "y": 118,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "source-over",
+        "layer": 22,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "ECO_CHARGING",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "pipe_pulse_right",
+      "bank": "rds_r4_pipes",
+      "kanim": "rds_r4_pipes_kanim",
+      "symbol": "rds_r4_pipes_pipe_pulse_right",
+      "clips": [
+        "pipe_pulse_right"
+      ],
+      "source": "R3",
+      "group": "pipes",
+      "dimensions": [
+        188,
+        65
+      ],
+      "frames": 16,
+      "pivot_px": [
+        0,
+        0
+      ],
+      "anchors_px": [
+        [
+          780,
+          135
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          180,
+          -665
+        ]
+      ],
+      "settings": {
+        "x": 780,
+        "y": 135,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "source-over",
+        "layer": 22,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "MAINTENANCE_ACTIVE",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    }
+  ],
+  "canvas": [
+    1200,
+    800
+  ],
+  "origin_px": [
+    600,
+    800
+  ],
+  "runtime_material": "inherit_dock_normal_alpha",
+  "note": "Separate controllers share atlas; left actual ECO transfer; right authorized active maintenance with real worker and parked recipient."
+}

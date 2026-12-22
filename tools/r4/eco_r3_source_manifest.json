@@ -1,0 +1,1118 @@
+{
+  "archive_sha256": "8bcb2772c46ca571d2c6e463d64b1073234eb6e26b13b67eec8ae850ee1efb59",
+  "source_revision": "RDS_FX_R3",
+  "effects": [
+    {
+      "name": "eco_pad_start",
+      "group": "eco_pad",
+      "layer": "event",
+      "mode": "oneshot_in",
+      "size": [
+        184,
+        44
+      ],
+      "frames": 16,
+      "fps_suggested": 20,
+      "pivot_px": [
+        92,
+        22
+      ],
+      "pivot_norm_top_left": [
+        0.5,
+        0.5
+      ],
+      "pivot_norm_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "world_anchor_px": [
+        230,
+        650
+      ],
+      "anchor_kind": "fixed",
+      "attach_to": null,
+      "blend": "additive",
+      "z_hint": 20,
+      "trigger": "Ao iniciar a recarga real; ao terminar, ligar eco_pad_charge_loop (quadro final = quadro 0 do loop).",
+      "description": "Ignição gradual esquerda->direita com frente brilhante.",
+      "r1_equivalent": null,
+      "change_from_r1": "Novo na R3.",
+      "strip": "strips/eco_pad_start.png",
+      "frame_files": [
+        "frames/eco_pad_start/eco_pad_start_00.png",
+        "frames/eco_pad_start/eco_pad_start_01.png",
+        "frames/eco_pad_start/eco_pad_start_02.png",
+        "frames/eco_pad_start/eco_pad_start_03.png",
+        "frames/eco_pad_start/eco_pad_start_04.png",
+        "frames/eco_pad_start/eco_pad_start_05.png",
+        "frames/eco_pad_start/eco_pad_start_06.png",
+        "frames/eco_pad_start/eco_pad_start_07.png",
+        "frames/eco_pad_start/eco_pad_start_08.png",
+        "frames/eco_pad_start/eco_pad_start_09.png",
+        "frames/eco_pad_start/eco_pad_start_10.png",
+        "frames/eco_pad_start/eco_pad_start_11.png",
+        "frames/eco_pad_start/eco_pad_start_12.png",
+        "frames/eco_pad_start/eco_pad_start_13.png",
+        "frames/eco_pad_start/eco_pad_start_14.png",
+        "frames/eco_pad_start/eco_pad_start_15.png"
+      ],
+      "atlas": "atlas_eco_pad.png",
+      "rects_px": [
+        [
+          964,
+          1578,
+          184,
+          44
+        ],
+        [
+          1156,
+          1578,
+          184,
+          44
+        ],
+        [
+          1348,
+          1578,
+          184,
+          44
+        ],
+        [
+          1540,
+          1578,
+          184,
+          44
+        ],
+        [
+          1732,
+          1578,
+          184,
+          44
+        ],
+        [
+          4,
+          1630,
+          184,
+          44
+        ],
+        [
+          196,
+          1630,
+          184,
+          44
+        ],
+        [
+          388,
+          1630,
+          184,
+          44
+        ],
+        [
+          580,
+          1630,
+          184,
+          44
+        ],
+        [
+          772,
+          1630,
+          184,
+          44
+        ],
+        [
+          964,
+          1630,
+          184,
+          44
+        ],
+        [
+          1156,
+          1630,
+          184,
+          44
+        ],
+        [
+          1348,
+          1630,
+          184,
+          44
+        ],
+        [
+          1540,
+          1630,
+          184,
+          44
+        ],
+        [
+          1732,
+          1630,
+          184,
+          44
+        ],
+        [
+          4,
+          1682,
+          184,
+          44
+        ]
+      ],
+      "introduced_in": "R3",
+      "pivot_normalized_note": "pivot_norm_* calculados sobre o retângulo do quadro",
+      "local_file": "source/eco_r3/eco_pad_start.png",
+      "sha256": "7d6d12f8896ddf80823fbf0a7a444770b12106de4aca470eefd2fdd3d0d8249c"
+    },
+    {
+      "name": "eco_pad_charge_loop",
+      "group": "eco_pad",
+      "layer": "continuous",
+      "mode": "loop",
+      "size": [
+        184,
+        44
+      ],
+      "frames": 24,
+      "fps_suggested": 16,
+      "pivot_px": [
+        92,
+        22
+      ],
+      "pivot_norm_top_left": [
+        0.5,
+        0.5
+      ],
+      "pivot_norm_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "world_anchor_px": [
+        230,
+        650
+      ],
+      "anchor_kind": "fixed",
+      "attach_to": null,
+      "blend": "additive",
+      "z_hint": 20,
+      "trigger": "Enquanto houver transferência de energia ECO real (estado D).",
+      "description": "Pulsação verde com onda que percorre os segmentos.",
+      "r1_equivalent": null,
+      "change_from_r1": "Novo na R3.",
+      "strip": "strips/eco_pad_charge_loop.png",
+      "frame_files": [
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_00.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_01.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_02.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_03.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_04.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_05.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_06.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_07.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_08.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_09.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_10.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_11.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_12.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_13.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_14.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_15.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_16.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_17.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_18.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_19.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_20.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_21.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_22.png",
+        "frames/eco_pad_charge_loop/eco_pad_charge_loop_23.png"
+      ],
+      "atlas": "atlas_eco_pad.png",
+      "rects_px": [
+        [
+          1764,
+          1260,
+          184,
+          44
+        ],
+        [
+          4,
+          1318,
+          184,
+          44
+        ],
+        [
+          196,
+          1318,
+          184,
+          44
+        ],
+        [
+          388,
+          1318,
+          184,
+          44
+        ],
+        [
+          580,
+          1318,
+          184,
+          44
+        ],
+        [
+          772,
+          1318,
+          184,
+          44
+        ],
+        [
+          964,
+          1318,
+          184,
+          44
+        ],
+        [
+          1156,
+          1318,
+          184,
+          44
+        ],
+        [
+          1348,
+          1318,
+          184,
+          44
+        ],
+        [
+          1540,
+          1318,
+          184,
+          44
+        ],
+        [
+          1732,
+          1318,
+          184,
+          44
+        ],
+        [
+          4,
+          1370,
+          184,
+          44
+        ],
+        [
+          196,
+          1370,
+          184,
+          44
+        ],
+        [
+          388,
+          1370,
+          184,
+          44
+        ],
+        [
+          580,
+          1370,
+          184,
+          44
+        ],
+        [
+          772,
+          1370,
+          184,
+          44
+        ],
+        [
+          964,
+          1370,
+          184,
+          44
+        ],
+        [
+          1156,
+          1370,
+          184,
+          44
+        ],
+        [
+          1348,
+          1370,
+          184,
+          44
+        ],
+        [
+          1540,
+          1370,
+          184,
+          44
+        ],
+        [
+          1732,
+          1370,
+          184,
+          44
+        ],
+        [
+          4,
+          1422,
+          184,
+          44
+        ],
+        [
+          196,
+          1422,
+          184,
+          44
+        ],
+        [
+          388,
+          1422,
+          184,
+          44
+        ]
+      ],
+      "introduced_in": "R3",
+      "pivot_normalized_note": "pivot_norm_* calculados sobre o retângulo do quadro",
+      "local_file": "source/eco_r3/eco_pad_charge_loop.png",
+      "sha256": "327b9ca24ac63b5e02834ed0124c6aa2dba011f5655bea77e21ac45ba20a650d"
+    },
+    {
+      "name": "eco_pad_stop",
+      "group": "eco_pad",
+      "layer": "event",
+      "mode": "oneshot_out",
+      "size": [
+        184,
+        44
+      ],
+      "frames": 16,
+      "fps_suggested": 20,
+      "pivot_px": [
+        92,
+        22
+      ],
+      "pivot_norm_top_left": [
+        0.5,
+        0.5
+      ],
+      "pivot_norm_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "world_anchor_px": [
+        230,
+        650
+      ],
+      "anchor_kind": "fixed",
+      "attach_to": null,
+      "blend": "additive",
+      "z_hint": 20,
+      "trigger": "Ao encerrar a recarga; começa igual ao quadro 0 do loop e termina vazio.",
+      "description": "Apagar gradual direita->esquerda.",
+      "r1_equivalent": null,
+      "change_from_r1": "Novo na R3.",
+      "strip": "strips/eco_pad_stop.png",
+      "frame_files": [
+        "frames/eco_pad_stop/eco_pad_stop_00.png",
+        "frames/eco_pad_stop/eco_pad_stop_01.png",
+        "frames/eco_pad_stop/eco_pad_stop_02.png",
+        "frames/eco_pad_stop/eco_pad_stop_03.png",
+        "frames/eco_pad_stop/eco_pad_stop_04.png",
+        "frames/eco_pad_stop/eco_pad_stop_05.png",
+        "frames/eco_pad_stop/eco_pad_stop_06.png",
+        "frames/eco_pad_stop/eco_pad_stop_07.png",
+        "frames/eco_pad_stop/eco_pad_stop_08.png",
+        "frames/eco_pad_stop/eco_pad_stop_09.png",
+        "frames/eco_pad_stop/eco_pad_stop_10.png",
+        "frames/eco_pad_stop/eco_pad_stop_11.png",
+        "frames/eco_pad_stop/eco_pad_stop_12.png",
+        "frames/eco_pad_stop/eco_pad_stop_13.png",
+        "frames/eco_pad_stop/eco_pad_stop_14.png",
+        "frames/eco_pad_stop/eco_pad_stop_15.png"
+      ],
+      "atlas": "atlas_eco_pad.png",
+      "rects_px": [
+        [
+          196,
+          1682,
+          184,
+          44
+        ],
+        [
+          388,
+          1682,
+          184,
+          44
+        ],
+        [
+          580,
+          1682,
+          184,
+          44
+        ],
+        [
+          772,
+          1682,
+          184,
+          44
+        ],
+        [
+          964,
+          1682,
+          184,
+          44
+        ],
+        [
+          1156,
+          1682,
+          184,
+          44
+        ],
+        [
+          1348,
+          1682,
+          184,
+          44
+        ],
+        [
+          1540,
+          1682,
+          184,
+          44
+        ],
+        [
+          1732,
+          1682,
+          184,
+          44
+        ],
+        [
+          4,
+          1734,
+          184,
+          44
+        ],
+        [
+          196,
+          1734,
+          184,
+          44
+        ],
+        [
+          388,
+          1734,
+          184,
+          44
+        ],
+        [
+          580,
+          1734,
+          184,
+          44
+        ],
+        [
+          772,
+          1734,
+          184,
+          44
+        ],
+        [
+          964,
+          1734,
+          184,
+          44
+        ],
+        [
+          1156,
+          1734,
+          184,
+          44
+        ]
+      ],
+      "introduced_in": "R3",
+      "pivot_normalized_note": "pivot_norm_* calculados sobre o retângulo do quadro",
+      "local_file": "source/eco_r3/eco_pad_stop.png",
+      "sha256": "40188dfcd93b37042df18effb9fc4271ceae94d14b9aaaeed10415fd55b5341a"
+    },
+    {
+      "name": "eco_pad_particles",
+      "group": "eco_pad",
+      "layer": "continuous",
+      "mode": "loop",
+      "size": [
+        224,
+        112
+      ],
+      "frames": 24,
+      "fps_suggested": 16,
+      "pivot_px": [
+        112,
+        100
+      ],
+      "pivot_norm_top_left": [
+        0.5,
+        0.8929
+      ],
+      "pivot_norm_bottom_left": [
+        0.5,
+        0.1071
+      ],
+      "world_anchor_px": [
+        230,
+        650
+      ],
+      "anchor_kind": "fixed",
+      "attach_to": null,
+      "blend": "additive",
+      "z_hint": 23,
+      "trigger": "Durante a recarga.",
+      "description": "Pontos verdes nascem na faixa e sobem ~82 px.",
+      "r1_equivalent": null,
+      "change_from_r1": "Novo na R3.",
+      "strip": "strips/eco_pad_particles.png",
+      "frame_files": [
+        "frames/eco_pad_particles/eco_pad_particles_00.png",
+        "frames/eco_pad_particles/eco_pad_particles_01.png",
+        "frames/eco_pad_particles/eco_pad_particles_02.png",
+        "frames/eco_pad_particles/eco_pad_particles_03.png",
+        "frames/eco_pad_particles/eco_pad_particles_04.png",
+        "frames/eco_pad_particles/eco_pad_particles_05.png",
+        "frames/eco_pad_particles/eco_pad_particles_06.png",
+        "frames/eco_pad_particles/eco_pad_particles_07.png",
+        "frames/eco_pad_particles/eco_pad_particles_08.png",
+        "frames/eco_pad_particles/eco_pad_particles_09.png",
+        "frames/eco_pad_particles/eco_pad_particles_10.png",
+        "frames/eco_pad_particles/eco_pad_particles_11.png",
+        "frames/eco_pad_particles/eco_pad_particles_12.png",
+        "frames/eco_pad_particles/eco_pad_particles_13.png",
+        "frames/eco_pad_particles/eco_pad_particles_14.png",
+        "frames/eco_pad_particles/eco_pad_particles_15.png",
+        "frames/eco_pad_particles/eco_pad_particles_16.png",
+        "frames/eco_pad_particles/eco_pad_particles_17.png",
+        "frames/eco_pad_particles/eco_pad_particles_18.png",
+        "frames/eco_pad_particles/eco_pad_particles_19.png",
+        "frames/eco_pad_particles/eco_pad_particles_20.png",
+        "frames/eco_pad_particles/eco_pad_particles_21.png",
+        "frames/eco_pad_particles/eco_pad_particles_22.png",
+        "frames/eco_pad_particles/eco_pad_particles_23.png"
+      ],
+      "atlas": "atlas_eco_pad.png",
+      "rects_px": [
+        [
+          964,
+          780,
+          224,
+          112
+        ],
+        [
+          1196,
+          780,
+          224,
+          112
+        ],
+        [
+          1428,
+          780,
+          224,
+          112
+        ],
+        [
+          1660,
+          780,
+          224,
+          112
+        ],
+        [
+          4,
+          900,
+          224,
+          112
+        ],
+        [
+          236,
+          900,
+          224,
+          112
+        ],
+        [
+          468,
+          900,
+          224,
+          112
+        ],
+        [
+          700,
+          900,
+          224,
+          112
+        ],
+        [
+          932,
+          900,
+          224,
+          112
+        ],
+        [
+          1164,
+          900,
+          224,
+          112
+        ],
+        [
+          1396,
+          900,
+          224,
+          112
+        ],
+        [
+          1628,
+          900,
+          224,
+          112
+        ],
+        [
+          4,
+          1020,
+          224,
+          112
+        ],
+        [
+          236,
+          1020,
+          224,
+          112
+        ],
+        [
+          468,
+          1020,
+          224,
+          112
+        ],
+        [
+          700,
+          1020,
+          224,
+          112
+        ],
+        [
+          932,
+          1020,
+          224,
+          112
+        ],
+        [
+          1164,
+          1020,
+          224,
+          112
+        ],
+        [
+          1396,
+          1020,
+          224,
+          112
+        ],
+        [
+          1628,
+          1020,
+          224,
+          112
+        ],
+        [
+          4,
+          1140,
+          224,
+          112
+        ],
+        [
+          236,
+          1140,
+          224,
+          112
+        ],
+        [
+          468,
+          1140,
+          224,
+          112
+        ],
+        [
+          700,
+          1140,
+          224,
+          112
+        ]
+      ],
+      "introduced_in": "R3",
+      "pivot_normalized_note": "pivot_norm_* calculados sobre o retângulo do quadro",
+      "local_file": "source/eco_r3/eco_pad_particles.png",
+      "sha256": "94d55c8e4310db7426857e60ed7db01c003f8b394e69be715a21351c0e0581aa"
+    },
+    {
+      "name": "eco_pad_energy_rings",
+      "group": "eco_pad",
+      "layer": "continuous",
+      "mode": "loop",
+      "size": [
+        232,
+        112
+      ],
+      "frames": 24,
+      "fps_suggested": 16,
+      "pivot_px": [
+        116,
+        100
+      ],
+      "pivot_norm_top_left": [
+        0.5,
+        0.8929
+      ],
+      "pivot_norm_bottom_left": [
+        0.5,
+        0.1071
+      ],
+      "world_anchor_px": [
+        230,
+        650
+      ],
+      "anchor_kind": "fixed",
+      "attach_to": null,
+      "blend": "additive",
+      "z_hint": 24,
+      "trigger": "Durante a recarga, opcional.",
+      "description": "Duas ondas elípticas que sobem e se expandem.",
+      "r1_equivalent": null,
+      "change_from_r1": "Novo na R3.",
+      "strip": "strips/eco_pad_energy_rings.png",
+      "frame_files": [
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_00.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_01.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_02.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_03.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_04.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_05.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_06.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_07.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_08.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_09.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_10.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_11.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_12.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_13.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_14.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_15.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_16.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_17.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_18.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_19.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_20.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_21.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_22.png",
+        "frames/eco_pad_energy_rings/eco_pad_energy_rings_23.png"
+      ],
+      "atlas": "atlas_eco_pad.png",
+      "rects_px": [
+        [
+          996,
+          272,
+          232,
+          112
+        ],
+        [
+          1236,
+          272,
+          232,
+          112
+        ],
+        [
+          1476,
+          272,
+          232,
+          112
+        ],
+        [
+          1716,
+          272,
+          232,
+          112
+        ],
+        [
+          4,
+          540,
+          232,
+          112
+        ],
+        [
+          244,
+          540,
+          232,
+          112
+        ],
+        [
+          484,
+          540,
+          232,
+          112
+        ],
+        [
+          724,
+          540,
+          232,
+          112
+        ],
+        [
+          964,
+          540,
+          232,
+          112
+        ],
+        [
+          1204,
+          540,
+          232,
+          112
+        ],
+        [
+          1444,
+          540,
+          232,
+          112
+        ],
+        [
+          1684,
+          540,
+          232,
+          112
+        ],
+        [
+          4,
+          660,
+          232,
+          112
+        ],
+        [
+          244,
+          660,
+          232,
+          112
+        ],
+        [
+          484,
+          660,
+          232,
+          112
+        ],
+        [
+          724,
+          660,
+          232,
+          112
+        ],
+        [
+          964,
+          660,
+          232,
+          112
+        ],
+        [
+          1204,
+          660,
+          232,
+          112
+        ],
+        [
+          1444,
+          660,
+          232,
+          112
+        ],
+        [
+          1684,
+          660,
+          232,
+          112
+        ],
+        [
+          4,
+          780,
+          232,
+          112
+        ],
+        [
+          244,
+          780,
+          232,
+          112
+        ],
+        [
+          484,
+          780,
+          232,
+          112
+        ],
+        [
+          724,
+          780,
+          232,
+          112
+        ]
+      ],
+      "introduced_in": "R3",
+      "pivot_normalized_note": "pivot_norm_* calculados sobre o retângulo do quadro",
+      "local_file": "source/eco_r3/eco_pad_energy_rings.png",
+      "sha256": "13b54137e6d06f21bae93662da77b8748008d37a74acac5b6b87cb0927d4f9a8"
+    },
+    {
+      "name": "flydo_charge_aura",
+      "group": "flydo_fx",
+      "layer": "continuous",
+      "mode": "loop",
+      "size": [
+        256,
+        192
+      ],
+      "frames": 16,
+      "fps_suggested": 14,
+      "pivot_px": [
+        128,
+        108
+      ],
+      "pivot_norm_top_left": [
+        0.5,
+        0.5625
+      ],
+      "pivot_norm_bottom_left": [
+        0.5,
+        0.4375
+      ],
+      "world_anchor_px": null,
+      "anchor_kind": "dynamic",
+      "attach_to": "centro do Flydo real",
+      "blend": "additive",
+      "z_hint": 24,
+      "trigger": "Durante a troca de bateria/carga.",
+      "description": "Aura elíptica, anel que sobe e motes (sem silhueta).",
+      "r1_equivalent": null,
+      "change_from_r1": "Camada nova.",
+      "strip": "strips/flydo_charge_aura.png",
+      "frame_files": [
+        "frames/flydo_charge_aura/flydo_charge_aura_00.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_01.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_02.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_03.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_04.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_05.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_06.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_07.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_08.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_09.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_10.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_11.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_12.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_13.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_14.png",
+        "frames/flydo_charge_aura/flydo_charge_aura_15.png"
+      ],
+      "atlas": "atlas_flydo_fx.png",
+      "rects_px": [
+        [
+          532,
+          404,
+          256,
+          192
+        ],
+        [
+          796,
+          404,
+          256,
+          192
+        ],
+        [
+          1060,
+          404,
+          256,
+          192
+        ],
+        [
+          1324,
+          404,
+          256,
+          192
+        ],
+        [
+          1588,
+          404,
+          256,
+          192
+        ],
+        [
+          4,
+          604,
+          256,
+          192
+        ],
+        [
+          268,
+          604,
+          256,
+          192
+        ],
+        [
+          532,
+          604,
+          256,
+          192
+        ],
+        [
+          796,
+          604,
+          256,
+          192
+        ],
+        [
+          1060,
+          604,
+          256,
+          192
+        ],
+        [
+          1324,
+          604,
+          256,
+          192
+        ],
+        [
+          1588,
+          604,
+          256,
+          192
+        ],
+        [
+          4,
+          804,
+          256,
+          192
+        ],
+        [
+          268,
+          804,
+          256,
+          192
+        ],
+        [
+          532,
+          804,
+          256,
+          192
+        ],
+        [
+          796,
+          804,
+          256,
+          192
+        ]
+      ],
+      "introduced_in": "R2",
+      "local_file": "source/eco_r3/flydo_charge_aura.png",
+      "sha256": "bfc20825c2b7f82c4f6f235d5078e4e66119bcdb958e58e799c012d427c2afd6"
+    }
+  ]
+}

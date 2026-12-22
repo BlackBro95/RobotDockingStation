@@ -1,0 +1,5 @@
+PASS parked_loop 72 frames 24.0 FPS; correct anchors, alpha, source timing
+PASS charging_loop 576 frames 24.0 FPS; correct anchors, alpha, source timing
+PASS charging_pre 48 frames 60.0 FPS; correct anchors, alpha, source timing
+PASS charging_pst 48 frames 60.0 FPS; correct anchors, alpha, source timing
+PASS 144 sprite frames; original RGB, expected alpha, no overlap; 8 symbols; 2048x2048 atlas.

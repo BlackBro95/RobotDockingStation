@@ -1,0 +1,287 @@
+{
+  "bank": "rds_r4_worklight",
+  "atlas": [
+    2048,
+    2048
+  ],
+  "frames": 72,
+  "animations": [
+    {
+      "name": "work_start",
+      "fps": 60,
+      "frames": 36,
+      "effects": [
+        "work_lamp",
+        "work_lamp_glow",
+        "work_bench_glow",
+        "lamp_dust",
+        "work_lamp_flicker"
+      ],
+      "phase_source_frames": 0
+    },
+    {
+      "name": "work_loop",
+      "fps": 12,
+      "frames": 24,
+      "effects": [
+        "work_lamp",
+        "work_lamp_glow",
+        "work_bench_glow",
+        "lamp_dust"
+      ],
+      "phase_source_frames": 7
+    }
+  ],
+  "effects": [
+    {
+      "id": "work_lamp",
+      "bank": "rds_r4_worklight",
+      "kanim": "rds_r4_worklight_kanim",
+      "symbol": "rds_r4_worklight_work_lamp",
+      "clips": [
+        "work_lamp"
+      ],
+      "source": "R2",
+      "group": "lighting",
+      "dimensions": [
+        256,
+        224
+      ],
+      "frames": 12,
+      "pivot_px": [
+        128,
+        25
+      ],
+      "anchors_px": [
+        [
+          558,
+          309
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -42,
+          -491
+        ]
+      ],
+      "settings": {
+        "x": 558,
+        "y": 309,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 10,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Preparação/trabalho: bancada iluminada. Decorativa, não emite lux.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "work_lamp_glow",
+      "bank": "rds_r4_worklight",
+      "kanim": "rds_r4_worklight_kanim",
+      "symbol": "rds_r4_worklight_work_lamp_glow",
+      "clips": [
+        "work_lamp_glow"
+      ],
+      "source": "R2",
+      "group": "lighting",
+      "dimensions": [
+        176,
+        72
+      ],
+      "frames": 12,
+      "pivot_px": [
+        88,
+        36
+      ],
+      "anchors_px": [
+        [
+          558,
+          312
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -42,
+          -488
+        ]
+      ],
+      "settings": {
+        "x": 558,
+        "y": 312,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 11,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Junto com work_lamp: brilho da barra da luminária.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "work_bench_glow",
+      "bank": "rds_r4_worklight",
+      "kanim": "rds_r4_worklight_kanim",
+      "symbol": "rds_r4_worklight_work_bench_glow",
+      "clips": [
+        "work_bench_glow"
+      ],
+      "source": "R2",
+      "group": "lighting",
+      "dimensions": [
+        384,
+        80
+      ],
+      "frames": 12,
+      "pivot_px": [
+        192,
+        40
+      ],
+      "anchors_px": [
+        [
+          646,
+          622
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          46,
+          -178
+        ]
+      ],
+      "settings": {
+        "x": 646,
+        "y": 622,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 12,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Junto com work_lamp: luz sobre a cama de serviço.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "lamp_dust",
+      "bank": "rds_r4_worklight",
+      "kanim": "rds_r4_worklight_kanim",
+      "symbol": "rds_r4_worklight_lamp_dust",
+      "clips": [
+        "lamp_dust"
+      ],
+      "source": "R2",
+      "group": "lighting",
+      "dimensions": [
+        256,
+        224
+      ],
+      "frames": 24,
+      "pivot_px": [
+        128,
+        25
+      ],
+      "anchors_px": [
+        [
+          558,
+          309
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -42,
+          -491
+        ]
+      ],
+      "settings": {
+        "x": 558,
+        "y": 309,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 14,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Opcional, dentro do cone de luz.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "work_lamp_flicker",
+      "bank": "rds_r4_worklight",
+      "kanim": "rds_r4_worklight_kanim",
+      "symbol": "rds_r4_worklight_work_lamp_flicker",
+      "clips": [
+        "work_lamp_flicker"
+      ],
+      "source": "R2",
+      "group": "lighting",
+      "dimensions": [
+        256,
+        224
+      ],
+      "frames": 12,
+      "pivot_px": [
+        128,
+        25
+      ],
+      "anchors_px": [
+        [
+          558,
+          309
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -42,
+          -491
+        ]
+      ],
+      "settings": {
+        "x": 558,
+        "y": 309,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 20,
+        "blend": "lighter",
+        "layer": 13,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "oneshot",
+      "dynamic_preview": false,
+      "note": "Ao acender a luminária ou em instabilidade elétrica; sobrepor ao work_lamp.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    }
+  ],
+  "canvas": [
+    1200,
+    800
+  ],
+  "origin_px": [
+    600,
+    800
+  ],
+  "runtime_material": "inherit_dock_normal_alpha",
+  "note": "R4 lighter blend is approximated by native world alpha as in accepted ECO. BuildingUse, behind maintenance proxy. Beacons/status and contact FX deferred."
+}

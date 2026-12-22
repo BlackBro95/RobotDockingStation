@@ -1,0 +1,388 @@
+{
+  "bank": "rds_r5_eco_halo",
+  "atlas": [
+    2048,
+    2048
+  ],
+  "frames": 144,
+  "animations": {
+    "parked_loop": {
+      "fps": 24,
+      "frames": 72
+    },
+    "charging_loop": {
+      "fps": 24,
+      "frames": 576
+    },
+    "charging_pre": {
+      "fps": 60,
+      "frames": 48
+    },
+    "charging_pst": {
+      "fps": 60,
+      "frames": 48
+    }
+  },
+  "effects": [
+    {
+      "id": "eco_pad_glow",
+      "bank": "rds_r5_eco_halo",
+      "kanim": "rds_r5_eco_halo_kanim",
+      "symbol": "rds_r5_eco_halo_eco_pad_glow",
+      "clips": [
+        "eco_pad_glow"
+      ],
+      "source": "R3",
+      "group": "eco",
+      "dimensions": [
+        200,
+        100
+      ],
+      "frames": 12,
+      "pivot_px": [
+        100,
+        50
+      ],
+      "anchors_px": [
+        [
+          230,
+          675
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -370,
+          -125
+        ]
+      ],
+      "settings": {
+        "x": 230,
+        "y": 675,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 8,
+        "blend": "source-over",
+        "layer": 15,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "ECO_PARKED_OR_CHARGING",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "eco_work_lamp_green",
+      "bank": "rds_r5_eco_halo",
+      "kanim": "rds_r5_eco_halo_kanim",
+      "symbol": "rds_r5_eco_halo_eco_work_lamp_green",
+      "clips": [
+        "eco_work_lamp_green"
+      ],
+      "source": "LAB",
+      "group": "eco",
+      "dimensions": [
+        256,
+        224
+      ],
+      "frames": 12,
+      "pivot_px": [
+        128,
+        25
+      ],
+      "anchors_px": [
+        [
+          222,
+          350
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -378,
+          -450
+        ]
+      ],
+      "settings": {
+        "x": 222,
+        "y": 350,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 18,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Varia\u00e7\u00e3o da work_lamp R2: geometria, suavidade, alfa e 12 frames preservados; verde inspirado em eco_ring_pulse. Ativa automaticamente com ECO estacionado ou recarregando. Ajuste a intensidade ou escala conforme prefer\u00eancia.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "eco_pad_start",
+      "bank": "rds_r5_eco_halo",
+      "kanim": "rds_r5_eco_halo_kanim",
+      "symbol": "rds_r5_eco_halo_eco_pad_start",
+      "clips": [
+        "eco_pad_start"
+      ],
+      "source": "R3 ECO December 20",
+      "group": "eco_halo",
+      "dimensions": [
+        184,
+        44
+      ],
+      "frames": 16,
+      "pivot_px": [
+        92,
+        22
+      ],
+      "anchors_px": [
+        [
+          230,
+          650
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -370,
+          -150
+        ]
+      ],
+      "settings": {
+        "fps": 20,
+        "blend": "source-over",
+        "layer": 20
+      },
+      "mode_original": "oneshot_in",
+      "dynamic_preview": false,
+      "note": "Igni\u00e7\u00e3o gradual esquerda->direita com frente brilhante.",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "eco_pad_charge_loop",
+      "bank": "rds_r5_eco_halo",
+      "kanim": "rds_r5_eco_halo_kanim",
+      "symbol": "rds_r5_eco_halo_eco_pad_charge_loop",
+      "clips": [
+        "eco_pad_charge_loop"
+      ],
+      "source": "R3 ECO December 20",
+      "group": "eco_halo",
+      "dimensions": [
+        184,
+        44
+      ],
+      "frames": 24,
+      "pivot_px": [
+        92,
+        22
+      ],
+      "anchors_px": [
+        [
+          230,
+          650
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -370,
+          -150
+        ]
+      ],
+      "settings": {
+        "fps": 16,
+        "blend": "source-over",
+        "layer": 20
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Pulsa\u00e7\u00e3o verde com onda que percorre os segmentos.",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "eco_pad_stop",
+      "bank": "rds_r5_eco_halo",
+      "kanim": "rds_r5_eco_halo_kanim",
+      "symbol": "rds_r5_eco_halo_eco_pad_stop",
+      "clips": [
+        "eco_pad_stop"
+      ],
+      "source": "R3 ECO December 20",
+      "group": "eco_halo",
+      "dimensions": [
+        184,
+        44
+      ],
+      "frames": 16,
+      "pivot_px": [
+        92,
+        22
+      ],
+      "anchors_px": [
+        [
+          230,
+          650
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -370,
+          -150
+        ]
+      ],
+      "settings": {
+        "fps": 20,
+        "blend": "source-over",
+        "layer": 20
+      },
+      "mode_original": "oneshot_out",
+      "dynamic_preview": false,
+      "note": "Apagar gradual direita->esquerda.",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "eco_pad_particles",
+      "bank": "rds_r5_eco_halo",
+      "kanim": "rds_r5_eco_halo_kanim",
+      "symbol": "rds_r5_eco_halo_eco_pad_particles",
+      "clips": [
+        "eco_pad_particles"
+      ],
+      "source": "R3 ECO December 20",
+      "group": "eco_halo",
+      "dimensions": [
+        224,
+        112
+      ],
+      "frames": 24,
+      "pivot_px": [
+        112,
+        100
+      ],
+      "anchors_px": [
+        [
+          230,
+          650
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -370,
+          -150
+        ]
+      ],
+      "settings": {
+        "fps": 16,
+        "blend": "source-over",
+        "layer": 23
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Pontos verdes nascem na faixa e sobem ~82 px.",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "eco_pad_energy_rings",
+      "bank": "rds_r5_eco_halo",
+      "kanim": "rds_r5_eco_halo_kanim",
+      "symbol": "rds_r5_eco_halo_eco_pad_energy_rings",
+      "clips": [
+        "eco_pad_energy_rings"
+      ],
+      "source": "R3 ECO December 20",
+      "group": "eco_halo",
+      "dimensions": [
+        232,
+        112
+      ],
+      "frames": 24,
+      "pivot_px": [
+        116,
+        100
+      ],
+      "anchors_px": [
+        [
+          230,
+          650
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -370,
+          -150
+        ]
+      ],
+      "settings": {
+        "fps": 16,
+        "blend": "source-over",
+        "layer": 24
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Duas ondas el\u00edpticas que sobem e se expandem.",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "flydo_charge_aura",
+      "bank": "rds_r5_eco_halo",
+      "kanim": "rds_r5_eco_halo_kanim",
+      "symbol": "rds_r5_eco_halo_flydo_charge_aura",
+      "clips": [
+        "flydo_charge_aura"
+      ],
+      "source": "R3 ECO December 20",
+      "group": "eco_halo",
+      "dimensions": [
+        256,
+        192
+      ],
+      "frames": 16,
+      "pivot_px": [
+        128,
+        108
+      ],
+      "anchors_px": [
+        [
+          224,
+          574
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -376,
+          -226
+        ]
+      ],
+      "settings": {
+        "fps": 14,
+        "blend": "source-over",
+        "layer": 24
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Aura el\u00edptica, anel que sobe e motes (sem silhueta).",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    }
+  ],
+  "alpha_gains": {
+    "eco_pad_glow": 1,
+    "eco_work_lamp_green": 1,
+    "eco_pad_start": 1.35,
+    "eco_pad_charge_loop": 1.35,
+    "eco_pad_stop": 1.35,
+    "eco_pad_particles": 1.7,
+    "eco_pad_energy_rings": 1.7,
+    "flydo_charge_aura": 1.7
+  },
+  "archive_sha256": "8bcb2772c46ca571d2c6e463d64b1073234eb6e26b13b67eec8ae850ee1efb59",
+  "note": "Same native ECO foreground, fixed aura center provisional; no old ring during charge; alpha blend."
+}

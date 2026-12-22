@@ -1,0 +1,695 @@
+{
+  "bank": "rds_r4_console",
+  "atlas": [
+    1024,
+    2048
+  ],
+  "frames": 127,
+  "animations": [
+    {
+      "name": "console_idle",
+      "fps": 60,
+      "frames": 240
+    },
+    {
+      "name": "console_work",
+      "fps": 60,
+      "frames": 240
+    },
+    {
+      "name": "gesture_map",
+      "fps": 24,
+      "frames": 97
+    }
+  ],
+  "effects": [
+    {
+      "id": "diagnostic_scan",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_diagnostic_scan",
+      "clips": [
+        "diagnostic_scan"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        96,
+        96
+      ],
+      "frames": 12,
+      "pivot_px": [
+        48,
+        48
+      ],
+      "anchors_px": [
+        [
+          1029,
+          469
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          429,
+          -331
+        ]
+      ],
+      "settings": {
+        "x": 1029,
+        "y": 469,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Monitor superior enquanto há serviço ativo.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "diagnostic_blips",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_diagnostic_blips",
+      "clips": [
+        "diagnostic_blips"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        96,
+        96
+      ],
+      "frames": 12,
+      "pivot_px": [
+        48,
+        48
+      ],
+      "anchors_px": [
+        [
+          1029,
+          469
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          429,
+          -331
+        ]
+      ],
+      "settings": {
+        "x": 1029,
+        "y": 469,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Opcional, junto com diagnostic_scan (mesmo fps e mesma fase).",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "main_control",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_main_control",
+      "clips": [
+        "main_control"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        44,
+        44
+      ],
+      "frames": 12,
+      "pivot_px": [
+        22,
+        22
+      ],
+      "anchors_px": [
+        [
+          884,
+          609
+        ],
+        [
+          932,
+          609
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          284,
+          -191
+        ],
+        [
+          332,
+          -191
+        ]
+      ],
+      "settings": {
+        "x": 884,
+        "y": 609,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "B1/B2 em operação contínua.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "main_control_touch",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_main_control_touch",
+      "clips": [
+        "main_control_touch"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        44,
+        44
+      ],
+      "frames": 10,
+      "pivot_px": [
+        22,
+        22
+      ],
+      "anchors_px": [
+        [
+          884,
+          609
+        ],
+        [
+          932,
+          609
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          284,
+          -191
+        ],
+        [
+          332,
+          -191
+        ]
+      ],
+      "settings": {
+        "x": 884,
+        "y": 609,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 20,
+        "blend": "lighter",
+        "layer": 31,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "oneshot",
+      "dynamic_preview": false,
+      "note": "Resposta ao gesto do duplicante em B1/B2.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "palm_touch",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_palm_touch",
+      "clips": [
+        "palm_touch"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        112,
+        112
+      ],
+      "frames": 12,
+      "pivot_px": [
+        56,
+        56
+      ],
+      "anchors_px": [
+        [
+          1047,
+          587
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          447,
+          -213
+        ]
+      ],
+      "settings": {
+        "x": 1047,
+        "y": 587,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 20,
+        "blend": "lighter",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "oneshot",
+      "dynamic_preview": false,
+      "note": "Evento de mão aberta no painel tátil (A4/A5/B4/B5).",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "button_ack",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_button_ack",
+      "clips": [
+        "button_ack"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        56,
+        56
+      ],
+      "frames": 10,
+      "pivot_px": [
+        28,
+        28
+      ],
+      "anchors_px": [
+        [
+          1124,
+          609
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          524,
+          -191
+        ]
+      ],
+      "settings": {
+        "x": 1124,
+        "y": 609,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 20,
+        "blend": "lighter",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "oneshot",
+      "dynamic_preview": false,
+      "note": "Confirmação em B6 ao tocar com o dedo.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "status_led",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_status_led",
+      "clips": [
+        "status_led_0",
+        "status_led_1",
+        "status_led_2"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 3,
+      "pivot_px": [
+        12,
+        12
+      ],
+      "anchors_px": [
+        [
+          1113,
+          555
+        ],
+        [
+          1128,
+          555
+        ],
+        [
+          1143,
+          555
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          513,
+          -245
+        ],
+        [
+          528,
+          -245
+        ],
+        [
+          543,
+          -245
+        ]
+      ],
+      "settings": {
+        "x": 1113,
+        "y": 555,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "states",
+      "dynamic_preview": false,
+      "note": "Quadro 0=verde, 1=âmbar, 2=vermelho segundo o estado real; nunca em sequência.",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "led_blink_green",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_led_blink_green",
+      "clips": [
+        "led_blink_green"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 8,
+      "pivot_px": [
+        12,
+        12
+      ],
+      "anchors_px": [
+        [
+          1113,
+          555
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          513,
+          -245
+        ]
+      ],
+      "settings": {
+        "x": 1113,
+        "y": 555,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 10,
+        "blend": "source-over",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "LED green piscando suavemente (alerta/atividade), uma faixa por cor.",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "led_blink_amber",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_led_blink_amber",
+      "clips": [
+        "led_blink_amber"
+      ],
+      "source": "R2",
+      "group": "console",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 8,
+      "pivot_px": [
+        12,
+        12
+      ],
+      "anchors_px": [
+        [
+          1128,
+          555
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          528,
+          -245
+        ]
+      ],
+      "settings": {
+        "x": 1128,
+        "y": 555,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 10,
+        "blend": "source-over",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "LED amber piscando suavemente (alerta/atividade), uma faixa por cor.",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "bay_status",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_bay_status",
+      "clips": [
+        "bay_status"
+      ],
+      "source": "R2",
+      "group": "lighting",
+      "dimensions": [
+        32,
+        24
+      ],
+      "frames": 12,
+      "pivot_px": [
+        16,
+        11
+      ],
+      "anchors_px": [
+        [
+          490,
+          696
+        ],
+        [
+          650,
+          696
+        ],
+        [
+          806,
+          696
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          -110,
+          -104
+        ],
+        [
+          50,
+          -104
+        ],
+        [
+          206,
+          -104
+        ]
+      ],
+      "settings": {
+        "x": 490,
+        "y": 696,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "source-over",
+        "layer": 30,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Indicadores da bancada em trabalho (escolher uma cor por estado).",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "beacon_work",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_beacon_work",
+      "clips": [
+        "beacon_work"
+      ],
+      "source": "R2",
+      "group": "lighting",
+      "dimensions": [
+        100,
+        100
+      ],
+      "frames": 12,
+      "pivot_px": [
+        50,
+        50
+      ],
+      "anchors_px": [
+        [
+          1048,
+          118
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          448,
+          -682
+        ]
+      ],
+      "settings": {
+        "x": 1048,
+        "y": 118,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 40,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Trabalho em curso; sem flash agressivo.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "beacon_beam",
+      "bank": "rds_r4_console",
+      "kanim": "rds_r4_console_kanim",
+      "symbol": "rds_r4_console_beacon_beam",
+      "clips": [
+        "beacon_beam"
+      ],
+      "source": "R2",
+      "group": "lighting",
+      "dimensions": [
+        220,
+        110
+      ],
+      "frames": 16,
+      "pivot_px": [
+        110,
+        55
+      ],
+      "anchors_px": [
+        [
+          1048,
+          118
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          448,
+          -682
+        ]
+      ],
+      "settings": {
+        "x": 1048,
+        "y": 118,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 16,
+        "blend": "lighter",
+        "layer": 40,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": false,
+      "note": "Junto com beacon_work.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": false
+    }
+  ],
+  "gesture_windows": [
+    {
+      "id": "main_control_touch",
+      "start": 0.04,
+      "end": 0.3
+    },
+    {
+      "id": "button_ack",
+      "start": 0.43746409050463947,
+      "end": 0.5774640905046395
+    },
+    {
+      "id": "palm_touch",
+      "start": 0.4919613575695945,
+      "end": 0.6419613575695946
+    }
+  ],
+  "gesture_phase_frames": 96,
+  "gesture_calibration": {
+    "period_s": 3.9335,
+    "finger_advance_s": 0.6000000000000005,
+    "palm_advance_s": 1.133,
+    "finger_contacts_s": [
+      4.8,
+      8.7,
+      12.667
+    ],
+    "palm_contact_s": 5.1,
+    "palm_growth_s": 6.233,
+    "palm_off_s": 6.567,
+    "overlap": "independent composition in same gesture_map"
+  },
+  "canvas": [
+    1200,
+    800
+  ],
+  "origin_px": [
+    600,
+    800
+  ],
+  "runtime_material": "inherit_dock_normal_alpha",
+  "note": "Idle powered green; authorized maintenance amber, radar, controls, bay indicators and beacon. Gesture phase calibrated from user video in fix1, not measured native contact indices; only advanced-crafting working_loop. Off unpowered. Red/alert reserved."
+}

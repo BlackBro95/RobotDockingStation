@@ -1,0 +1,2 @@
+PASS: 2 separate loops / 32 pixel-exact frames / 12 FPS / anchors fixed to R4 calibration.
+Atlas 512x1024; 2.0 MiB theoretical RGBA, not measured memory.

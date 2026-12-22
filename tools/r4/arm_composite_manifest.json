@@ -1,0 +1,772 @@
+{
+  "bank": "rds_r4_arm_composite",
+  "atlas": [
+    1024,
+    2048
+  ],
+  "frames": 86,
+  "animations": {
+    "rest": 1,
+    "battery_cartridge": 571,
+    "recovery_disassembly": 547,
+    "standby_power_cycle": 450,
+    "cartridge_fx": 571,
+    "repair_fx": 547,
+    "dismantle_fx": 547,
+    "reset_fx": 450
+  },
+  "effects": [
+    {
+      "id": "arm_mount",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_arm_mount",
+      "clips": [
+        "arm_mount_0"
+      ],
+      "source": "rds_r4_hydraulic_arm",
+      "group": "arm_composite",
+      "dimensions": [
+        184,
+        128
+      ],
+      "frames": 1,
+      "pivot_px": [
+        92.0,
+        13.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged approved source pixels and pivot",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "arm_upper",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_arm_upper",
+      "clips": [
+        "arm_upper_0"
+      ],
+      "source": "rds_r4_hydraulic_arm",
+      "group": "arm_composite",
+      "dimensions": [
+        216,
+        170
+      ],
+      "frames": 1,
+      "pivot_px": [
+        49.0,
+        35.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged approved source pixels and pivot",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "arm_lower",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_arm_lower",
+      "clips": [
+        "arm_lower_0"
+      ],
+      "source": "rds_r4_hydraulic_arm",
+      "group": "arm_composite",
+      "dimensions": [
+        175,
+        121
+      ],
+      "frames": 1,
+      "pivot_px": [
+        131.0,
+        48.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged approved source pixels and pivot",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "arm_tool",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_arm_tool",
+      "clips": [
+        "arm_tool_0"
+      ],
+      "source": "rds_r4_hydraulic_arm",
+      "group": "arm_composite",
+      "dimensions": [
+        99,
+        143
+      ],
+      "frames": 1,
+      "pivot_px": [
+        77.0,
+        16.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged approved source pixels and pivot",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "arm_rod",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_arm_rod",
+      "clips": [
+        "arm_rod_0"
+      ],
+      "source": "rds_r4_hydraulic_arm",
+      "group": "arm_composite",
+      "dimensions": [
+        100,
+        7
+      ],
+      "frames": 1,
+      "pivot_px": [
+        0.0,
+        3.5
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged approved source pixels and pivot",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "arm_cylinder",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_arm_cylinder",
+      "clips": [
+        "arm_cylinder_0"
+      ],
+      "source": "rds_r4_hydraulic_arm",
+      "group": "arm_composite",
+      "dimensions": [
+        100,
+        12
+      ],
+      "frames": 1,
+      "pivot_px": [
+        0.0,
+        6.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged approved source pixels and pivot",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "arm_seal",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_arm_seal",
+      "clips": [
+        "arm_seal_0"
+      ],
+      "source": "rds_r4_hydraulic_arm",
+      "group": "arm_composite",
+      "dimensions": [
+        6,
+        11
+      ],
+      "frames": 1,
+      "pivot_px": [
+        3.0,
+        5.5
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged approved source pixels and pivot",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "arm_pin",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_arm_pin",
+      "clips": [
+        "arm_pin_0"
+      ],
+      "source": "rds_r4_hydraulic_arm",
+      "group": "arm_composite",
+      "dimensions": [
+        14,
+        14
+      ],
+      "frames": 1,
+      "pivot_px": [
+        7.0,
+        7.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged approved source pixels and pivot",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "fx_tool_tip_glow_cyan",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_fx_tool_tip_glow_cyan",
+      "clips": [
+        "fx_tool_tip_glow_cyan_0",
+        "fx_tool_tip_glow_cyan_1",
+        "fx_tool_tip_glow_cyan_2",
+        "fx_tool_tip_glow_cyan_3",
+        "fx_tool_tip_glow_cyan_4",
+        "fx_tool_tip_glow_cyan_5",
+        "fx_tool_tip_glow_cyan_6",
+        "fx_tool_tip_glow_cyan_7"
+      ],
+      "source": "rds_r4_tool_fx",
+      "group": "arm_composite",
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "pivot_px": [
+        32.0,
+        32.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged arm pixels and pivots; reinforced FX alpha only",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "fx_tool_tip_glow",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_fx_tool_tip_glow",
+      "clips": [
+        "fx_tool_tip_glow_0",
+        "fx_tool_tip_glow_1",
+        "fx_tool_tip_glow_2",
+        "fx_tool_tip_glow_3",
+        "fx_tool_tip_glow_4",
+        "fx_tool_tip_glow_5",
+        "fx_tool_tip_glow_6",
+        "fx_tool_tip_glow_7"
+      ],
+      "source": "rds_r4_tool_fx",
+      "group": "arm_composite",
+      "dimensions": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "pivot_px": [
+        32.0,
+        32.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged arm pixels and pivots; reinforced FX alpha only",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "fx_tool_sparks",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_fx_tool_sparks",
+      "clips": [
+        "fx_tool_sparks_0",
+        "fx_tool_sparks_1",
+        "fx_tool_sparks_2",
+        "fx_tool_sparks_3",
+        "fx_tool_sparks_4",
+        "fx_tool_sparks_5",
+        "fx_tool_sparks_6",
+        "fx_tool_sparks_7",
+        "fx_tool_sparks_8",
+        "fx_tool_sparks_9",
+        "fx_tool_sparks_10",
+        "fx_tool_sparks_11"
+      ],
+      "source": "rds_r4_tool_fx",
+      "group": "arm_composite",
+      "dimensions": [
+        144,
+        144
+      ],
+      "frames": 12,
+      "pivot_px": [
+        72.0,
+        72.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged arm pixels and pivots; reinforced FX alpha only",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "fx_tool_sparks_v2",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_fx_tool_sparks_v2",
+      "clips": [
+        "fx_tool_sparks_v2_0",
+        "fx_tool_sparks_v2_1",
+        "fx_tool_sparks_v2_2",
+        "fx_tool_sparks_v2_3",
+        "fx_tool_sparks_v2_4",
+        "fx_tool_sparks_v2_5",
+        "fx_tool_sparks_v2_6",
+        "fx_tool_sparks_v2_7",
+        "fx_tool_sparks_v2_8",
+        "fx_tool_sparks_v2_9",
+        "fx_tool_sparks_v2_10",
+        "fx_tool_sparks_v2_11"
+      ],
+      "source": "rds_r4_tool_fx",
+      "group": "arm_composite",
+      "dimensions": [
+        144,
+        144
+      ],
+      "frames": 12,
+      "pivot_px": [
+        72.0,
+        72.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged arm pixels and pivots; reinforced FX alpha only",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "fx_electrical_arcs",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_fx_electrical_arcs",
+      "clips": [
+        "fx_electrical_arcs_0",
+        "fx_electrical_arcs_1",
+        "fx_electrical_arcs_2",
+        "fx_electrical_arcs_3",
+        "fx_electrical_arcs_4",
+        "fx_electrical_arcs_5",
+        "fx_electrical_arcs_6",
+        "fx_electrical_arcs_7",
+        "fx_electrical_arcs_8",
+        "fx_electrical_arcs_9",
+        "fx_electrical_arcs_10",
+        "fx_electrical_arcs_11"
+      ],
+      "source": "rds_r4_tool_fx",
+      "group": "arm_composite",
+      "dimensions": [
+        160,
+        140
+      ],
+      "frames": 12,
+      "pivot_px": [
+        80.0,
+        70.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged arm pixels and pivots; reinforced FX alpha only",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "fx_maint_steam",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_fx_maint_steam",
+      "clips": [
+        "fx_maint_steam_0",
+        "fx_maint_steam_1",
+        "fx_maint_steam_2",
+        "fx_maint_steam_3",
+        "fx_maint_steam_4",
+        "fx_maint_steam_5",
+        "fx_maint_steam_6",
+        "fx_maint_steam_7",
+        "fx_maint_steam_8",
+        "fx_maint_steam_9",
+        "fx_maint_steam_10",
+        "fx_maint_steam_11",
+        "fx_maint_steam_12",
+        "fx_maint_steam_13"
+      ],
+      "source": "rds_r4_tool_fx",
+      "group": "arm_composite",
+      "dimensions": [
+        96,
+        112
+      ],
+      "frames": 14,
+      "pivot_px": [
+        48.0,
+        100.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged arm pixels and pivots; reinforced FX alpha only",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    },
+    {
+      "id": "fx_diagnostic_scan",
+      "bank": "rds_r4_arm_composite",
+      "kanim": "rds_r4_arm_composite_kanim",
+      "symbol": "rds_r4_arm_composite_fx_diagnostic_scan",
+      "clips": [
+        "fx_diagnostic_scan_0",
+        "fx_diagnostic_scan_1",
+        "fx_diagnostic_scan_2",
+        "fx_diagnostic_scan_3",
+        "fx_diagnostic_scan_4",
+        "fx_diagnostic_scan_5",
+        "fx_diagnostic_scan_6",
+        "fx_diagnostic_scan_7",
+        "fx_diagnostic_scan_8",
+        "fx_diagnostic_scan_9",
+        "fx_diagnostic_scan_10",
+        "fx_diagnostic_scan_11"
+      ],
+      "source": "rds_r4_tool_fx",
+      "group": "arm_composite",
+      "dimensions": [
+        96,
+        96
+      ],
+      "frames": 12,
+      "pivot_px": [
+        48.0,
+        48.0
+      ],
+      "anchors_px": [
+        [
+          600,
+          800
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          0,
+          0
+        ]
+      ],
+      "settings": {
+        "fps": 0,
+        "blend": "source-over",
+        "layer": 0
+      },
+      "mode_original": "static",
+      "dynamic_preview": false,
+      "note": "Unchanged arm pixels and pivots; reinforced FX alpha only",
+      "runtime_blend_required": false,
+      "recalc_anchor_on_runtime": false
+    }
+  ],
+  "composites": {
+    "cartridge_fx": "battery_cartridge",
+    "repair_fx": "recovery_disassembly",
+    "dismantle_fx": "recovery_disassembly",
+    "reset_fx": "standby_power_cycle"
+  },
+  "elements": 33713,
+  "clip_frames": 3684,
+  "max_elements": 10,
+  "source_hashes": {
+    "rds_r4_hydraulic_arm": "6e7dd64e4f26ad19387f30c6a3f41aadb644738fcd7ff853674fbf729b8e3f59",
+    "rds_r4_tool_fx": "c0d6151b96f5b3b39364e495339064cd8db10c764768c23dd11ee8b3863551c9"
+  },
+  "boost": {
+    "tool_tip_glow_cyan": {
+      "texture_alpha": 3.0,
+      "scale": 1.55,
+      "element_alpha": 1.0
+    },
+    "tool_tip_glow": {
+      "texture_alpha": 3.0,
+      "scale": 1.55,
+      "element_alpha": 1.35
+    },
+    "tool_sparks": {
+      "texture_alpha": 3.0,
+      "scale": 1.75,
+      "element_alpha": 1.25
+    },
+    "tool_sparks_v2": {
+      "texture_alpha": 3.0,
+      "scale": 1.75,
+      "element_alpha": 1.25
+    },
+    "electrical_arcs": {
+      "texture_alpha": 2.8,
+      "scale": 1.65,
+      "element_alpha": 1.35
+    },
+    "maint_steam": {
+      "texture_alpha": 2.2,
+      "scale": 1.5,
+      "element_alpha": 1.3
+    },
+    "diagnostic_scan": {
+      "texture_alpha": 2.0,
+      "scale": 1.25,
+      "element_alpha": 1.4
+    }
+  },
+  "note": "Same controller and batch; arm source pixels and transforms exact; FX alpha and size increased around unchanged pivot; same frames and contact masks."
+}

@@ -1,0 +1,1412 @@
+{
+  "source_lab_sha256": "9e55bbe16697d16815310fd53e8055ec7f6fcc12472d0a6591be2b216bc1458b",
+  "effects": [
+    {
+      "id": "diagnostic_scan",
+      "source": "R2",
+      "group": "console",
+      "w": 96,
+      "h": 96,
+      "pivot": [
+        48,
+        48
+      ],
+      "anchors": [
+        [
+          1029,
+          469
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Monitor superior enquanto há serviço ativo.",
+      "file": "source/effects/diagnostic_scan.png",
+      "sha256": "5befdd5ce830524f311fb4cb9d00772a98436f00e47fbcb77727e01a7558c1b8"
+    },
+    {
+      "id": "diagnostic_blips",
+      "source": "R2",
+      "group": "console",
+      "w": 96,
+      "h": 96,
+      "pivot": [
+        48,
+        48
+      ],
+      "anchors": [
+        [
+          1029,
+          469
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Opcional, junto com diagnostic_scan (mesmo fps e mesma fase).",
+      "file": "source/effects/diagnostic_blips.png",
+      "sha256": "9e61df226855abc0617b3df6307cfd7fafd6564af7177ef83215f2662930d095"
+    },
+    {
+      "id": "diagnostic_alert",
+      "source": "R2",
+      "group": "console",
+      "w": 96,
+      "h": 96,
+      "pivot": [
+        48,
+        48
+      ],
+      "anchors": [
+        [
+          1029,
+          469
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 31,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Quando o estado do serviço exigir atenção (substitui/sobrepõe a varredura verde).",
+      "file": "source/effects/diagnostic_alert.png",
+      "sha256": "337bc0e3737077b0742d500b93b39086830e8f8c7b930e9a32cdc53694101624"
+    },
+    {
+      "id": "main_control",
+      "source": "R2",
+      "group": "console",
+      "w": 44,
+      "h": 44,
+      "pivot": [
+        22,
+        22
+      ],
+      "anchors": [
+        [
+          884,
+          609
+        ],
+        [
+          932,
+          609
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "B1/B2 em operação contínua.",
+      "file": "source/effects/main_control.png",
+      "sha256": "4aa4a1e0a5c80df38b982cb1b85f69603c2148bfafdc2096d6f668a6cbc809f7"
+    },
+    {
+      "id": "main_control_touch",
+      "source": "R2",
+      "group": "console",
+      "w": 44,
+      "h": 44,
+      "pivot": [
+        22,
+        22
+      ],
+      "anchors": [
+        [
+          884,
+          609
+        ],
+        [
+          932,
+          609
+        ]
+      ],
+      "frames": 10,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 31,
+      "mode": "oneshot",
+      "dynamic": false,
+      "note": "Resposta ao gesto do duplicante em B1/B2.",
+      "file": "source/effects/main_control_touch.png",
+      "sha256": "83e63a7ab040e12c708eb1c05394da1b42e88e6c6c0641b5dfbbd842178b8af0"
+    },
+    {
+      "id": "palm_touch",
+      "source": "R2",
+      "group": "console",
+      "w": 112,
+      "h": 112,
+      "pivot": [
+        56,
+        56
+      ],
+      "anchors": [
+        [
+          1047,
+          587
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 30,
+      "mode": "oneshot",
+      "dynamic": false,
+      "note": "Evento de mão aberta no painel tátil (A4/A5/B4/B5).",
+      "file": "source/effects/palm_touch.png",
+      "sha256": "70fbd26d0821664e6d62033e7f0f6034271609dc20dc9a1abfaa449e3a27e3e4"
+    },
+    {
+      "id": "button_ack",
+      "source": "R2",
+      "group": "console",
+      "w": 56,
+      "h": 56,
+      "pivot": [
+        28,
+        28
+      ],
+      "anchors": [
+        [
+          1124,
+          609
+        ]
+      ],
+      "frames": 10,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 30,
+      "mode": "oneshot",
+      "dynamic": false,
+      "note": "Confirmação em B6 ao tocar com o dedo.",
+      "file": "source/effects/button_ack.png",
+      "sha256": "a5f513636def02b82ad43b28e4173f1704df8ffb74ad7d60b19f3be59e915242"
+    },
+    {
+      "id": "status_led",
+      "source": "R2",
+      "group": "console",
+      "w": 24,
+      "h": 24,
+      "pivot": [
+        12,
+        12
+      ],
+      "anchors": [
+        [
+          1113,
+          555
+        ],
+        [
+          1128,
+          555
+        ],
+        [
+          1143,
+          555
+        ]
+      ],
+      "frames": 3,
+      "fps": 0,
+      "blend": "source-over",
+      "layer": 30,
+      "mode": "states",
+      "dynamic": false,
+      "note": "Quadro 0=verde, 1=âmbar, 2=vermelho segundo o estado real; nunca em sequência.",
+      "file": "source/effects/status_led.png",
+      "sha256": "03ccc7e158b4c887691cf3553655d2b897b9d6812c47fa77db6ec10d53447c97"
+    },
+    {
+      "id": "led_blink_green",
+      "source": "R2",
+      "group": "console",
+      "w": 24,
+      "h": 24,
+      "pivot": [
+        12,
+        12
+      ],
+      "anchors": [
+        [
+          1113,
+          555
+        ]
+      ],
+      "frames": 8,
+      "fps": 10,
+      "blend": "source-over",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "LED green piscando suavemente (alerta/atividade), uma faixa por cor.",
+      "file": "source/effects/led_blink_green.png",
+      "sha256": "ffe70c3b688a8ba5146cae66437cef3f20251c3293065ad615daa5c2213d3a05"
+    },
+    {
+      "id": "led_blink_amber",
+      "source": "R2",
+      "group": "console",
+      "w": 24,
+      "h": 24,
+      "pivot": [
+        12,
+        12
+      ],
+      "anchors": [
+        [
+          1128,
+          555
+        ]
+      ],
+      "frames": 8,
+      "fps": 10,
+      "blend": "source-over",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "LED amber piscando suavemente (alerta/atividade), uma faixa por cor.",
+      "file": "source/effects/led_blink_amber.png",
+      "sha256": "fd45bda14f57ba4fecbd92938bba12dd2f25f607a528af5b19d5337d362619e9"
+    },
+    {
+      "id": "led_blink_red",
+      "source": "R2",
+      "group": "console",
+      "w": 24,
+      "h": 24,
+      "pivot": [
+        12,
+        12
+      ],
+      "anchors": [
+        [
+          1143,
+          555
+        ]
+      ],
+      "frames": 8,
+      "fps": 10,
+      "blend": "source-over",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "LED red piscando suavemente (alerta/atividade), uma faixa por cor.",
+      "file": "source/effects/led_blink_red.png",
+      "sha256": "da86f295b0355a391419ce8e4295078ca627ad900fbd2548673f5bd5b8eb7c8b"
+    },
+    {
+      "id": "beacon_work",
+      "source": "R2",
+      "group": "lighting",
+      "w": 100,
+      "h": 100,
+      "pivot": [
+        50,
+        50
+      ],
+      "anchors": [
+        [
+          1048,
+          118
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 40,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Trabalho em curso; sem flash agressivo.",
+      "file": "source/effects/beacon_work.png",
+      "sha256": "53137ed3263e051d977f47600584c6f9ea1032912e43047dca9c124660c2c569"
+    },
+    {
+      "id": "beacon_beam",
+      "source": "R2",
+      "group": "lighting",
+      "w": 220,
+      "h": 110,
+      "pivot": [
+        110,
+        55
+      ],
+      "anchors": [
+        [
+          1048,
+          118
+        ]
+      ],
+      "frames": 16,
+      "fps": 16,
+      "blend": "lighter",
+      "layer": 40,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Junto com beacon_work.",
+      "file": "source/effects/beacon_beam.png",
+      "sha256": "e7b713403787b8e30bbff38655d0d7592c87f6ac1ceb6afe35b8a00ca685e476"
+    },
+    {
+      "id": "work_lamp",
+      "source": "R2",
+      "group": "lighting",
+      "w": 256,
+      "h": 224,
+      "pivot": [
+        128,
+        25
+      ],
+      "anchors": [
+        [
+          558,
+          309
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 10,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Preparação/trabalho: bancada iluminada. Decorativa, não emite lux.",
+      "file": "source/effects/work_lamp.png",
+      "sha256": "abfada31981bdd655679f62e4e34ee4c238f7f84e5b094773772b680569a3112"
+    },
+    {
+      "id": "work_lamp_glow",
+      "source": "R2",
+      "group": "lighting",
+      "w": 176,
+      "h": 72,
+      "pivot": [
+        88,
+        36
+      ],
+      "anchors": [
+        [
+          558,
+          312
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 11,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Junto com work_lamp: brilho da barra da luminária.",
+      "file": "source/effects/work_lamp_glow.png",
+      "sha256": "8f5cb1c5981a9fe1d99578104b523ed68175a3b93845c3df6599ebf6926c0fe2"
+    },
+    {
+      "id": "work_bench_glow",
+      "source": "R2",
+      "group": "lighting",
+      "w": 384,
+      "h": 80,
+      "pivot": [
+        192,
+        40
+      ],
+      "anchors": [
+        [
+          646,
+          622
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 12,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Junto com work_lamp: luz sobre a cama de serviço.",
+      "file": "source/effects/work_bench_glow.png",
+      "sha256": "457f455252a288502e19f5989df832fdf410dfd23ab3e76afdfd82282d1dba30"
+    },
+    {
+      "id": "work_lamp_flicker",
+      "source": "R2",
+      "group": "lighting",
+      "w": 256,
+      "h": 224,
+      "pivot": [
+        128,
+        25
+      ],
+      "anchors": [
+        [
+          558,
+          309
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 13,
+      "mode": "oneshot",
+      "dynamic": false,
+      "note": "Ao acender a luminária ou em instabilidade elétrica; sobrepor ao work_lamp.",
+      "file": "source/effects/work_lamp_flicker.png",
+      "sha256": "44db58870f0c30577a81f3dec76bf3aa1048a67e3f6281c543ea0925ba76a780"
+    },
+    {
+      "id": "lamp_dust",
+      "source": "R2",
+      "group": "lighting",
+      "w": 256,
+      "h": 224,
+      "pivot": [
+        128,
+        25
+      ],
+      "anchors": [
+        [
+          558,
+          309
+        ]
+      ],
+      "frames": 24,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 14,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Opcional, dentro do cone de luz.",
+      "file": "source/effects/lamp_dust.png",
+      "sha256": "a7b131b560fd1de3018c2a78319b869316b3b7aad0e9334f087c51400814aca6"
+    },
+    {
+      "id": "bay_status",
+      "source": "R2",
+      "group": "lighting",
+      "w": 32,
+      "h": 24,
+      "pivot": [
+        16,
+        11
+      ],
+      "anchors": [
+        [
+          490,
+          696
+        ],
+        [
+          650,
+          696
+        ],
+        [
+          806,
+          696
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "source-over",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Indicadores da bancada em trabalho (escolher uma cor por estado).",
+      "file": "source/effects/bay_status.png",
+      "sha256": "cee63efed6b36db9fc44fc3685dfb1bc68898d2b9d45ed11ffbcab853e297c59"
+    },
+    {
+      "id": "bay_status_green",
+      "source": "R2",
+      "group": "lighting",
+      "w": 32,
+      "h": 24,
+      "pivot": [
+        16,
+        11
+      ],
+      "anchors": [
+        [
+          490,
+          696
+        ],
+        [
+          650,
+          696
+        ],
+        [
+          806,
+          696
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "source-over",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Indicadores da bancada em trabalho (escolher uma cor por estado).",
+      "file": "source/effects/bay_status_green.png",
+      "sha256": "2f07ca8bcdae96d6b2fc5d97c0ba0d09834cfd62c0fae7ce91b21c26995b9cb6"
+    },
+    {
+      "id": "bay_status_red",
+      "source": "R2",
+      "group": "lighting",
+      "w": 32,
+      "h": 24,
+      "pivot": [
+        16,
+        11
+      ],
+      "anchors": [
+        [
+          490,
+          696
+        ],
+        [
+          650,
+          696
+        ],
+        [
+          806,
+          696
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "source-over",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Indicadores da bancada em trabalho (escolher uma cor por estado).",
+      "file": "source/effects/bay_status_red.png",
+      "sha256": "0753d901741d452ae243e790ec9b048e38300911961be3548bdf558148698a79"
+    },
+    {
+      "id": "tool_sparks",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 144,
+      "h": 144,
+      "pivot": [
+        72,
+        72
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 20,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Operações apropriadas (contato/soldagem); alternar entre as 3 variantes.",
+      "file": "source/effects/tool_sparks.png",
+      "sha256": "a9c71b65cceefa08b25516df05f208f8289fef318abb4ff1316e8a26554c5d81"
+    },
+    {
+      "id": "tool_sparks_v2",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 144,
+      "h": 144,
+      "pivot": [
+        72,
+        72
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 20,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Operações apropriadas (contato/soldagem); alternar entre as 3 variantes.",
+      "file": "source/effects/tool_sparks_v2.png",
+      "sha256": "0c7de4edf0657db0c63b2e904d64e051ba595731b8aa3181361b616ba43fd2c3"
+    },
+    {
+      "id": "tool_sparks_v3",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 144,
+      "h": 144,
+      "pivot": [
+        72,
+        72
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 20,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Operações apropriadas (contato/soldagem); alternar entre as 3 variantes.",
+      "file": "source/effects/tool_sparks_v3.png",
+      "sha256": "562ba94fd7b1edb2fe2c073bec4d90fa238cbdfafab9dfa32cb42868a0ee7cc0"
+    },
+    {
+      "id": "electrical_arcs",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 160,
+      "h": 140,
+      "pivot": [
+        80,
+        70
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 21,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Serviço elétrico ocasional; não usar constantemente; alternar variantes.",
+      "file": "source/effects/electrical_arcs.png",
+      "sha256": "0a939c3cbfd2abb715037a9701d2465aad37572914e601e4b7db5f767e577c5a"
+    },
+    {
+      "id": "electrical_arcs_v2",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 160,
+      "h": 140,
+      "pivot": [
+        80,
+        70
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 21,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Serviço elétrico ocasional; não usar constantemente; alternar variantes.",
+      "file": "source/effects/electrical_arcs_v2.png",
+      "sha256": "66c89678b3df90906003a90ba0ba84696c3b6bb0c84f7a3e6ae881b81e5caa07"
+    },
+    {
+      "id": "electrical_arcs_v3",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 160,
+      "h": 140,
+      "pivot": [
+        80,
+        70
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 21,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Serviço elétrico ocasional; não usar constantemente; alternar variantes.",
+      "file": "source/effects/electrical_arcs_v3.png",
+      "sha256": "e1b67cadad8e2ac87e4742eb15959c950e32d266668a30303a0cf449757570ce"
+    },
+    {
+      "id": "tool_arcs_small",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 96,
+      "h": 96,
+      "pivot": [
+        48,
+        48
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 10,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 22,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Pequenos arcos junto à ponta durante o contato.",
+      "file": "source/effects/tool_arcs_small.png",
+      "sha256": "076977c31860ec9babbb9f746fefdc09ad187a30d8693ac5233d586ec5d65d36"
+    },
+    {
+      "id": "tool_arcs_small_v2",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 96,
+      "h": 96,
+      "pivot": [
+        48,
+        48
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 10,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 22,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Pequenos arcos junto à ponta durante o contato.",
+      "file": "source/effects/tool_arcs_small_v2.png",
+      "sha256": "f72267d2e24f0766fd16558ce9ae9b6426325282ecedd001d6c08d5a0b569e2e"
+    },
+    {
+      "id": "tool_tip_glow",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 64,
+      "h": 64,
+      "pivot": [
+        32,
+        32
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 8,
+      "fps": 16,
+      "blend": "lighter",
+      "layer": 19,
+      "mode": "loop",
+      "dynamic": true,
+      "note": "Ferramenta aquecida/energizada.",
+      "file": "source/effects/tool_tip_glow.png",
+      "sha256": "a9b8e41f660b90a4f8624906c854088495d5d68e1fcc9841bc2bcd7ded80849b"
+    },
+    {
+      "id": "tool_tip_glow_cyan",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 64,
+      "h": 64,
+      "pivot": [
+        32,
+        32
+      ],
+      "anchors": [
+        [
+          640,
+          556
+        ]
+      ],
+      "frames": 8,
+      "fps": 16,
+      "blend": "lighter",
+      "layer": 19,
+      "mode": "loop",
+      "dynamic": true,
+      "note": "Ferramenta em serviço elétrico (par com arcos).",
+      "file": "source/effects/tool_tip_glow_cyan.png",
+      "sha256": "e86ee6630e107432c6e357b5d16668cf614e152a06033daac59f0bd705dca52f"
+    },
+    {
+      "id": "maint_motes",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 200,
+      "h": 240,
+      "pivot": [
+        100,
+        220
+      ],
+      "anchors": [
+        [
+          648,
+          600
+        ]
+      ],
+      "frames": 24,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 18,
+      "mode": "loop",
+      "dynamic": true,
+      "note": "Partículas durante a manutenção.",
+      "file": "source/effects/maint_motes.png",
+      "sha256": "da70521f34b6e632b00d1f233c9692bb0604acddd69cff62c838dbb0883941cc"
+    },
+    {
+      "id": "maint_steam",
+      "source": "R2",
+      "group": "tool_fx",
+      "w": 96,
+      "h": 112,
+      "pivot": [
+        48,
+        100
+      ],
+      "anchors": [
+        [
+          640,
+          560
+        ]
+      ],
+      "frames": 14,
+      "fps": 14,
+      "blend": "source-over",
+      "layer": 17,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Baforada de vapor discreta.",
+      "file": "source/effects/maint_steam.png",
+      "sha256": "d461542716b9ad7a65b6e3f7068d084670ad1fd006af5fae25844ae0c247df6a"
+    },
+    {
+      "id": "activation_halo",
+      "source": "R2",
+      "group": "flydo_fx",
+      "w": 256,
+      "h": 192,
+      "pivot": [
+        128,
+        108
+      ],
+      "anchors": [
+        [
+          648,
+          548
+        ]
+      ],
+      "frames": 16,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 25,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Somente quando o Flydo desperta.",
+      "file": "source/effects/activation_halo.png",
+      "sha256": "56e3e69c7154616765f631c1642cadc9bb057eb41ebfdde442f9fbd23fbe01c1"
+    },
+    {
+      "id": "flydo_shutdown",
+      "source": "R2",
+      "group": "flydo_fx",
+      "w": 256,
+      "h": 192,
+      "pivot": [
+        128,
+        108
+      ],
+      "anchors": [
+        [
+          648,
+          548
+        ]
+      ],
+      "frames": 16,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 25,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Desligamento (power down).",
+      "file": "source/effects/flydo_shutdown.png",
+      "sha256": "14b68afca1656509bde7b81ece9e63e34f043091f5bdbaf43882eea07f181f80"
+    },
+    {
+      "id": "flydo_wake_sparks",
+      "source": "R2",
+      "group": "flydo_fx",
+      "w": 256,
+      "h": 192,
+      "pivot": [
+        128,
+        108
+      ],
+      "anchors": [
+        [
+          648,
+          548
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 26,
+      "mode": "oneshot",
+      "dynamic": true,
+      "note": "Despertar, junto com activation_halo.",
+      "file": "source/effects/flydo_wake_sparks.png",
+      "sha256": "7137aa7c4bceb28d484eb2ff247c388d172498ccd43a16a2c98d35abee1b4797"
+    },
+    {
+      "id": "flydo_charge_aura",
+      "source": "R2",
+      "group": "flydo_fx",
+      "w": 256,
+      "h": 192,
+      "pivot": [
+        128,
+        108
+      ],
+      "anchors": [
+        [
+          648,
+          548
+        ]
+      ],
+      "frames": 16,
+      "fps": 14,
+      "blend": "lighter",
+      "layer": 24,
+      "mode": "loop",
+      "dynamic": true,
+      "note": "Durante a troca de bateria/carga.",
+      "file": "source/effects/flydo_charge_aura.png",
+      "sha256": "bfc20825c2b7f82c4f6f235d5078e4e66119bcdb958e58e799c012d427c2afd6"
+    },
+    {
+      "id": "eco_transfer",
+      "source": "R2",
+      "group": "eco",
+      "w": 160,
+      "h": 80,
+      "pivot": [
+        80,
+        33
+      ],
+      "anchors": [
+        [
+          222,
+          350
+        ]
+      ],
+      "frames": 12,
+      "fps": 14,
+      "blend": "lighter",
+      "layer": 30,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Somente quando existe transferência de energia ECO.",
+      "file": "source/effects/eco_transfer.png",
+      "sha256": "139838ea4f09dd53823433767f120f34329ce08dd660d588b32c834380996339"
+    },
+    {
+      "id": "eco_burst",
+      "source": "R2",
+      "group": "eco",
+      "w": 160,
+      "h": 80,
+      "pivot": [
+        80,
+        33
+      ],
+      "anchors": [
+        [
+          222,
+          350
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 31,
+      "mode": "oneshot",
+      "dynamic": false,
+      "note": "Ao iniciar a transferência; sobrepor ao eco_transfer.",
+      "file": "source/effects/eco_burst.png",
+      "sha256": "a5c4920060f1dd796ea56715c968c86876f8993e4ba2aef42b0f2d4f528459f9"
+    },
+    {
+      "id": "eco_off",
+      "source": "R2",
+      "group": "eco",
+      "w": 160,
+      "h": 80,
+      "pivot": [
+        80,
+        33
+      ],
+      "anchors": [
+        [
+          222,
+          350
+        ]
+      ],
+      "frames": 12,
+      "fps": 20,
+      "blend": "lighter",
+      "layer": 30,
+      "mode": "oneshot_out",
+      "dynamic": false,
+      "note": "Ao encerrar a transferência (começa aceso, termina transparente).",
+      "file": "source/effects/eco_off.png",
+      "sha256": "136266e89d374f4540b6fa7b76b08e45f34cb8950ed62a1646a12b46e0dee4bb"
+    },
+    {
+      "id": "eco_ring_pulse",
+      "source": "R3",
+      "group": "eco",
+      "w": 220,
+      "h": 90,
+      "pivot": [
+        110,
+        45
+      ],
+      "anchors": [
+        [
+          230,
+          650
+        ]
+      ],
+      "frames": 16,
+      "fps": 12,
+      "blend": "source-over",
+      "layer": 20,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "ECO_CHARGING",
+      "file": "source/effects/eco_ring_pulse.png",
+      "sha256": "17e6f88bf0872535854f0e63507c291c38870d2ca228caf8a1435932113db6d8"
+    },
+    {
+      "id": "eco_pad_glow",
+      "source": "R3",
+      "group": "eco",
+      "w": 200,
+      "h": 100,
+      "pivot": [
+        100,
+        50
+      ],
+      "anchors": [
+        [
+          230,
+          675
+        ]
+      ],
+      "frames": 12,
+      "fps": 8,
+      "blend": "source-over",
+      "layer": 15,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "ECO_PARKED_OR_CHARGING",
+      "file": "source/effects/eco_pad_glow.png",
+      "sha256": "e2c7c02879798ed385c581373781e8ddfe66671b83e70beb24ced9d5e0c0bed1"
+    },
+    {
+      "id": "eco_particles",
+      "source": "R3",
+      "group": "eco",
+      "w": 180,
+      "h": 180,
+      "pivot": [
+        90,
+        153
+      ],
+      "anchors": [
+        [
+          230,
+          640
+        ]
+      ],
+      "frames": 24,
+      "fps": 12,
+      "blend": "source-over",
+      "layer": 25,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "ECO_CHARGING",
+      "file": "source/effects/eco_particles.png",
+      "sha256": "3b6d6a4f3dd353c7391cb9ba9a96db87fb22a178563c8f76a849acfb6eb2692e"
+    },
+    {
+      "id": "eco_overhead_lamp",
+      "source": "R3",
+      "group": "eco",
+      "w": 180,
+      "h": 240,
+      "pivot": [
+        90,
+        19.2
+      ],
+      "anchors": [
+        [
+          222,
+          350
+        ]
+      ],
+      "frames": 12,
+      "fps": 8,
+      "blend": "source-over",
+      "layer": 18,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "ECO_AVAILABLE_OR_ACTIVE",
+      "file": "source/effects/eco_overhead_lamp.png",
+      "sha256": "96faba217069ef636ce6bd84defbab5b74416a605583c4b01eb36c8c4fe58e03"
+    },
+    {
+      "id": "tank_indicator",
+      "source": "R3",
+      "group": "eco",
+      "w": 250,
+      "h": 48,
+      "pivot": [
+        125,
+        24
+      ],
+      "anchors": [
+        [
+          272,
+          180
+        ]
+      ],
+      "frames": 16,
+      "fps": 8,
+      "blend": "source-over",
+      "layer": 12,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "ECO_CHARGING",
+      "file": "source/effects/tank_indicator.png",
+      "sha256": "cdde989cde2fd9891594e32d01cfd0e583981f2f0036a5ff08ba5028ebbb3c6e"
+    },
+    {
+      "id": "pipe_pulse_left",
+      "source": "R3",
+      "group": "pipes",
+      "w": 132,
+      "h": 74,
+      "pivot": [
+        0,
+        0
+      ],
+      "anchors": [
+        [
+          350,
+          118
+        ]
+      ],
+      "frames": 16,
+      "fps": 12,
+      "blend": "source-over",
+      "layer": 22,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "ECO_CHARGING",
+      "file": "source/effects/pipe_pulse_left.png",
+      "sha256": "4aaefd3c0ce6d6eb6e93f29472268398112f5dd05f493e57c4e442208853b1d5"
+    },
+    {
+      "id": "pipe_pulse_right",
+      "source": "R3",
+      "group": "pipes",
+      "w": 188,
+      "h": 65,
+      "pivot": [
+        0,
+        0
+      ],
+      "anchors": [
+        [
+          780,
+          135
+        ]
+      ],
+      "frames": 16,
+      "fps": 12,
+      "blend": "source-over",
+      "layer": 22,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "MAINTENANCE_ACTIVE",
+      "file": "source/effects/pipe_pulse_right.png",
+      "sha256": "a5415fff902726c95de05306353787621bebbb87434feca7d832cc30173195c8"
+    },
+    {
+      "id": "shutdown_fade",
+      "source": "R3",
+      "group": "eco",
+      "w": 200,
+      "h": 80,
+      "pivot": [
+        100,
+        40
+      ],
+      "anchors": [
+        [
+          230,
+          650
+        ]
+      ],
+      "frames": 12,
+      "fps": 10,
+      "blend": "source-over",
+      "layer": 21,
+      "mode": "oneshot",
+      "dynamic": false,
+      "note": "SHUTDOWN",
+      "file": "source/effects/shutdown_fade.png",
+      "sha256": "427edf5201d1eddf650bf85bb57a49848c2db0e235f518eb10e95a108ed49dac"
+    },
+    {
+      "id": "eco_work_lamp_green",
+      "source": "LAB",
+      "group": "eco",
+      "w": 256,
+      "h": 224,
+      "pivot": [
+        128,
+        25
+      ],
+      "anchors": [
+        [
+          222,
+          350
+        ]
+      ],
+      "frames": 12,
+      "fps": 12,
+      "blend": "lighter",
+      "layer": 18,
+      "mode": "loop",
+      "dynamic": false,
+      "note": "Variação da work_lamp R2: geometria, suavidade, alfa e 12 frames preservados; verde inspirado em eco_ring_pulse. Ativa automaticamente com ECO estacionado ou recarregando. Ajuste a intensidade ou escala conforme preferência.",
+      "file": "source/effects/eco_work_lamp_green.png",
+      "sha256": "ee6ee54d62fa6cdb91eae4dad5efc40d1f91ca74e8bfdf79d855f60f3dc64006"
+    }
+  ],
+  "arm": {
+    "root": [
+      667,
+      300
+    ],
+    "parts": {
+      "mount": {
+        "pivot": [
+          92,
+          13
+        ],
+        "tip": [
+          0,
+          80
+        ],
+        "scale": 0.68,
+        "size": [
+          184,
+          128
+        ],
+        "file": "source/arm/mount.png",
+        "sha256": "006fa39053e85f57d73bc1430a43a09d6d2f4781b3e5f0babed8773569630371"
+      },
+      "upper": {
+        "pivot": [
+          31,
+          17
+        ],
+        "tip": [
+          121,
+          88
+        ],
+        "scale": 0.75,
+        "size": [
+          198,
+          152
+        ],
+        "file": "source/arm/upper.png",
+        "sha256": "e37d416544a7effc3296ebef8ad6858e484658dc8640ff817e7ddf84ce07307a"
+      },
+      "lower": {
+        "pivot": [
+          131,
+          48
+        ],
+        "tip": [
+          -101,
+          44
+        ],
+        "scale": 0.75,
+        "size": [
+          175,
+          121
+        ],
+        "file": "source/arm/lower.png",
+        "sha256": "4257d663c823901f4559745b98c4672b8ea907c5216a32f8a83b083588cf13b4"
+      },
+      "tool": {
+        "pivot": [
+          77,
+          16
+        ],
+        "tip": [
+          -39,
+          112
+        ],
+        "scale": 0.72,
+        "size": [
+          99,
+          143
+        ],
+        "file": "source/arm/tool.png",
+        "sha256": "74c904edcfad02ce1a34989baa843ea0155b6628bd8ef80d184bc2cd9bcb91e3"
+      }
+    },
+    "roundUpper": {
+      "pivot": [
+        49,
+        35
+      ],
+      "tip": [
+        121,
+        88
+      ],
+      "scale": 0.75,
+      "size": [
+        216,
+        170
+      ],
+      "file": "source/arm/upper_round.png",
+      "sha256": "7e329404619691ac28eca2ae84c78140c0cf1f0f9794f35561302d17eb4317c6"
+    }
+  }
+}

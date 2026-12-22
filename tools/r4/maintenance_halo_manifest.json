@@ -1,0 +1,115 @@
+{
+  "bank": "rds_r5_maintenance_halo",
+  "atlas": [
+    2048,
+    2048
+  ],
+  "frames": 40,
+  "animations": {
+    "maintenance_loop": {
+      "fps": 24,
+      "frames": 192
+    }
+  },
+  "effects": [
+    {
+      "id": "maint_motes",
+      "bank": "rds_r5_maintenance_halo",
+      "kanim": "rds_r5_maintenance_halo_kanim",
+      "symbol": "rds_r5_maintenance_halo_maint_motes",
+      "clips": [
+        "maint_motes"
+      ],
+      "source": "R2",
+      "group": "tool_fx",
+      "dimensions": [
+        200,
+        240
+      ],
+      "frames": 24,
+      "pivot_px": [
+        100,
+        220
+      ],
+      "anchors_px": [
+        [
+          648,
+          600
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          48,
+          -200
+        ]
+      ],
+      "settings": {
+        "x": 648,
+        "y": 600,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 12,
+        "blend": "lighter",
+        "layer": 18,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": true,
+      "note": "Part\u00edculas durante a manuten\u00e7\u00e3o.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": true
+    },
+    {
+      "id": "flydo_charge_aura",
+      "bank": "rds_r5_maintenance_halo",
+      "kanim": "rds_r5_maintenance_halo_kanim",
+      "symbol": "rds_r5_maintenance_halo_flydo_charge_aura",
+      "clips": [
+        "flydo_charge_aura"
+      ],
+      "source": "R2",
+      "group": "flydo_fx",
+      "dimensions": [
+        256,
+        192
+      ],
+      "frames": 16,
+      "pivot_px": [
+        128,
+        108
+      ],
+      "anchors_px": [
+        [
+          648,
+          548
+        ]
+      ],
+      "anchors_dock_px": [
+        [
+          48,
+          -252
+        ]
+      ],
+      "settings": {
+        "x": 648,
+        "y": 548,
+        "scale": 1,
+        "opacity": 1,
+        "fps": 14,
+        "blend": "lighter",
+        "layer": 24,
+        "mode": "auto",
+        "frame": null
+      },
+      "mode_original": "loop",
+      "dynamic_preview": true,
+      "note": "Durante a troca de bateria/carga.",
+      "runtime_blend_required": true,
+      "recalc_anchor_on_runtime": true
+    }
+  ],
+  "alpha_gain": 1.7,
+  "archive_sha256": "88ea8609cc8bee01b425ba030e88f6f0ab99a8103a5b8509154ed6091aa91e57",
+  "note": "R2 original strips, fixed Visual Lab anchors; independent native normal-alpha foreground, active technician only."
+}

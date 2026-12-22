@@ -1,0 +1,240 @@
+{
+  "revision": "R3_recovered_rev3",
+  "status": "prototipo_visual_nao_integrado",
+  "canvas": {
+    "width": 1200,
+    "height": 800,
+    "tile": 200,
+    "grid": [
+      6,
+      4
+    ],
+    "origin": "top-left",
+    "y_axis": "down"
+  },
+  "layers_order_back_to_front": [
+    {
+      "file": "01_apoio.png",
+      "sprite": "05_apoio.png",
+      "rect": [
+        1098,
+        526,
+        100,
+        100
+      ],
+      "origin": "generated"
+    },
+    {
+      "file": "02_carcaca.png",
+      "sprite": "01_carcaca.png",
+      "rect": [
+        925,
+        619,
+        273,
+        114
+      ],
+      "origin": "generated"
+    },
+    {
+      "file": "03_painel_luzes.png",
+      "sprite": "03_painel_luzes.png",
+      "rect": [
+        1100,
+        527,
+        100,
+        44
+      ],
+      "origin": "generated"
+    },
+    {
+      "file": "04_tela_operacao.png",
+      "sprite": "02_tela_operacao.png",
+      "rect": [
+        1053,
+        572,
+        145,
+        120
+      ],
+      "origin": "generated",
+      "note": "moldura existente redimensionada para acomodar a trajetória da mão, em teste"
+    },
+    {
+      "file": "04b_interface_operacao.png",
+      "sprite": "10_interface_operacao.png",
+      "origin": "generated_original_RDS",
+      "rect": [
+        1073,
+        594,
+        104,
+        74
+      ],
+      "quad_canvas": [
+        [
+          1102,
+          594
+        ],
+        [
+          1177,
+          594
+        ],
+        [
+          1158,
+          668
+        ],
+        [
+          1073,
+          668
+        ]
+      ],
+      "note": "textura mapeada em perspectiva; recortada a região da moldura para alpha fora da tela"
+    },
+    {
+      "file": "05_seletor_fixo.png",
+      "sprite": "04_seletor_fixo.png",
+      "rect": [
+        943,
+        645,
+        76,
+        57
+      ],
+      "origin": "generated",
+      "role": "fixed_decorative_control"
+    },
+    {
+      "file": "07_luz_verde.png",
+      "sprite": "07_luz_verde_original.png",
+      "rect": [
+        1110,
+        539,
+        24,
+        24
+      ],
+      "center": [
+        1122,
+        551
+      ],
+      "origin": "R2_atlas"
+    },
+    {
+      "file": "08_luz_amarela.png",
+      "sprite": "08_luz_amarela_original.png",
+      "rect": [
+        1138,
+        539,
+        24,
+        24
+      ],
+      "center": [
+        1150,
+        551
+      ],
+      "origin": "R2_atlas"
+    },
+    {
+      "file": "09_luz_vermelha.png",
+      "sprite": "09_luz_vermelha_original.png",
+      "rect": [
+        1166,
+        539,
+        24,
+        24
+      ],
+      "center": [
+        1178,
+        551
+      ],
+      "origin": "R2_atlas"
+    }
+  ],
+  "reference_from_claude": {
+    "screen_rect": [
+      1081,
+      572,
+      117,
+      89
+    ],
+    "screen_inner_quad": [
+      [
+        1114.58,
+        584.18
+      ],
+      [
+        1187.18,
+        586.16
+      ],
+      [
+        1170.68,
+        649.52
+      ],
+      [
+        1092.14,
+        648.2
+      ]
+    ],
+    "light_centers": [
+      [
+        1127,
+        551
+      ],
+      [
+        1155,
+        551
+      ],
+      [
+        1183,
+        551
+      ]
+    ],
+    "bench_extension_px": 36
+  },
+  "notes": [
+    "rect: x,y,width,height in canvas coordinates",
+    "reference screen quad is from the recovered log, not measured for the newly generated bezel",
+    "light centers shifted 5 pixels left to align the candidate mounting plate",
+    "no frame timing or KAnim export yet",
+    "no moving lever; native operator animation does not pull a lever, per Douglas. Circular selector remains static.",
+    "screen widened 117x89 to 145x120, right bound unchanged; proposed touch points need in-game operator anchoring and timing"
+  ],
+  "native_contact_reference": {
+    "status": "estimated_visual_not_calibrated",
+    "reference_images": [
+      "frame_001.webp",
+      "frame_009.webp",
+      "frame_010.webp"
+    ],
+    "reference_canvas_px": [
+      284,
+      316
+    ],
+    "reference_feet_y_estimate": 284,
+    "reference_character_height_estimate_px": 174,
+    "rds_character_height_estimate_px": 260,
+    "contacts": [
+      {
+        "id": "touch_right",
+        "ref": "frame_009.webp",
+        "native_hand_tip_estimate": [
+          193,
+          190
+        ],
+        "rds_touch_candidate": [
+          1151,
+          659
+        ]
+      },
+      {
+        "id": "touch_left",
+        "ref": "frame_010.webp",
+        "native_hand_tip_estimate": [
+          165,
+          171
+        ],
+        "rds_touch_candidate": [
+          1109,
+          633
+        ]
+      }
+    ],
+    "note": "Diferença entre pontos: ref 28x19 px, estimativa escalada 42x28 px; candidatos 42x26 px. Não é calibração absoluta nem confirmação de contato em jogo. Quadros sem FPS verificado; não definir duração ou alterar Workable baseado nisso."
+  }
+}

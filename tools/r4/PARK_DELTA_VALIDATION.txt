@@ -1,0 +1,5 @@
+PASS battery_cartridge duration, central work and contact frames identical; endpoints equal new rest
+PASS recovery_disassembly duration, central work and contact frames identical; endpoints equal new rest
+PASS standby_power_cycle duration, central work and contact frames identical; endpoints equal new rest
+PASS all contact FX exact; reset scan has 180 samples outside transitions
+PASS unchanged composite frame and element counts, original atlas pixels/builds unchanged

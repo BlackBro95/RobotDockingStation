@@ -1,0 +1,5 @@
+PASS cartridge_fx 571 frames; 89 visible samples; exact tip anchor; ['tool_tip_glow_cyan']
+PASS repair_fx 547 frames; 144 visible samples; exact tip anchor; ['electrical_arcs', 'tool_sparks']
+PASS dismantle_fx 547 frames; 144 visible samples; exact tip anchor; ['maint_steam', 'tool_sparks_v2']
+PASS reset_fx 450 frames; 180 visible samples; exact tip anchor; ['diagnostic_scan']
+PASS pixel-exact original strips, frame masks, distinct repair/dismantle, independent reset scan; atlas (1024, 2048)
