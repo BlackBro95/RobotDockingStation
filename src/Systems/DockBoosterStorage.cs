@@ -334,6 +334,7 @@ namespace RobotDockingStation
         // one-second delivery poll to invalidate a running native chore.
         internal void ReconcileService(float elapsedSeconds = 0f)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.ServiceReconcile);
             if (storage == null || delivery == null || dock == null || completing) return;
             var worker = workable == null ? null : workable.GetWorker();
             if (worker != null && activeServiceWorker != worker)
@@ -436,6 +437,7 @@ namespace RobotDockingStation
 
         public void Sim1000ms(float dt)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.DockServiceTick);
             if (storage == null || delivery == null || dock == null || completing) return;
             ReconcileService();
             if (installChore != null && recipient == null) return;

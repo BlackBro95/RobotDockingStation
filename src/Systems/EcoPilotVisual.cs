@@ -29,6 +29,7 @@ namespace RobotDockingStation
 
         internal void Refresh(bool powered, bool parked, bool transferred)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.EcoPilotRefresh);
             if (failed) return;
             string wanted = !powered || !parked ? null : transferred ? Charging : Parked;
             try

@@ -104,6 +104,7 @@ namespace RobotDockingStation
         internal bool TryLearnSkill(int id)
         {
             if (!CanLearnSkill(id)) return false;
+            using var perfScope = PerformanceProbe.Begin(id == 10 ? PerfMetric.SkillLearnSealing : PerfMetric.SkillLearnOther);
             learnedSkills |= 1 << id;
             if (id == 2 || id == 3) RefreshIndustrialCargo();
             if (id == 4) RefreshSlotCapacity();
@@ -554,7 +555,11 @@ namespace RobotDockingStation
         private bool lastMaintenanceGate;
         private bool wasWithoutChore;
         private bool installationWakePending;
-        internal void WakeEnvironmentalChoreSearch() => WakeChoreSearch("environmental navigation changed");
+        internal void WakeEnvironmentalChoreSearch()
+        {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.AquaticWake);
+            WakeChoreSearch("environmental navigation changed");
+        }
         private void WakeChoreSearch(string reason)
         {
             var consumer = GetComponent<ChoreConsumer>();
@@ -846,6 +851,7 @@ namespace RobotDockingStation
         }
         internal bool HasDock()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.HasDock);
             foreach (var dock in DockingStation.All)
                 if (dock != null && dock.gameObject.GetMyWorldId() == gameObject.GetMyWorldId()) return true;
             return false;
@@ -857,7 +863,39 @@ namespace RobotDockingStation
         internal bool Occupied => InstalledCount > 0;
         internal bool HasFreeSlot => slot != null && InstalledCount < SlotLimit;
         internal bool HasInstalled(Tag tag) => tag.IsValid && slot != null && slot.items.Exists(item => item != null && item.PrefabID() == tag);
+        // UI-only snapshot of the physical RDS slot. Earlier supported types
+        // have higher bits, so descending order groups them before empty slots.
+        // Requests, reserved materials and external storage are not installed.
+        internal const int FleetUnknownCartridge = 1 << 5;
+        internal int FleetCartridgeMask
+        {
+            get
+            {
+                int mask = 0;
+                if (slot != null)
+                    foreach (var item in slot.items)
+                    {
+                        if (item == null) continue;
+                        int index = Index(item.PrefabID());
+                        mask |= index < 0 ? FleetUnknownCartridge : 1 << (Supported.Length - 1 - index);
+                    }
+                return mask;
+            }
+        }
         internal Tag[] InstalledTags => slot == null ? new Tag[0] : slot.items.Where(item => item != null).Select(item => item.PrefabID()).ToArray();
+        // Diagnostic projection only: do not normalize, apply, or migrate
+        // anything here. Raw persisted fields and physical slot contents.
+        internal object IntegrityState() => new
+        {
+            experience, experienceRemainder, experienceCurveVersion, supportSkillMigrationDone,
+            learnedSkills, level = Level, points = AvailableSkillPoints,
+            desired = PersistenceProbe.TagName(desired), stockChecked,
+            removalRequested, removalTag = PersistenceProbe.TagName(removalTag),
+            hibernationRequested, repairRequested, skillResetRequested,
+            dismantleRequested, dismantleWorkCompleted, dismantleFinalAuthorized, dismantleCommitStarted,
+            cartridges = PersistenceProbe.StorageItems(slot),
+            slotLimit = SlotLimit
+        };
         internal Tag RemovalTag => removalTag.IsValid ? removalTag : InstalledTag;
         // Reuse the serialized outgoing tag. Removal-only has removalRequested;
         // replacement has desired + removalTag, but no separate removal request.
@@ -1073,27 +1111,35 @@ namespace RobotDockingStation
         // Logical admission budget, not ownership of a specific physical pickupable.
         internal int AvailableStock(Tag tag, bool excludeSelf = false, bool checkedOnly = false)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.Stock);
             if (ClusterManager.Instance == null) return -1;
             var world = ClusterManager.Instance.GetWorld(gameObject.GetMyWorldId());
             if (world == null || world.worldInventory == null) return -1;
             var list = world.worldInventory.CreatePickupablesList(tag);
             if (list == null) return 0;
             // Build the exclusion set once, instead of scanning every robot for each pickupable.
-            var installed = new HashSet<GameObject>();
-            foreach (var robot in Live)
-                if (robot != null && robot.slot != null)
-                    foreach (var item in robot.slot.items)
-                        if (item != null) installed.Add(item);
-            int count = 0;
-            foreach (var item in list)
+            HashSet<GameObject> installed;
+            using (PerformanceProbe.Begin(PerfMetric.StockInstalledSet))
             {
-                if (item == null || installed.Contains(item.gameObject)) continue;
-                var assignable = item.GetComponent<Assignable>();
-                if (assignable == null || assignable.assignee == null) count++;
+                installed = new HashSet<GameObject>();
+                foreach (var robot in Live)
+                    if (robot != null && robot.slot != null)
+                        foreach (var item in robot.slot.items)
+                            if (item != null) installed.Add(item);
             }
-            int pending = Live.Count(robot => robot != null && robot.Alive && robot.HasInstallationSpace && !robot.HasInstalled(tag) &&
-                robot.gameObject.GetMyWorldId() == gameObject.GetMyWorldId() && robot.desired == tag &&
-                (!excludeSelf || robot != this) && (!checkedOnly || robot.stockChecked));
+            int count = 0;
+            using (PerformanceProbe.Begin(PerfMetric.StockItemScan))
+                foreach (var item in list)
+                {
+                    if (item == null || installed.Contains(item.gameObject)) continue;
+                    var assignable = item.GetComponent<Assignable>();
+                    if (assignable == null || assignable.assignee == null) count++;
+                }
+            int pending;
+            using (PerformanceProbe.Begin(PerfMetric.StockPendingCount))
+                pending = Live.Count(robot => robot != null && robot.Alive && robot.HasInstallationSpace && !robot.HasInstalled(tag) &&
+                    robot.gameObject.GetMyWorldId() == gameObject.GetMyWorldId() && robot.desired == tag &&
+                    (!excludeSelf || robot != this) && (!checkedOnly || robot.stockChecked));
             return Mathf.Max(0, count - pending);
         }
         internal void Request(Tag tag)
@@ -1177,6 +1223,7 @@ namespace RobotDockingStation
         }
         public void Sim1000ms(float dt)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.MaintenanceTick);
             if (slot == null || !Alive) { Parking.RemovePendingMaintenance(this); return; }
             if (installationWakePending)
             {
@@ -1186,12 +1233,14 @@ namespace RobotDockingStation
             // No active request: avoid storage discovery, navigation and dock scans.
             if (!skillResetRequested && !repairRequested && !dismantleRequested && !hibernationRequested && !desired.IsValid && !removalRequested && order == null && !lastMaintenanceGate)
             {
+                using var idleScope = PerformanceProbe.Begin(PerfMetric.MaintenanceIdle);
                 Parking.RemovePendingMaintenance(this);
                 maintenanceFilterReported = false;
                 lastMaintenanceStatus = null;
                 wasWithoutChore = false;
                 return;
             }
+            using var activeScope = PerformanceProbe.Begin(PerfMetric.MaintenanceActive);
             Parking.UpdatePendingMaintenance(this);
             UpdateMaintenanceGate();
             if (HibernationRequested)

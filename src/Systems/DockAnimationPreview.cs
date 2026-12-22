@@ -21,6 +21,13 @@ namespace RobotDockingStation
         private static readonly System.Action<object, object> MenuEvent =
             (context, data) => ((DockAnimationPreview)context).RefreshMenu();
 
+        internal static int ForgetSession(bool all)
+        {
+            if (ReferenceEquals(active, null) || (!all && active != null)) return 0;
+            active = null;
+            return 1;
+        }
+
         protected override void OnSpawn()
         {
             base.OnSpawn();

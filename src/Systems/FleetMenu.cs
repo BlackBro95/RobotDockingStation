@@ -20,6 +20,11 @@ namespace RobotDockingStation
         private static FleetScreen screen;
         private static ManagementMenu owner;
         private static ManagementMenu.ScreenData data;
+        internal static void AppendLifecycle(System.Text.StringBuilder output)
+        {
+            output.Append(" fleet_registered=").Append(screen != null ? 1 : 0)
+                .Append(" fleet_active=").Append(screen != null && screen.gameObject.activeInHierarchy ? 1 : 0);
+        }
         internal static bool Ready => owner != null && owner == ManagementMenu.Instance && screen != null && data != null && data.toggleInfo.toggle != null;
 
         private static void Prefix(KIconToggleMenu __instance, List<KIconToggleMenu.ToggleInfo> __0)
@@ -77,6 +82,8 @@ namespace RobotDockingStation
             if (Ready && screen.gameObject.activeInHierarchy) screen.RequestImmediateRefresh();
         }
         internal static bool IsFleetActive => Ready && ReferenceEquals(ActiveField.GetValue(owner), data);
+        internal static bool OwnsPause(SpeedControlScreen controller) =>
+            Ready && screen.gameObject.activeInHierarchy && screen.OwnsPause(controller);
 
         // Keep the native management navigation above our opaque fullscreen surface.
         internal static void PlaceFullscreen(FleetScreen fleet)
@@ -104,6 +111,16 @@ namespace RobotDockingStation
         {
             if (Ready && ReferenceEquals(ActiveField.GetValue(owner), data)) owner.CloseAll();
         }
+        internal static int ForgetSession(bool all)
+        {
+            if (!all && owner != null && screen != null) return 0;
+            if (ReferenceEquals(owner, null) && ReferenceEquals(screen, null) && ReferenceEquals(data, null)) return 0;
+            screen = null;
+            data = null;
+            owner = null;
+            return 1;
+        }
+
         // The native menu owns its map/toggle list. Only drop our static
         // references here, and never let late cleanup of an old screen clear
         // the registration of a newer one.
@@ -134,6 +151,25 @@ namespace RobotDockingStation
             if (screenData != null && screenData.screen is FleetScreen)
                 if (GlobalOptions.Current.VerboseDiagnostics)
                     Debug.Log("[RobotDockingStation] FleetMenu native ToggleScreen invoked");
+        }
+    }
+
+    // Prevent manual speed controls from consuming the fleet's counted pause.
+    // Native Pause/Unpause calls by other systems remain untouched.
+    [HarmonyPatch(typeof(SpeedControlScreen), nameof(SpeedControlScreen.TogglePause))]
+    internal static class FleetPauseToggle
+    {
+        private static bool Prefix(SpeedControlScreen __instance) => !FleetMenu.OwnsPause(__instance);
+    }
+
+    [HarmonyPatch(typeof(SpeedControlScreen), nameof(SpeedControlScreen.OnKeyDown))]
+    internal static class FleetPauseSpeedKeys
+    {
+        private static bool Prefix(SpeedControlScreen __instance, KButtonEvent e)
+        {
+            if (!FleetMenu.OwnsPause(__instance)) return true;
+            return !(e.TryConsume(global::Action.TogglePause) || e.TryConsume(global::Action.CycleSpeed)
+                || e.TryConsume(global::Action.SpeedUp) || e.TryConsume(global::Action.SlowDown));
         }
     }
 
@@ -190,7 +226,7 @@ namespace RobotDockingStation
             internal RobotElectroBankMonitor.Instance Monitor;
             internal TMPro.TMP_Text Energy, Integrity, Subtitle;
             internal RectTransform EnergyFill, HealthFill;
-            internal Image HealthImage;
+            internal Image HealthImage, Background;
         }
         private readonly List<FleetRowTelemetry> fleetRowTelemetry = new List<FleetRowTelemetry>();
         private string lastBatteryTip;
@@ -199,6 +235,56 @@ namespace RobotDockingStation
         private AttributeInstance selectedCarry;
         private float nextRefresh;
         private ScrollRect fleetScroll;
+        private string fleetListKey;
+        private GameObject detachedFleetViewport;
+        private GameObject cachedTreePanel, detachedTreePanel;
+        private string treeLayoutKey;
+        private sealed class SkillNodeView
+        {
+            internal Image Background, Icon;
+            internal Material NormalMaterial;
+            internal UnityEngine.UI.Button Button;
+            internal ToolTip Tip;
+            internal string TipText;
+        }
+        private readonly Dictionary<int, SkillNodeView> skillNodes = new Dictionary<int, SkillNodeView>();
+        private BoosterInstallation boundTreeRobot;
+        private SpeedControlScreen pauseOwner;
+
+        internal bool OwnsPause(SpeedControlScreen controller) => pauseOwner != null && ReferenceEquals(pauseOwner, controller);
+
+        private void AcquireFleetPause()
+        {
+            var controller = SpeedControlScreen.Instance;
+            if (OwnsPause(controller)) return;
+            ReleaseFleetPause();
+            if (controller == null) return;
+            bool wasPaused = controller.IsPaused;
+            int speed = controller.GetSpeed();
+            // Pause increments the native counter even when already paused.
+            // Its matching Unpause restores the previous native speed only at zero.
+            pauseOwner = controller;
+            controller.Pause(false);
+            if (GlobalOptions.Current.VerboseDiagnostics)
+                Debug.Log("[RobotDockingStation] FleetLifecycle pause=acquired previousPaused=" + wasPaused + " speed=" + speed);
+        }
+
+        private void ReleaseFleetPause()
+        {
+            var controller = pauseOwner;
+            pauseOwner = null;
+            if (controller == null || !ReferenceEquals(controller, SpeedControlScreen.Instance) || Game.IsQuitting()) return;
+            try
+            {
+                controller.Unpause(false);
+                if (GlobalOptions.Current.VerboseDiagnostics)
+                    Debug.Log("[RobotDockingStation] FleetLifecycle pause=released paused=" + controller.IsPaused + " speed=" + controller.GetSpeed());
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning("[RobotDockingStation] FleetLifecycle pause release failed: " + error);
+            }
+        }
         private ScrollRect detailScroll;
         private ScrollRect boosterScroll;
         private readonly Dictionary<int, Image> skillBorders = new Dictionary<int, Image>();
@@ -221,9 +307,14 @@ namespace RobotDockingStation
                     : chain.Contains(wire.Item1) && chain.Contains(wire.Item2);
                 if (wire.Item3 is UILineRenderer line)
                 {
-                    line.color = active ? nativeLineActive : nativeLineDefault;
-                    line.LineThickness = active ? 4 : 2;
-                    line.SetAllDirty();
+                    var color = active ? nativeLineActive : nativeLineDefault;
+                    int thickness = active ? 4 : 2;
+                    if (line.color != color || line.LineThickness != thickness)
+                    {
+                        line.color = color;
+                        line.LineThickness = thickness;
+                        line.SetAllDirty();
+                    }
                 }
                 else wire.Item3.color = active ? HoverColor : WireColor(wire.Item1);
             }
@@ -281,6 +372,7 @@ namespace RobotDockingStation
                 Debug.Log("[RobotDockingStation] FleetLifecycle camera=" + (restored ? "restored" : "skipped") + " previous=" + previous);
         }
         private int worldFilter = int.MinValue;
+        private bool orderByCartridge; // UI-only; does not change batch scope or save data.
         // Transient presentation state; never serialized.
         private bool individualCommandsOpen = true;
         private bool collectiveCommandsOpen = true;
@@ -330,6 +422,7 @@ namespace RobotDockingStation
         }
         internal void SelectRobot(BoosterInstallation robot)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FleetSelection);
             ClearSwapSelection();
             CloseRename();
             dismantleConfirm = null;
@@ -364,24 +457,37 @@ namespace RobotDockingStation
                         transform.SetParent(overlay.transform, false);
                     FleetMenu.PlaceFullscreen(this);
                     AcquireCameraControl();
-                    Canvas.ForceUpdateCanvases();
+                    AcquireFleetPause();
+                    PerformanceProbe.ForceCanvasUpdate();
                     var bounds = GetComponent<RectTransform>().rect;
                     if (GlobalOptions.Current.VerboseDiagnostics)
                         Debug.Log("[RobotDockingStation] FleetMenu opening active=" + gameObject.activeInHierarchy + " parent=" + transform.parent.name + " size=" + bounds.width + "x" + bounds.height);
                     signature = null;
+                    // Rebuild on each open; cache lives only within one open session.
+                    fleetListKey = null;
+                    treeLayoutKey = null;
                     refreshFailed = false;
                     Refresh();
                 }
             }
             catch
             {
-                if (show) ReleaseCameraControl();
+                if (show)
+                {
+                    try { ReleaseCameraControl(); }
+                    finally { ReleaseFleetPause(); }
+                }
                 throw;
             }
             finally
             {
-                if (!show) ReleaseCameraControl();
+                if (!show)
+                {
+                    try { ReleaseCameraControl(); }
+                    finally { ReleaseFleetPause(); }
+                }
             }
+            LifecycleProbe.Boundary(show ? "fleet_open" : "fleet_close");
         }
         internal void RequestImmediateRefresh() => nextRefresh = 0f;
         public override void ScreenUpdate(bool topLevel)
@@ -408,6 +514,11 @@ namespace RobotDockingStation
             if (renameOverlay != null) { e.Consumed = true; return; }
             base.OnKeyUp(e);
         }
+        protected override void OnDeactivate()
+        {
+            try { base.OnDeactivate(); }
+            finally { ReleaseFleetPause(); }
+        }
         protected override void OnCleanUp()
         {
             try { CloseRename(); }
@@ -416,8 +527,12 @@ namespace RobotDockingStation
                 try { ReleaseCameraControl(); }
                 finally
                 {
-                    FleetMenu.ForgetScreen(this);
-                    base.OnCleanUp();
+                    try { ReleaseFleetPause(); }
+                    finally
+                    {
+                        FleetMenu.ForgetScreen(this);
+                        base.OnCleanUp();
+                    }
                 }
             }
         }
@@ -592,11 +707,38 @@ namespace RobotDockingStation
         }
         private void Focus(BoosterInstallation robot)
         {
-            if (robot == null || !robot.Alive || SelectTool.Instance == null) return;
+            var selectTool = SelectTool.Instance;
+            var camera = CameraController.Instance;
+            var cluster = ClusterManager.Instance;
+            if (robot == null || !robot.Alive || selectTool == null || camera == null || cluster == null) return;
             var selectable = robot.GetComponent<KSelectable>();
             if (selectable == null || !selectable.IsSelectable) return;
+            var position = selectable.transform.position;
+            position.z = -40f; // Same world-space focus plane as SelectTool.Focus.
+            var world = cluster.GetWorldFromPosition(position);
+            if (world == null) return;
+            int worldId = world.id;
             FleetMenu.Close();
-            SelectTool.Instance.SelectAndFocus(robot.transform.position, selectable);
+
+            // Native focus can be asynchronous across worlds. SetTargetPos clears
+            // follow, and Select rejects objects outside the active world.
+            // Finish in the native world-transition callback, not a frame poll.
+            GameUtil.FocusCameraOnWorld(worldId, position, callback: () =>
+            {
+                if (camera == null || camera != CameraController.Instance ||
+                    selectTool == null || selectTool != SelectTool.Instance ||
+                    cluster == null || cluster != ClusterManager.Instance ||
+                    FleetMenu.IsFleetActive || robot == null || !robot.Alive ||
+                    selectable == null || !selectable.IsSelectable ||
+                    cluster.activeWorldId != worldId || selectable.GetMyWorldId() != worldId) return;
+                selectTool.Select(selectable);
+                if (selectTool.selected != selectable || robot == null || !robot.Alive || selectable == null) return;
+                camera.SetFollowTarget(robot.transform);
+                if (GlobalOptions.Current.VerboseDiagnostics)
+                    Debug.Log("[RobotDockingStation] FleetLifecycle locate follow=" +
+                        (camera.followTarget == robot.transform) + " robot=" + robot.GetInstanceID() +
+                        " world=" + worldId);
+            });
         }
         private void Filter(int id)
         {
@@ -916,6 +1058,77 @@ namespace RobotDockingStation
             var prefab = Assets.GetPrefab(tag);
             return SafeSprite(prefab);
         }
+        // Native sprites only. Right-align up to three compact icons on the
+        // existing subtitle line. No polling, texture copies or extra row height.
+        private static float BuildRosterCartridges(Transform parent, int mask)
+        {
+            int count = 0;
+            for (int i = 0; i < BoosterInstallation.Supported.Length; i++)
+                if ((mask & (1 << (BoosterInstallation.Supported.Length - 1 - i))) != 0) count++;
+            bool unknown = (mask & BoosterInstallation.FleetUnknownCartridge) != 0;
+            int visibleCount = Mathf.Clamp(count + (unknown ? 1 : 0), 1, 3);
+            // The collective checkbox occupies the last 27 UI units of the
+            // row. Leave a fixed 36-unit gutter even at narrow resolutions.
+            // Do not use IconAt here: its 3-unit padding on every side made
+            // the tiny sprite much smaller than its hit area.
+            const float rightGutter = 36f;
+            const float gap = 4f;
+            float rowWidth = ((RectTransform)parent).rect.width;
+            float size = rowWidth > 0f
+                ? Mathf.Clamp((rowWidth * .84f - rightGutter - 100f - gap * (visibleCount - 1)) / visibleCount, 18f, 30f)
+                : 30f;
+            float step = size + gap;
+            float reserved = rightGutter + visibleCount * size + (visibleCount - 1) * gap;
+            int shown = 0;
+            for (int i = 0; i < BoosterInstallation.Supported.Length && shown < visibleCount; i++)
+            {
+                if ((mask & (1 << (BoosterInstallation.Supported.Length - 1 - i))) == 0) continue;
+                var tag = BoosterInstallation.Supported[i];
+                // Malformed/legacy over-capacity data: reserve last position
+                // for an explicit overflow marker rather than hiding the issue.
+                if (shown == visibleCount - 1 && count + (unknown ? 1 : 0) > visibleCount) break;
+                RosterCartridgeIcon(parent,reserved - size * .5f - shown * step,size,ItemSprite(tag),
+                    BoosterInstallation.Name(tag),"?");
+                shown++;
+            }
+            if (shown < visibleCount)
+            {
+                bool empty = mask == 0;
+                string tip = empty ? RdsLocalization.Get("fleet.row.no_rds_cartridge", "No RDS cartridge installed")
+                    : RdsLocalization.Get("fleet.row.other_cartridge", "Other installed cartridge(s). Open the profile for details.");
+                RosterCartridgeIcon(parent,reserved - size * .5f - shown * step,size,
+                    empty ? Assets.GetSprite("bionicUpgradeSlot") : null,tip,empty ? "—" : "+");
+            }
+            return reserved + 3f;
+        }
+        private static void RosterCartridgeIcon(Transform parent, float right, float size, Sprite sprite, string tip, string fallback)
+        {
+            // A full-size native image, anchored to the row's right edge but
+            // entirely outside the checkbox. Above the battery bar.
+            var anchor = new Vector2(1f,.75f);
+            var cell = Region(parent,"RosterCartridge",anchor,anchor,Color.clear);
+            var rect = cell.GetComponent<RectTransform>();
+            rect.sizeDelta = new Vector2(size,size);
+            rect.anchoredPosition = new Vector2(-right,0f);
+            var image = cell.GetComponent<Image>();
+            if (sprite != null)
+            {
+                image.sprite = sprite;
+                image.color = Color.white;
+                image.preserveAspect = true;
+            }
+            else FitText(cell.transform,"Fallback",fallback,0,0,1,1,12f,TMPro.TextAlignmentOptions.Center,Color.white);
+            // The row remains the only button; hovering a child supplies its native name.
+            image.raycastTarget = true;
+            cell.AddComponent<ToolTip>().SetSimpleTooltip(tip);
+        }
+        private static void RosterTextEnd(Transform parent, string name, float right)
+        {
+            var rect = parent.Find(name).GetComponent<RectTransform>();
+            var offset = rect.offsetMax;
+            offset.x = -right;
+            rect.offsetMax = offset;
+        }
         private static Sprite SafeSprite(GameObject obj)
         {
             if (obj == null) return null;
@@ -1168,14 +1381,12 @@ namespace RobotDockingStation
         private static Color SkillColor(bool learned, bool available) => learned ? SkillLearnedColor : available ? new Color(.34f,.37f,.45f,1f) : new Color(.20f,.21f,.22f,1f);
         private void SkillNode(Transform parent,int id,float x,float y,float w,float h)
         {
-            var target = selectedRobot;
-            bool learned = target != null && target.HasSkill(id);
-            bool available = target != null && target.CanLearnSkill(id);
+            Image skillIconImage = null;
             var border = Area(parent,"SkillBorder",x,y-h*.5f,x+w,y+h*.5f,nativeStyleRead ? Color.clear : BorderColor);
             var borderImage = border.GetComponent<Image>();
             skillBorders[id] = borderImage;
             borderImage.raycastTarget = false;
-            var node = Area(border.transform,"Skill"+id,0,0,1,1,nativeStyleRead ? (learned ? nativeLearned : available ? nativeAvailable : nativeLocked) : SkillColor(learned,available),nativeStyleRead ? 0 : 2);
+            var node = Area(border.transform,"Skill"+id,0,0,1,1,nativeStyleRead ? nativeLocked : SkillColor(false,false),nativeStyleRead ? 0 : 2);
             if (nativeStyleRead)
             {
                 // Highlight extends beyond the node without changing its logical bounds.
@@ -1190,11 +1401,8 @@ namespace RobotDockingStation
                 {
                     float iy = (nodeHeight-nativeIconHeight)*.5f/nodeHeight;
                     var iconArea = Area(node.transform,"NativeSkillIcon",nativePadding/nodeWidth,iy,(nativePadding+nativeIconWidth)/nodeWidth,1f-iy,Color.white);
-                    var image = iconArea.GetComponent<Image>();
-                    image.sprite = sprite; image.preserveAspect = true;
-                    var material = learned || available ? nativeIconNormal : nativeIconDesaturated;
-                    if (material != null) image.material = material;
-                    else if (!learned && !available) image.color = new Color(.6f,.6f,.6f,1f);
+                    skillIconImage = iconArea.GetComponent<Image>();
+                    skillIconImage.sprite = sprite; skillIconImage.preserveAspect = true;
                 }
                 float left = (nativePadding+nativeIconWidth+nativeIconGap)/nodeWidth;
                 var labelArea = Area(node.transform,"SkillName",left,0,1f-8f/nodeWidth,1,Color.clear);
@@ -1209,30 +1417,95 @@ namespace RobotDockingStation
             else
             {
                 float iconEnd = 42f / nodeWidth;
-                IconAt(node.transform,SkillIcon(id),4f/nodeWidth,.04f,iconEnd,.96f,!available && !learned);
+                IconAt(node.transform,SkillIcon(id),4f/nodeWidth,.04f,iconEnd,.96f);
+                var icon = node.transform.Find("NativeIcon");
+                if (icon != null) skillIconImage = icon.GetComponent<Image>();
                 var labelArea = Area(node.transform,"SkillName",iconEnd+.012f,0,.98f,1,Color.clear);
                 FitText(labelArea.transform,"Label",UpgradePreview.Name(id),0,0,1,1,15f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
             }
             node.GetComponent<Image>().raycastTarget = true;
             var tip = node.AddComponent<ToolTip>();
-            tip.SetSimpleTooltip(UpgradePreview.Tooltip(id,target));
             var hover = node.AddComponent<FleetSkillHover>();
             hover.Enter = () => { Highlight(id); if (nativeStyleRead) nativeHoverSound?.Invoke(); };
             hover.Exit = () => Highlight(-1);
             if (nativeStyleRead)
-                hover.Press = () => KFMOD.PlayUISound(GlobalAssets.GetSound(target != null && target == selectedRobot && target.CanLearnSkill(id) ? "HUD_Click" : "Negative"));
-            if (available) Click(node, () => { if (target != null && target == selectedRobot && target.TryLearnSkill(id)) { signature = null; Refresh(); } });
+                hover.Press = () => KFMOD.PlayUISound(GlobalAssets.GetSound(boundTreeRobot != null && boundTreeRobot == selectedRobot && boundTreeRobot.CanLearnSkill(id) ? "HUD_Click" : "Negative"));
+            Click(node, () =>
+            {
+                var target = boundTreeRobot;
+                if (!node.activeInHierarchy || refreshing || target == null || target != selectedRobot ||
+                    !skillNodes.TryGetValue(id, out var current) || current.Button == null || current.Button.gameObject != node ||
+                    !target.CanLearnSkill(id)) return;
+                using var clickScope = PerformanceProbe.Begin(id == 10 ? PerfMetric.SkillClickSealing : PerfMetric.SkillClickOther);
+                if (target.TryLearnSkill(id)) { signature = null; Refresh(); }
+            });
+            var button = node.GetComponent<UnityEngine.UI.Button>();
+            button.interactable = false;
+            skillNodes[id] = new SkillNodeView {
+                Background = node.GetComponent<Image>(), Icon = skillIconImage,
+                NormalMaterial = skillIconImage == null ? null : skillIconImage.material,
+                Button = button, Tip = tip
+            };
         }
+
+        private string TreeLayoutKey()
+        {
+            var bounds = GetComponent<RectTransform>().rect;
+            return RdsLocalization.EffectiveLanguage + "|" + bounds.width + "|" + bounds.height + "|" +
+                nativeStyleRead + "|" + (nativeSkillBackground == null ? 0 : nativeSkillBackground.GetInstanceID());
+        }
+
+        private void RefreshSkillNodes(BoosterInstallation target)
+        {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FleetTreeBind);
+            boundTreeRobot = target;
+            foreach (var entry in skillNodes)
+            {
+                var view = entry.Value;
+                int id = entry.Key;
+                bool learned = target != null && target.HasSkill(id);
+                bool available = target != null && target.CanLearnSkill(id);
+                var color = nativeStyleRead ? (learned ? nativeLearned : available ? nativeAvailable : nativeLocked) : SkillColor(learned,available);
+                if (view.Background.color != color) view.Background.color = color;
+                if (view.Button.interactable != available) view.Button.interactable = available;
+                if (view.Icon != null)
+                {
+                    bool dim = !learned && !available;
+                    Material material;
+                    Color tint;
+                    if (nativeStyleRead)
+                    {
+                        var native = dim ? nativeIconDesaturated : nativeIconNormal;
+                        material = native == null ? view.NormalMaterial : native;
+                        tint = dim && native == null ? new Color(.6f,.6f,.6f,1f) : Color.white;
+                    }
+                    else
+                    {
+                        material = dim ? GlobalResources.Instance().AnimMaterialUIDesaturated : view.NormalMaterial;
+                        tint = dim ? new Color(1f,1f,1f,.5f) : Color.white;
+                    }
+                    if (view.Icon.material != material) view.Icon.material = material;
+                    if (view.Icon.color != tint) view.Icon.color = tint;
+                }
+                string tip = UpgradePreview.Tooltip(id,target);
+                if (tip != view.TipText)
+                {
+                    view.Tip.SetSimpleTooltip(tip);
+                    view.TipText = tip;
+                }
+            }
+        }
+
         private void BuildTree(Transform parent)
         {
-            ReadNativeStyle();
-            skillBorders.Clear(); skillWires.Clear();
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FleetTree);
+            skillBorders.Clear(); skillWires.Clear(); skillNodes.Clear();
             var header = Area(parent,"TreeHeader",0,1,1,1,PanelColor);
             header.GetComponent<RectTransform>().offsetMin = new Vector2(0,-32f);
             TextAt(header.transform,RdsLocalization.Get("fleet.skills.upgrades_preview", "UPGRADES — PREVIEW"),9,4,16f);
             var treeRegion = Area(parent,"TreeRegion",0,0,1,1,PanelColor);
             treeRegion.GetComponent<RectTransform>().offsetMax = new Vector2(0,-32f);
-            Canvas.ForceUpdateCanvases();
+            PerformanceProbe.ForceCanvasUpdate();
             var bounds = treeRegion.GetComponent<RectTransform>().rect;
             // Logical canvas units inherited from the game's canvas scaler; scroll on small displays.
             float gap = nativeStyleRead ? nativeColumnWidth + nativeColumnGap - nodeWidth : 26f;
@@ -1321,9 +1594,10 @@ namespace RobotDockingStation
         }
         private void BuildBoosters(Transform parent, BoosterInstallation target)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FleetBoosters);
             var head = Area(parent,"BoosterHeader",0,.72f,1,1,new Color(.25f,.28f,.35f,1f));
             // Group the title, count and slots at the left in canvas units, not screen pixels.
-            Canvas.ForceUpdateCanvases();
+            PerformanceProbe.ForceCanvasUpdate();
             var bounds = head.GetComponent<RectTransform>().rect;
             float headerWidth = Mathf.Max(1f, bounds.width);
             float headerHeight = Mathf.Max(1f, bounds.height);
@@ -1386,7 +1660,7 @@ namespace RobotDockingStation
                 var cancel = Area(strip.transform,"CancelSelection",.80f,.10f,.99f,.90f,Color.clear);
                 NativeActionButton(cancel,RdsLocalization.Get("fleet.rename.cancel", "Cancel"),()=>{ ClearSwapSelection(); signature=null; Refresh(); },13f);
             }
-            Canvas.ForceUpdateCanvases();
+            PerformanceProbe.ForceCanvasUpdate();
             float gridWidth = gridRegion.GetComponent<RectTransform>().rect.width-18f;
             int count=BoosterInstallation.Supported.Length;
             int columns = Mathf.Clamp(Mathf.FloorToInt(gridWidth/145f),1,count);
@@ -1445,6 +1719,7 @@ namespace RobotDockingStation
         }
         private void Refresh()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FleetRefresh);
             if (!gameObject.activeInHierarchy || refreshing) return;
             if (renameOverlay != null)
             {
@@ -1456,6 +1731,14 @@ namespace RobotDockingStation
             catch (Exception error)
             {
                 Debug.LogWarning("[RobotDockingStation] FleetMenu refresh failed: " + error);
+                // A failed rebuild must never leave a detached viewport alive.
+                if (detachedFleetViewport != null) Destroy(detachedFleetViewport);
+                detachedFleetViewport = null;
+                fleetListKey = null;
+                if (detachedTreePanel != null) Destroy(detachedTreePanel);
+                detachedTreePanel = null;
+                treeLayoutKey = null;
+                boundTreeRobot = null;
                 // Avoid repeating the same failure each frame; retry when the screen is reopened.
                 refreshFailed = true;
             }
@@ -1538,6 +1821,7 @@ namespace RobotDockingStation
             string.Format(RdsLocalization.Get("fleet.telemetry.percent_format", "{0}%"), percent.ToString(format, culture));
         private void RefreshTelemetry(BoosterInstallation robot)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FleetTelemetry);
             var culture = RdsLocalization.NumberCulture();
             if (robot == null || statValues[0] == null) return;
             var monitor = robot.gameObject.GetSMI<RobotElectroBankMonitor.Instance>();
@@ -1654,10 +1938,16 @@ namespace RobotDockingStation
         }
         private void RefreshFleetRows()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FleetRows);
             var culture = RdsLocalization.NumberCulture();
             foreach (var row in fleetRowTelemetry)
             {
                 if (row.Robot == null || !row.Robot.Alive) continue;
+                if (row.Background != null)
+                {
+                    Color background = row.Robot == selectedRobot ? new Color(.29f,.36f,.46f,1f) : new Color(.19f,.22f,.29f,1f);
+                    if (row.Background.color != background) row.Background.color = background;
+                }
                 float charge = 0f, capacity = 0f;
                 int count = 0;
                 bool known = true;
@@ -1697,8 +1987,35 @@ namespace RobotDockingStation
                 : RdsLocalization.Get("fleet.profile.battery_status", "{0} batteries  |  {1}");
             return string.Format(format, count, Status(target));
         }
+        // Roster presentation may survive any rebuild while its structural
+        // key matches. Selected-robot commands and telemetry are rebuilt.
+        private string FleetListKey(List<BoosterInstallation> visible, Dictionary<BoosterInstallation, int> cartridges)
+        {
+            var key = new System.Text.StringBuilder();
+            var bounds = GetComponent<RectTransform>().rect;
+            key.Append(worldFilter).Append('|').Append(orderByCartridge).Append('|').Append(RdsLocalization.EffectiveLanguage).Append('|')
+                .Append(bounds.width).Append('|').Append(bounds.height);
+            foreach (var group in visible.GroupBy(r => r.gameObject.GetMyWorldId()))
+            {
+                int id = group.Key;
+                string name = WorldName(id) ?? "";
+                var entity = WorldEntity(id);
+                key.Append('|').Append(id).Append(':').Append(collapsedWorlds.Contains(id))
+                    .Append(':').Append(entity == null ? 0 : entity.GetInstanceID())
+                    .Append(':').Append(WorldColor(id)).Append(':').Append(name.Length).Append(':').Append(name);
+                foreach (var robot in group)
+                {
+                    string robotName = robot.gameObject.GetProperName() ?? "";
+                    key.Append('|').Append(robot.GetInstanceID()).Append(':').Append(cartridges[robot]).Append(':').Append(batchSelection.Contains(robot))
+                        .Append(':').Append(robotName.Length).Append(':').Append(robotName);
+                }
+            }
+            return key.ToString();
+        }
+
         private void RefreshCore()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FleetCore);
             var robots = Robots();
             if (selectedRobot == null || !robots.Contains(selectedRobot)) selectedRobot = null;
             var worlds = robots.Select(r => r.gameObject.GetMyWorldId()).Distinct().ToList();
@@ -1706,18 +2023,32 @@ namespace RobotDockingStation
             { worldFilter = int.MinValue; batchSelection.Clear(); ClearBatchConfirmation(); batchResult = null; }
             if (batchSelection.RemoveWhere(r => !InBatchScope(r) || !BoosterInstallation.Live.Contains(r)) > 0) ClearBatchConfirmation();
             if (batchDismantleConfirm != null && batchDismantleConfirm.Any(e => !InBatchScope(e.Key) || e.Key.gameObject.GetMyWorldId() != e.Value)) ClearBatchConfirmation();
+            // One bounded physical-slot read per robot in the existing UI refresh.
+            // The mask is reused for sort, signature, row reuse and icons.
+            var cartridges = new Dictionary<BoosterInstallation, int>(robots.Count);
+            foreach (var robot in robots) cartridges.Add(robot, robot.FleetCartridgeMask);
             var visible = robots.Where(r => worldFilter == int.MinValue || r.gameObject.GetMyWorldId() == worldFilter).ToList();
+            if (orderByCartridge)
+                visible = visible.OrderBy(r => r.gameObject.GetMyWorldId())
+                    .ThenByDescending(r => cartridges[r] & (BoosterInstallation.FleetUnknownCartridge - 1))
+                    .ThenByDescending(r => cartridges[r] & BoosterInstallation.FleetUnknownCartridge)
+                    .ToList(); // stable: original name and instance-ID order break ties
             if (selectedRobot != null && !visible.Contains(selectedRobot)) selectedRobot = null;
             if (selectedRobot == null && visible.Count > 0) selectedRobot = visible[0];
             if (dismantleConfirm != selectedRobot || (dismantleConfirm != null && !dismantleConfirm.CanRequestDismantle)) dismantleConfirm = null;
             if (swapSelectionRobot != selectedRobot || (swapSelectionRobot != null && !swapSelectionRobot.CanSelectReplacement(swapSelectionTag))) ClearSwapSelection();
-            string key = worldFilter + "/" + string.Join(";", robots.Select(r => r.GetInstanceID() + ":" + r.gameObject.GetProperName() + ":" + r.gameObject.GetMyWorldId() + ":" + BatteryCount(r) + Status(r) + BoosterState(r) + r.HasDock() + r.HibernationRequested)) + "/" + (selectedRobot == null ? 0 : selectedRobot.GetInstanceID());
-            key += "/batch:" + string.Join(",", batchSelection.Select(r => r.GetInstanceID() + ":" + r.CanRequestDismantle + ":" + r.DismantleRequested + ":" + r.DismantleCommitStarted + ":" + r.CanRequestRepair + ":" + r.RepairRequested).OrderBy(x => x)) + "/batchConfirm:" + (batchDismantleConfirm != null);
-            bool debugLevel = DebugCharge.InstantBuildActive;
-            key += "/debugLevel:" + debugLevel + "/swapSelection:" + swapSelectionTag;
-            if (selectedRobot != null) key += "/reset:" + selectedRobot.CanRequestSkillReset + ":" + selectedRobot.SkillResetRequested + "/repair:" + selectedRobot.CanRequestRepair + ":" + selectedRobot.RepairRequested + "/dismantle:" + selectedRobot.CanRequestDismantle + "/confirm:" + (dismantleConfirm == selectedRobot) + "/level:" + selectedRobot.Level + "/skills:" + selectedRobot.LearnedSkills + "/sleep:" + selectedRobot.CanToggleHibernation + "/stock:" + string.Join(",", BoosterInstallation.Supported.Select(tag => Stock(selectedRobot,tag)));
-            var screenBounds = GetComponent<RectTransform>().rect;
-            key += "/size:" + Mathf.RoundToInt(screenBounds.width) + "x" + Mathf.RoundToInt(screenBounds.height);
+            string key;
+            bool debugLevel;
+            using (PerformanceProbe.Begin(PerfMetric.FleetSignature))
+            {
+                key = worldFilter + "/" + orderByCartridge + "/" + string.Join(";", robots.Select(r => r.GetInstanceID() + ":" + cartridges[r] + ":" + r.gameObject.GetProperName() + ":" + r.gameObject.GetMyWorldId() + ":" + BatteryCount(r) + Status(r) + BoosterState(r) + r.HasDock() + r.HibernationRequested)) + "/" + (selectedRobot == null ? 0 : selectedRobot.GetInstanceID());
+                key += "/batch:" + string.Join(",", batchSelection.Select(r => r.GetInstanceID() + ":" + r.CanRequestDismantle + ":" + r.DismantleRequested + ":" + r.DismantleCommitStarted + ":" + r.CanRequestRepair + ":" + r.RepairRequested).OrderBy(x => x)) + "/batchConfirm:" + (batchDismantleConfirm != null);
+                debugLevel = DebugCharge.InstantBuildActive;
+                key += "/debugLevel:" + debugLevel + "/swapSelection:" + swapSelectionTag;
+                if (selectedRobot != null) key += "/reset:" + selectedRobot.CanRequestSkillReset + ":" + selectedRobot.SkillResetRequested + "/repair:" + selectedRobot.CanRequestRepair + ":" + selectedRobot.RepairRequested + "/dismantle:" + selectedRobot.CanRequestDismantle + "/confirm:" + (dismantleConfirm == selectedRobot) + "/level:" + selectedRobot.Level + "/skills:" + selectedRobot.LearnedSkills + "/sleep:" + selectedRobot.CanToggleHibernation + "/stock:" + string.Join(",", BoosterInstallation.Supported.Select(tag => Stock(selectedRobot,tag)));
+                var screenBounds = GetComponent<RectTransform>().rect;
+                key += "/size:" + Mathf.RoundToInt(screenBounds.width) + "x" + Mathf.RoundToInt(screenBounds.height) + "/locale:" + RdsLocalization.EffectiveLanguage;
+            }
             if (signature == key && content != null)
             {
                 if (selectedRobot != null && xpLabel != null && displayedExperience != selectedRobot.Experience)
@@ -1729,10 +2060,20 @@ namespace RobotDockingStation
                 RefreshFleetRows();
                 return;
             }
+            using var rebuildScope = PerformanceProbe.Begin(PerfMetric.FleetRebuild);
             Array.Clear(statValues,0,statValues.Length);
             Array.Clear(statFills,0,statFills.Length);
             selectedCargo = null; selectedNavigator = null; selectedCarry = null;
-            fleetRowTelemetry.Clear();
+            string listKey = FleetListKey(visible, cartridges);
+            bool reuseFleetList = fleetListKey == listKey && content != null &&
+                fleetScroll != null && fleetScroll.content != null && fleetScroll.transform.IsChildOf(content.transform);
+            ReadNativeStyle();
+            string layoutKey = TreeLayoutKey();
+            bool reuseTree = selectedRobot != null && treeLayoutKey == layoutKey && content != null &&
+                cachedTreePanel != null && detailScroll != null && detailScroll.content != null &&
+                cachedTreePanel.transform.IsChildOf(content.transform) && skillNodes.Count == BoosterInstallation.SkillCount &&
+                skillNodes.Values.All(v => v.Background != null && v.Button != null && v.Tip != null);
+            if (!reuseFleetList) fleetRowTelemetry.Clear();
             speedTip = null; lastSpeedTip = null; speedModifierLabel = null;
             workTip = null; lastWorkTip = null; workModifierLabel = null; selectedWorker = null;
             xpLabel = null;
@@ -1742,6 +2083,33 @@ namespace RobotDockingStation
             float detailHorizontal = detailScroll == null ? 0f : detailScroll.horizontalNormalizedPosition;
             float boosterPosition = boosterScroll == null ? 1f : boosterScroll.verticalNormalizedPosition;
             signature = key;
+            fleetListKey = null;
+            treeLayoutKey = null;
+            boundTreeRobot = null;
+            if (reuseTree)
+            {
+                detachedTreePanel = cachedTreePanel;
+                detailScroll.StopMovement();
+                detachedTreePanel.SetActive(false);
+                detachedTreePanel.transform.SetParent(transform, false);
+            }
+            else
+            {
+                cachedTreePanel = null;
+                skillNodes.Clear();
+                skillBorders.Clear();
+                skillWires.Clear();
+            }
+            if (reuseFleetList)
+            {
+                // Preserve the viewport and row callbacks. The scrollbar is a
+                // sibling, so disconnect it before destroying the old content.
+                detachedFleetViewport = fleetScroll.gameObject;
+                fleetScroll.StopMovement();
+                fleetScroll.verticalScrollbar = null;
+                detachedFleetViewport.SetActive(false);
+                detachedFleetViewport.transform.SetParent(transform, false);
+            }
             if (content != null) { content.SetActive(false); Destroy(content); }
             content = Region(transform, "RDSFleetContent", Vector2.zero, Vector2.one, new Color(.19f,.22f,.29f,1f));
             var header = Region(content.transform, "Header", new Vector2(0,1), Vector2.one, Accent);
@@ -1755,7 +2123,7 @@ namespace RobotDockingStation
             right.GetComponent<RectTransform>().offsetMin = new Vector2(2,0); right.GetComponent<RectTransform>().offsetMax = new Vector2(0,-70);
             var profile = Area(left.transform,"Profile",0,.6918f,1,1,PanelColor,2);
             var target = selectedRobot;
-            Canvas.ForceUpdateCanvases();
+            PerformanceProbe.ForceCanvasUpdate();
             if(target != null)
             {
                 var portrait = Area(profile.transform,"Portrait",.025f,.254f,.52f,.970f,new Color(.18f,.21f,.27f,1f),3);
@@ -1860,89 +2228,159 @@ namespace RobotDockingStation
             if (collectiveCommandsOpen)
             {
                 var collectivePanel = CommandSection(listArea.transform,"CollectiveCommands",commandsTop,186f,PanelColor);
-                var filters = Line(); Button(filters, RdsLocalization.Get("fleet.profile.all_asteroids", "All asteroids"), () => Filter(int.MinValue)); Place(filters,collectivePanel.transform,8,7);
+                // Both controls share the existing first line of collective
+                // commands. WorldCommands starts 48 units below the top.
+                var allAsteroids = Region(collectivePanel.transform,"AllAsteroids",
+                    new Vector2(.025f,1f),new Vector2(.49f,1f),Color.clear);
+                var allRect = allAsteroids.GetComponent<RectTransform>();
+                allRect.offsetMin = new Vector2(0,-34f); allRect.offsetMax = new Vector2(0,-7f);
+                NativeActionButton(allAsteroids,RdsLocalization.Get("fleet.profile.all_asteroids", "All asteroids"),()=>Filter(int.MinValue),14f);
+                var sort = Region(collectivePanel.transform,"FleetSort",
+                    new Vector2(.51f,1f),new Vector2(.975f,1f),Color.clear);
+                var sortRect = sort.GetComponent<RectTransform>();
+                sortRect.offsetMin = new Vector2(0,-34f); sortRect.offsetMax = new Vector2(0,-7f);
+                NativeActionButton(sort,orderByCartridge
+                    ? RdsLocalization.Get("fleet.sort.cartridge", "Order: cartridge")
+                    : RdsLocalization.Get("fleet.sort.name", "Order: name"),()=>{
+                        orderByCartridge = !orderByCartridge;
+                        signature = null;
+                        if (fleetScroll != null) fleetScroll.verticalNormalizedPosition = 1f;
+                        Refresh();
+                    },14f);
+                sort.AddComponent<ToolTip>().SetSimpleTooltip(RdsLocalization.Get("fleet.sort.tooltip", "Switch between name and installed cartridge order within each asteroid. Does not change selection or work orders."));
                 BuildWorldCommands(collectivePanel.transform,visible);
                 commandsTop += 190f;
             }
-            var viewport = Region(listArea.transform, "Viewport", Vector2.zero, Vector2.one, new Color(.13f,.16f,.22f,1f));
-            viewport.GetComponent<RectTransform>().offsetMin = new Vector2(6,6); viewport.GetComponent<RectTransform>().offsetMax = new Vector2(-6,-commandsTop);
-            viewport.GetComponent<Image>().raycastTarget = true;
-            viewport.AddComponent<RectMask2D>();
-            fleetScroll = viewport.AddComponent<ScrollRect>(); fleetScroll.horizontal = false; fleetScroll.vertical = true; fleetScroll.movementType = ScrollRect.MovementType.Clamped; fleetScroll.scrollSensitivity = 36f; fleetScroll.viewport = viewport.GetComponent<RectTransform>();
-            var list = new GameObject("FleetRows", typeof(RectTransform)); list.transform.SetParent(viewport.transform,false);
-            var lr = list.GetComponent<RectTransform>(); lr.anchorMin = new Vector2(0,1); lr.anchorMax = new Vector2(1,1); lr.pivot = new Vector2(.5f,1); lr.anchoredPosition = Vector2.zero;
-            float top = 4;
-            foreach (var group in visible.GroupBy(r => r.gameObject.GetMyWorldId()))
+            if (reuseFleetList)
             {
-                int id = group.Key;
-                var entity = WorldEntity(id);
-                bool isSelected = worldFilter == id;
-                bool collapsed = collapsedWorlds.Contains(id);
-                // Keep the native world hue as an accent, not the selection indicator.
-                Color hue = WorldColor(id);
-                Color background = isSelected ? new Color(.25f,.43f,.59f,1f) : Color.Lerp(new Color(.22f,.25f,.32f,1f),hue,.22f);
-                Row(null, list.transform, top, 48, background, entity == null ? null : entity.GetUISprite());
-                var worldRow = list.transform.GetChild(list.transform.childCount-1).gameObject;
-                // Separate sibling hit areas: the expand button cannot trigger selection.
-                var select = Area(worldRow.transform,"SelectWorld",0,0,.84f,1,Color.clear);
-                float labelStart = entity == null ? .04f : .16f;
-                FitText(select.transform,"WorldName",WorldName(id) + " (" + group.Count() + ")",labelStart,.38f,1,1,16f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
-                FitText(select.transform,"SelectionState",isSelected ? RdsLocalization.Get("fleet.profile.selected", "Selected") : RdsLocalization.Get("fleet.profile.select", "Select"),labelStart,0,1,.40f,12f,TMPro.TextAlignmentOptions.MidlineLeft,isSelected ? new Color(.77f,.93f,1f,1f) : new Color(.72f,.75f,.81f,1f));
-                Click(select,()=>Filter(id));
-                select.AddComponent<ToolTip>().SetSimpleTooltip(isSelected ? RdsLocalization.Get("fleet.profile.click_to_show_all_asteroids", "Click to show all asteroids.") : RdsLocalization.Get("fleet.profile.select_this_asteroid", "Select this asteroid."));
-                var toggle = Area(worldRow.transform,"ToggleWorldRows",.84f,0,1,1,new Color(.15f,.18f,.24f,1f),3);
-                FitText(toggle.transform,"ToggleLabel",collapsed ? "+" : "−",0,0,1,1,23f,TMPro.TextAlignmentOptions.Center,Color.white);
-                Click(toggle,()=>ToggleWorldRows(id));
-                toggle.AddComponent<ToolTip>().SetSimpleTooltip(collapsed ? RdsLocalization.Get("fleet.profile.expand_flydos", "Expand Flydos") : RdsLocalization.Get("fleet.profile.collapse_flydos", "Collapse Flydos"));
-                top += 52;
-                if (collapsed) continue;
-                foreach (var robot in group)
+                using var listScope = PerformanceProbe.Begin(PerfMetric.FleetListReuse);
+                var viewport = detachedFleetViewport;
+                viewport.transform.SetParent(listArea.transform, false);
+                var vr = viewport.GetComponent<RectTransform>();
+                vr.anchorMin = Vector2.zero; vr.anchorMax = Vector2.one;
+                vr.offsetMin = new Vector2(6,6); vr.offsetMax = new Vector2(-6,-commandsTop);
+                viewport.SetActive(true);
+                AddScrollbars(fleetScroll,false);
+                foreach (var row in fleetRowTelemetry)
                 {
-                    Row(null, list.transform, top, 92, robot == selectedRobot ? new Color(.29f,.36f,.46f,1f) : new Color(.19f,.22f,.29f,1f));
-                    var rowObject = list.transform.GetChild(list.transform.childCount-1).gameObject;
-                    var profileHit = Area(rowObject.transform,"SelectProfile",0,0,1,1,Color.clear);
-                    IconAt(profileHit.transform,SafeSprite(robot.gameObject),.01f,.57f,.16f,.99f);
-                    FitText(profileHit.transform,"RobotName",robot.gameObject.GetProperName(),.16f,.78f,.85f,1,16f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
-                    FitText(profileHit.transform,"RobotStatus","—",.16f,.59f,.85f,.81f,12f,TMPro.TextAlignmentOptions.MidlineLeft,new Color(.73f,.77f,.83f));
-                    IconAt(profileHit.transform,SkillIcon(23),.015f,.35f,.12f,.57f);
-                    FitText(profileHit.transform,"RowEnergy","—",.12f,.35f,.99f,.59f,13f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
-                    var energyTrack = Area(profileHit.transform,"EnergyTrack",.04f,.32f,.96f,.36f,new Color(.08f,.10f,.14f,1f));
-                    var energyFill = Area(energyTrack.transform,"Fill",0,0,0,1,new Color(.47f,.71f,.81f));
-                    IconAt(profileHit.transform,SkillIcon(28),.015f,.07f,.12f,.29f);
-                    FitText(profileHit.transform,"HealthTitle",RdsLocalization.Get("fleet.profile.integrity", "Integrity"),.12f,.07f,.56f,.30f,13f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
-                    FitText(profileHit.transform,"RowHealth","—",.56f,.07f,.99f,.30f,13f,TMPro.TextAlignmentOptions.MidlineRight,Color.white);
-                    var healthTrack = Area(profileHit.transform,"HealthTrack",.04f,.035f,.96f,.085f,new Color(.08f,.10f,.14f,1f));
-                    var healthFill = Area(healthTrack.transform,"Fill",0,0,0,1,new Color(.47f,.72f,.54f));
-                    fleetRowTelemetry.Add(new FleetRowTelemetry {
-                        Robot = robot, Health = robot.GetComponent<Health>(), Monitor = robot.gameObject.GetSMI<RobotElectroBankMonitor.Instance>(),
-                        Subtitle = profileHit.transform.Find("RobotStatus").GetComponentInChildren<TMPro.TMP_Text>(true),
-                        Energy = profileHit.transform.Find("RowEnergy").GetComponentInChildren<TMPro.TMP_Text>(true),
-                        Integrity = profileHit.transform.Find("RowHealth").GetComponentInChildren<TMPro.TMP_Text>(true),
-                        EnergyFill = energyFill.GetComponent<RectTransform>(), HealthFill = healthFill.GetComponent<RectTransform>(), HealthImage = healthFill.GetComponent<Image>()
-                    });
-                    Click(profileHit,()=>SelectRobot(robot));
-                    bool marked = batchSelection.Contains(robot);
-                    var mark = Area(rowObject.transform,"BatchSelect",1,1,1,1,marked ? new Color(.25f,.43f,.59f,1f) : new Color(.13f,.16f,.21f,1f));
-                    var markRect = mark.GetComponent<RectTransform>();
-                    markRect.offsetMin = new Vector2(-27f,-28f); markRect.offsetMax = new Vector2(-5f,-6f);
-                    FitText(mark.transform,"Mark",marked ? "X" : "",0,0,1,1,13f,TMPro.TextAlignmentOptions.Center,Color.white);
-                    Click(mark,()=>ToggleBatchRobot(robot));
-                    mark.AddComponent<ToolTip>().SetSimpleTooltip(RdsLocalization.Get("fleet.profile.mark_or_unmark_for_batch_commands_without", "Mark or unmark for batch commands without changing the profile."));
-                    top += 96;
+                    if (row.Robot == null || !row.Robot.Alive) continue;
+                    row.Health = row.Robot.GetComponent<Health>();
+                    row.Monitor = row.Robot.gameObject.GetSMI<RobotElectroBankMonitor.Instance>();
                 }
+                detachedFleetViewport = null;
             }
-            if (visible.Count == 0) { var empty = Line(); Label(empty,RdsLocalization.Get("fleet.profile.no_flydos_found", "No Flydos found.")); Row(empty,list.transform,top,42,new Color(.23f,.27f,.35f,1f)); top += 46; }
+            else
+            {
+                using var listScope = PerformanceProbe.Begin(PerfMetric.FleetListBuild);
+                var viewport = Region(listArea.transform, "Viewport", Vector2.zero, Vector2.one, new Color(.13f,.16f,.22f,1f));
+                viewport.GetComponent<RectTransform>().offsetMin = new Vector2(6,6); viewport.GetComponent<RectTransform>().offsetMax = new Vector2(-6,-commandsTop);
+                viewport.GetComponent<Image>().raycastTarget = true;
+                viewport.AddComponent<RectMask2D>();
+                fleetScroll = viewport.AddComponent<ScrollRect>(); fleetScroll.horizontal = false; fleetScroll.vertical = true; fleetScroll.movementType = ScrollRect.MovementType.Clamped; fleetScroll.scrollSensitivity = 36f; fleetScroll.viewport = viewport.GetComponent<RectTransform>();
+                var list = new GameObject("FleetRows", typeof(RectTransform)); list.transform.SetParent(viewport.transform,false);
+                var lr = list.GetComponent<RectTransform>(); lr.anchorMin = new Vector2(0,1); lr.anchorMax = new Vector2(1,1); lr.pivot = new Vector2(.5f,1); lr.anchoredPosition = Vector2.zero;
+                float top = 4;
+                foreach (var group in visible.GroupBy(r => r.gameObject.GetMyWorldId()))
+                {
+                    int id = group.Key;
+                    var entity = WorldEntity(id);
+                    bool isSelected = worldFilter == id;
+                    bool collapsed = collapsedWorlds.Contains(id);
+                    // Keep the native world hue as an accent, not the selection indicator.
+                    Color hue = WorldColor(id);
+                    Color background = isSelected ? new Color(.25f,.43f,.59f,1f) : Color.Lerp(new Color(.22f,.25f,.32f,1f),hue,.22f);
+                    Row(null, list.transform, top, 48, background, entity == null ? null : entity.GetUISprite());
+                    var worldRow = list.transform.GetChild(list.transform.childCount-1).gameObject;
+                    // Separate sibling hit areas: the expand button cannot trigger selection.
+                    var select = Area(worldRow.transform,"SelectWorld",0,0,.84f,1,Color.clear);
+                    float labelStart = entity == null ? .04f : .16f;
+                    FitText(select.transform,"WorldName",WorldName(id) + " (" + group.Count() + ")",labelStart,.38f,1,1,16f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
+                    FitText(select.transform,"SelectionState",isSelected ? RdsLocalization.Get("fleet.profile.selected", "Selected") : RdsLocalization.Get("fleet.profile.select", "Select"),labelStart,0,1,.40f,12f,TMPro.TextAlignmentOptions.MidlineLeft,isSelected ? new Color(.77f,.93f,1f,1f) : new Color(.72f,.75f,.81f,1f));
+                    Click(select,()=>Filter(id));
+                    select.AddComponent<ToolTip>().SetSimpleTooltip(isSelected ? RdsLocalization.Get("fleet.profile.click_to_show_all_asteroids", "Click to show all asteroids.") : RdsLocalization.Get("fleet.profile.select_this_asteroid", "Select this asteroid."));
+                    var toggle = Area(worldRow.transform,"ToggleWorldRows",.84f,0,1,1,new Color(.15f,.18f,.24f,1f),3);
+                    FitText(toggle.transform,"ToggleLabel",collapsed ? "+" : "−",0,0,1,1,23f,TMPro.TextAlignmentOptions.Center,Color.white);
+                    Click(toggle,()=>ToggleWorldRows(id));
+                    toggle.AddComponent<ToolTip>().SetSimpleTooltip(collapsed ? RdsLocalization.Get("fleet.profile.expand_flydos", "Expand Flydos") : RdsLocalization.Get("fleet.profile.collapse_flydos", "Collapse Flydos"));
+                    top += 52;
+                    if (collapsed) continue;
+                    foreach (var robot in group)
+                    {
+                        Row(null, list.transform, top, 92, robot == selectedRobot ? new Color(.29f,.36f,.46f,1f) : new Color(.19f,.22f,.29f,1f));
+                        var rowObject = list.transform.GetChild(list.transform.childCount-1).gameObject;
+                        var profileHit = Area(rowObject.transform,"SelectProfile",0,0,1,1,Color.clear);
+                        IconAt(profileHit.transform,SafeSprite(robot.gameObject),.01f,.57f,.16f,.99f);
+                        float cartridgeReserve = BuildRosterCartridges(profileHit.transform, cartridges[robot]);
+                        FitText(profileHit.transform,"RobotName",robot.gameObject.GetProperName(),.16f,.78f,1f,1,16f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
+                        RosterTextEnd(profileHit.transform,"RobotName",cartridgeReserve);
+                        FitText(profileHit.transform,"RobotStatus","—",.16f,.59f,1f,.81f,12f,TMPro.TextAlignmentOptions.MidlineLeft,new Color(.73f,.77f,.83f));
+                        RosterTextEnd(profileHit.transform,"RobotStatus",cartridgeReserve);
+                        IconAt(profileHit.transform,SkillIcon(23),.015f,.35f,.12f,.57f);
+                        FitText(profileHit.transform,"RowEnergy","—",.12f,.35f,.99f,.59f,13f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
+                        var energyTrack = Area(profileHit.transform,"EnergyTrack",.04f,.32f,.96f,.36f,new Color(.08f,.10f,.14f,1f));
+                        var energyFill = Area(energyTrack.transform,"Fill",0,0,0,1,new Color(.47f,.71f,.81f));
+                        IconAt(profileHit.transform,SkillIcon(28),.015f,.07f,.12f,.29f);
+                        FitText(profileHit.transform,"HealthTitle",RdsLocalization.Get("fleet.profile.integrity", "Integrity"),.12f,.07f,.56f,.30f,13f,TMPro.TextAlignmentOptions.MidlineLeft,Color.white);
+                        FitText(profileHit.transform,"RowHealth","—",.56f,.07f,.99f,.30f,13f,TMPro.TextAlignmentOptions.MidlineRight,Color.white);
+                        var healthTrack = Area(profileHit.transform,"HealthTrack",.04f,.035f,.96f,.085f,new Color(.08f,.10f,.14f,1f));
+                        var healthFill = Area(healthTrack.transform,"Fill",0,0,0,1,new Color(.47f,.72f,.54f));
+                        fleetRowTelemetry.Add(new FleetRowTelemetry {
+                            Robot = robot, Health = robot.GetComponent<Health>(), Monitor = robot.gameObject.GetSMI<RobotElectroBankMonitor.Instance>(),
+                            Subtitle = profileHit.transform.Find("RobotStatus").GetComponentInChildren<TMPro.TMP_Text>(true),
+                            Energy = profileHit.transform.Find("RowEnergy").GetComponentInChildren<TMPro.TMP_Text>(true),
+                            Integrity = profileHit.transform.Find("RowHealth").GetComponentInChildren<TMPro.TMP_Text>(true),
+                            EnergyFill = energyFill.GetComponent<RectTransform>(), HealthFill = healthFill.GetComponent<RectTransform>(), HealthImage = healthFill.GetComponent<Image>(), Background = rowObject.GetComponent<Image>()
+                        });
+                        Click(profileHit,()=>SelectRobot(robot));
+                        bool marked = batchSelection.Contains(robot);
+                        var mark = Area(rowObject.transform,"BatchSelect",1,1,1,1,marked ? new Color(.25f,.43f,.59f,1f) : new Color(.13f,.16f,.21f,1f));
+                        var markRect = mark.GetComponent<RectTransform>();
+                        markRect.offsetMin = new Vector2(-27f,-28f); markRect.offsetMax = new Vector2(-5f,-6f);
+                        FitText(mark.transform,"Mark",marked ? "X" : "",0,0,1,1,13f,TMPro.TextAlignmentOptions.Center,Color.white);
+                        Click(mark,()=>ToggleBatchRobot(robot));
+                        mark.AddComponent<ToolTip>().SetSimpleTooltip(RdsLocalization.Get("fleet.profile.mark_or_unmark_for_batch_commands_without", "Mark or unmark for batch commands without changing the profile."));
+                        top += 96;
+                    }
+                }
+                if (visible.Count == 0) { var empty = Line(); Label(empty,RdsLocalization.Get("fleet.profile.no_flydos_found", "No Flydos found.")); Row(empty,list.transform,top,42,new Color(.23f,.27f,.35f,1f)); top += 46; }
+                lr.sizeDelta = new Vector2(0,top+4); fleetScroll.content = lr;
+                AddScrollbars(fleetScroll,false);
+            }
+            fleetListKey = listKey;
             RefreshFleetRows();
-            lr.sizeDelta = new Vector2(0,top+4); fleetScroll.content = lr;
-            AddScrollbars(fleetScroll,false);
-            Canvas.ForceUpdateCanvases(); fleetScroll.verticalNormalizedPosition = Mathf.Clamp01(scroll);
-            if(target == null) { TextAt(right.transform,RdsLocalization.Get("fleet.profile.select_a_flydo_from_the_list", "Select a Flydo from the list."),10,10); return; }
+            if(target == null)
+            {
+                TextAt(right.transform,RdsLocalization.Get("fleet.profile.select_a_flydo_from_the_list", "Select a Flydo from the list."),10,10);
+                PerformanceProbe.ForceCanvasUpdate();
+                fleetScroll.verticalNormalizedPosition = Mathf.Clamp01(scroll);
+                return;
+            }
             var telemetry=Area(right.transform,"TelemetryPanel",0,.89f,1,1,PanelColor,2);
             BuildTelemetry(telemetry.transform,target);
-            var treePanel=Area(right.transform,"UpgradePanel",0,.36f,1,.89f,PanelColor,2);
+            if (reuseTree)
+            {
+                using var treeScope = PerformanceProbe.Begin(PerfMetric.FleetTreeReuse);
+                detachedTreePanel.transform.SetParent(right.transform,false);
+                var rect = detachedTreePanel.GetComponent<RectTransform>();
+                rect.anchorMin = new Vector2(0,.36f); rect.anchorMax = new Vector2(1,.89f);
+                rect.offsetMin = new Vector2(2,2); rect.offsetMax = new Vector2(-2,-2);
+                RefreshSkillNodes(target);
+                Highlight(-1);
+                detachedTreePanel.SetActive(true);
+                detachedTreePanel = null;
+            }
+            else
+            {
+                cachedTreePanel=Area(right.transform,"UpgradePanel",0,.36f,1,.89f,PanelColor,2);
+                BuildTree(cachedTreePanel.transform);
+                RefreshSkillNodes(target);
+            }
+            treeLayoutKey = TreeLayoutKey();
             var boosterPanel=Area(right.transform,"BoosterPanel",0,0,1,.36f,PanelColor,2);
-            BuildTree(treePanel.transform); BuildBoosters(boosterPanel.transform,target);
-            Canvas.ForceUpdateCanvases();
+            BuildBoosters(boosterPanel.transform,target);
+            // All three scroll positions can be restored after the final layout.
+            PerformanceProbe.ForceCanvasUpdate();
+            fleetScroll.verticalNormalizedPosition = Mathf.Clamp01(scroll);
             detailScroll.verticalNormalizedPosition=Mathf.Clamp01(detailPosition);
             detailScroll.horizontalNormalizedPosition=Mathf.Clamp01(detailHorizontal);
             boosterScroll.verticalNormalizedPosition=Mathf.Clamp01(boosterPosition);

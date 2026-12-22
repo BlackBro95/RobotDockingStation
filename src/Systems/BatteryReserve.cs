@@ -114,6 +114,7 @@ namespace RobotDockingStation
 
         public void Sim200ms(float dt)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.BatteryReserveTick);
             if (storage == null || delivery == null) return;
             elapsed += dt;
             if (!dirty && elapsed < 1f) return;
@@ -124,6 +125,7 @@ namespace RobotDockingStation
         private void Reconcile()
         {
             if (reconciling || storage == null || delivery == null) return;
+            using var reconcileScope = PerformanceProbe.Begin(PerfMetric.BatteryReserveReconcile);
             var policy = GlobalBatteryPolicy.Current;
             // A dock can spawn before the SaveGame component. Never validate,
             // drop or supply saved inventory against a temporary default policy.
@@ -164,24 +166,27 @@ namespace RobotDockingStation
                     forbidden.CopyTo(tags);
                     delivery.ForbiddenTags = tags;
                 }
-                snapshot.Clear();
-                snapshot.AddRange(storage.items);
                 int count = 0;
-                foreach (var item in snapshot)
+                using (PerformanceProbe.Begin(PerfMetric.BatteryReserveScan))
                 {
-                    if (item == null || !storage.items.Contains(item)) continue;
-                    var bank = item.GetComponent<Electrobank>();
-                    int units = ReserveBatteryEligibility.Units(bank);
-                    if (!ReserveEnabled || units == 0 || count + units > Slots || (allowedTypes != null && !allowedTypes.Contains(item.PrefabID())))
+                    snapshot.Clear();
+                    snapshot.AddRange(storage.items);
+                    foreach (var item in snapshot)
                     {
-                        // Do not mutate or destroy batteries, even if a third-party
-                        // stack cannot be split safely. Return the original object.
-                        delivery.Pause(true, "Reserve inventory validation");
-                        storage.Drop(item);
+                        if (item == null || !storage.items.Contains(item)) continue;
+                        var bank = item.GetComponent<Electrobank>();
+                        int units = ReserveBatteryEligibility.Units(bank);
+                        if (!ReserveEnabled || units == 0 || count + units > Slots || (allowedTypes != null && !allowedTypes.Contains(item.PrefabID())))
+                        {
+                            // Do not mutate or destroy batteries, even if a third-party
+                            // stack cannot be split safely. Return the original object.
+                            delivery.Pause(true, "Reserve inventory validation");
+                            storage.Drop(item);
+                        }
+                        else count += units;
                     }
-                    else count += units;
+                    snapshot.Clear();
                 }
-                snapshot.Clear();
                 // Count by units (not Storage.Count, which counts object entries).
                 count = Mathf.RoundToInt(storage.GetUnitsAvailable(GameTags.ChargedPortableBattery));
                 float mass = storage.GetMassAvailable(GameTags.ChargedPortableBattery);

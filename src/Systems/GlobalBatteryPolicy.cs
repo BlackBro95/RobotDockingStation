@@ -15,9 +15,15 @@ namespace RobotDockingStation
         [Serialize] private HashSet<Tag> selected = new HashSet<Tag>();
         internal int Revision { get; private set; }
         internal bool PreferRechargeable => GlobalOptions.Current.PreferRechargeable;
+        internal object IntegrityState() => new
+        {
+            configured,
+            selected = PersistenceProbe.Tags(selected)
+        };
         internal static bool PT => RdsLocalization.IsPortuguese;
         internal static HashSet<Tag> Compatible()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.BatteryPolicyCompatible);
             var result = new HashSet<Tag>();
             foreach (var prefab in Assets.GetPrefabsWithTag(GameTags.ChargedPortableBattery))
             {
@@ -29,6 +35,7 @@ namespace RobotDockingStation
         }
         internal HashSet<Tag> Allowed()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.BatteryPolicyAllowed);
             var result = Compatible();
             if (configured) result.IntersectWith(selected);
             return result;
@@ -43,13 +50,20 @@ namespace RobotDockingStation
         protected override void OnSpawn()
         {
             base.OnSpawn();
+            SessionRegistry.PruneAtSaveSpawn();
             Current = this;
+            LifecycleProbe.SaveSpawn();
             // Existing save lifecycle: locale may be implicit English at this point.
             RdsLocalization.Report();
             if (GlobalOptions.Current.VerboseDiagnostics)
                 Debug.Log("[RobotDockingStation] SaveLifecycle battery policy active configured=" + configured + " storedTags=" + selected.Count);
         }
-        protected override void OnCleanUp() { if (Current == this) Current = null; base.OnCleanUp(); }
+        protected override void OnCleanUp()
+        {
+            if (Current == this) Current = null;
+            LifecycleProbe.Boundary("save_cleanup");
+            base.OnCleanUp();
+        }
     }
 
     [HarmonyPatch(typeof(SaveGame), "OnPrefabInit")]
@@ -74,6 +88,7 @@ namespace RobotDockingStation
         }
         public void Sim200ms(float dt)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.DockPolicyTick);
             var current = GlobalBatteryPolicy.Current;
             if (current == null || filter == null) return;
             if (!ready)
@@ -82,6 +97,7 @@ namespace RobotDockingStation
                 filter.OnFilterChanged += OnFilterChanged;
             }
             if (policy == current && revision == current.Revision) return;
+            using var changedScope = PerformanceProbe.Begin(PerfMetric.DockPolicyChanged);
             policy = current;
             revision = current.Revision;
             updating = true;

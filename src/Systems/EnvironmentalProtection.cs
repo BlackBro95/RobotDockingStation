@@ -54,9 +54,12 @@ namespace RobotDockingStation
         internal static bool Active(Navigator nav) => nav != null && nav.NavGrid != null && nav.NavGrid.id == GridName;
         internal static readonly HashSet<Navigator> Pending = new HashSet<Navigator>();
         internal static readonly Dictionary<Navigator, NavGrid> OriginalGrids = new Dictionary<Navigator, NavGrid>();
+        internal static int ForgetSession(bool all) =>
+            SessionRegistry.Forget(Pending, all) + SessionRegistry.ForgetKeys(OriginalGrids, all);
         internal static void CancelPending(Navigator nav) { if (!ReferenceEquals(nav, null)) Pending.Remove(nav); }
         internal static void ReportRequest(BoosterInstallation robot)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.AquaticRequest);
             var nav = robot.GetComponent<Navigator>();
             if (nav == null || Active(nav)) return;
             bool external = ExternalNavigation();
@@ -86,7 +89,9 @@ namespace RobotDockingStation
         private static void Prefix(AsyncPathProber.Manager __instance, out bool __state)
         {
             __state = AquaticNavigation.Pending.Count != 0;
-            if (__state) Monitor.Enter(__instance);
+            if (__state)
+                using (PerformanceProbe.Begin(PerfMetric.AquaticLockWait))
+                    Monitor.Enter(__instance);
         }
         private static void Postfix(AsyncPathProber.Manager __instance, bool __state)
         {
@@ -133,6 +138,7 @@ namespace RobotDockingStation
                 if (!reversing && (!robot.HasSkill(10) || AquaticNavigation.Active(nav))) continue;
                 try
                 {
+                    using var perfScope = PerformanceProbe.Begin(PerfMetric.AquaticHandover);
                     NavGrid grid;
                     if (reversing)
                     {
@@ -153,7 +159,8 @@ namespace RobotDockingStation
                     if (!reversing) AquaticNavigation.OriginalGrids[nav] = nav.NavGrid;
                     setter.Invoke(nav, new object[] { grid });
                     nav.SetCurrentNavType(NavType.Hover);
-                    nav.PathGrid.ResetProberCells();
+                    using (PerformanceProbe.Begin(PerfMetric.AquaticResetCells))
+                        nav.PathGrid.ResetProberCells();
                     registered[nav] = 10000; // native novel-prober priority
                     if (GlobalOptions.Current.VerboseDiagnostics)
                         Debug.Log("[RobotDockingStation] Environmental navigation robot=" + robot.gameObject.GetInstanceID() +
@@ -190,6 +197,13 @@ namespace RobotDockingStation
     {
         private static readonly HashSet<Navigator> Reported = new HashSet<Navigator>();
         private static readonly HashSet<Navigator> NativeWake = new HashSet<Navigator>();
+        internal static int ForgetSession(bool all) =>
+            SessionRegistry.Forget(Reported, all) + SessionRegistry.Forget(NativeWake, all);
+        internal static void AppendLifecycle(System.Text.StringBuilder output)
+        {
+            LifecycleProbe.AppendRegistry(output, "aquatic_reported", Reported);
+            LifecycleProbe.AppendRegistry(output, "aquatic_native_wake", NativeWake);
+        }
         internal static void ExpectNative(Navigator nav) { Reported.Remove(nav); NativeWake.Add(nav); }
         internal static void Forget(Navigator nav) { if (ReferenceEquals(nav, null)) return; Reported.Remove(nav); NativeWake.Remove(nav); }
         private static void Postfix(Navigator __instance)

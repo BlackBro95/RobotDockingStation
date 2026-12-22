@@ -190,6 +190,8 @@ namespace RobotDockingStation
         }
         private void LateUpdate()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.ArmVisual);
+            using var visibilityScope = PerformanceProbe.BeginVisual(display, PerfMetric.ArmVisible, PerfMetric.ArmNotVisible);
             try
             {
                 var native = dock.GetCurrentAnim();

@@ -49,6 +49,7 @@ if [[ "$install_only" == false ]]; then
       "$HOME/.steam/steam/$suffix"
       "$HOME/.steam/debian-installation/$suffix"
       "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/$suffix"
+      "/media/douglas/707bedd2-196b-41e3-ba48-f1db89451502/SteamLibrary/$suffix"
     )
     for candidate in "${candidates[@]}"; do
       if [[ -f "$candidate/Assembly-CSharp.dll" ]]; then

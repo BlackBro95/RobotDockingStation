@@ -26,6 +26,7 @@ namespace RobotDockingStation
         [JsonProperty]
         public bool DebugInstant { get; set; }
         [JsonProperty] public bool VerboseDiagnostics { get; set; }
+        [JsonProperty] public bool PerformanceDiagnostics { get; set; }
         private string language = RdsLocalization.Auto;
         [JsonProperty] public string Language { get => language; set => language = RdsLocalization.NormalizePreference(value); }
         private int rescueDelay = 30, rescueTimeout = 180, rescueRetry = 60;

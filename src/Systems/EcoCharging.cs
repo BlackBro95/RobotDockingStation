@@ -236,6 +236,7 @@ namespace RobotDockingStation
 
         private void ChargeInternalBanks(GameObject robot, RobotElectroBankMonitor.Instance monitor, float budget)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.EcoChargePass);
             if (!CanService(robot, monitor) || budget <= 0f) return;
             var active = monitor.electrobank;
             if (CanChargeBank(monitor, active))
@@ -261,6 +262,8 @@ namespace RobotDockingStation
         // controller while working, including the native post animation.
         private void UpdateChargeVisual()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.EcoVisualTick);
+            using var visibilityScope = PerformanceProbe.BeginVisual(dockAnim, PerfMetric.EcoVisualVisible, PerfMetric.EcoVisualNotVisible);
             EnsureOverlayBinding();
             Parking.RefreshVisuals(dock);
             maintenanceVisual?.Verify();
@@ -356,6 +359,7 @@ namespace RobotDockingStation
 
         private void UpdatePipeVisuals()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.PipeVisualRefresh);
             if (leftPipe == null && rightPipe == null && workLight == null && maintenanceHalo == null && consoleVisual == null && hydraulicArm == null) return;
             try
             {
@@ -394,7 +398,10 @@ namespace RobotDockingStation
 
         public void Sim200ms(float dt)
         {
+            LifecycleProbe.Observe();
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.EcoTick);
             if (dock == null || consumer == null || operational == null) return;
+            using var populationScope = PerformanceProbe.Begin(dock.Reservations.Count == 0 ? PerfMetric.EcoEmptyTick : PerfMetric.EcoReservedTick);
             deliveredThisTick = false;
             service?.ReconcileService(dt);
             float serviceWatts = service == null ? 0f : service.ServiceDemand;
@@ -427,13 +434,16 @@ namespace RobotDockingStation
                 }
             }
             requested.Clear();
-            foreach (var idle in dock.Reservations)
+            using (PerformanceProbe.Begin(PerfMetric.EcoDemandScan))
             {
-                if (!Parking.IsParked(idle)) continue;
-                var robot = idle.kpid.gameObject;
-                if (robot == null) continue;
-                var monitor = robot.GetSMI<RobotElectroBankMonitor.Instance>();
-                if (CanCharge(robot, monitor)) requested[robot] = monitor;
+                foreach (var idle in dock.Reservations)
+                {
+                    if (!Parking.IsParked(idle)) continue;
+                    var robot = idle.kpid.gameObject;
+                    if (robot == null) continue;
+                    var monitor = robot.GetSMI<RobotElectroBankMonitor.Instance>();
+                    if (CanCharge(robot, monitor)) requested[robot] = monitor;
+                }
             }
             consumer.BaseWattageRating = requested.Count * InputWatts + serviceWatts;
             operational.SetActive(consumer.BaseWattageRating > 0f && consumer.IsConnected && consumer.HasWire && consumer.IsPowered && operational.IsOperational);

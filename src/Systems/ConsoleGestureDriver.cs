@@ -29,6 +29,8 @@ namespace RobotDockingStation
         }
         private void LateUpdate()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.ConsoleGesture);
+            using var visibilityScope = PerformanceProbe.BeginVisual(display, PerfMetric.ConsoleVisible, PerfMetric.ConsoleNotVisible);
             if (display == null) return;
             try
             {

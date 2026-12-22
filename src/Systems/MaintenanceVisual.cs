@@ -22,6 +22,8 @@ namespace RobotDockingStation
         private readonly HashSet<KAnimHashedString> maskedSymbols = new HashSet<KAnimHashedString>();
         private byte originalAlpha;
         private bool ownsHidden;
+        internal bool HasRuntimeProxy => proxy != null;
+        internal bool OwnsHiddenSource => ownsHidden;
         private bool failed;
 
         private static bool IsNativeIdle(KBatchedAnimController controller)
@@ -48,6 +50,7 @@ namespace RobotDockingStation
 
         internal void Begin(WorkerBase worker)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.MaintenanceVisualBegin);
             if (failed || ownsHidden || worker == null || worker.IsFetchDrone()) return;
             try
             {
@@ -155,6 +158,7 @@ namespace RobotDockingStation
         internal void Verify()
         {
             if (!ownsHidden) return;
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.MaintenanceVisualVerify);
             try
             {
                 var dock = GetComponent<DockingStation>();
@@ -201,6 +205,7 @@ namespace RobotDockingStation
         internal void End(string reason)
         {
             if (!ownsHidden && proxy == null && recipient == null) return;
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.MaintenanceVisualEnd);
             var real = source;
             var child = proxy;
             var robot = recipient;

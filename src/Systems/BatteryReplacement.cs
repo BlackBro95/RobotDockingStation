@@ -84,6 +84,7 @@ namespace RobotDockingStation
 
         private GameObject Select(RobotElectroBankMonitor.Instance monitor, bool preventive = false)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.BatterySearch);
             GameObject fallback = null;
             var reserved = RescueDetection.ReservedFor(monitor.gameObject);
             var policy = GlobalBatteryPolicy.Current;
@@ -133,6 +134,7 @@ namespace RobotDockingStation
 
         private bool TryInstall(GameObject robot)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.BatterySupply);
             if (!reserve.HasStock || !Local(robot)) return false;
             var monitor = robot.GetSMI<RobotElectroBankMonitor.Instance>();
             if (monitor == null || monitor.electroBankStorage == null || monitor.fetchBatteryChore == null) return false;
@@ -188,6 +190,7 @@ namespace RobotDockingStation
 
         private bool TryTopUp(GameObject robot)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.BatteryTopUp);
             if (robot == null) return false;
             var monitor = robot.GetSMI<RobotElectroBankMonitor.Instance>();
             if (!CanTopUp(robot, monitor)) return false;
@@ -233,10 +236,12 @@ namespace RobotDockingStation
 
         public void Sim200ms(float dt)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.BatteryReplacementTick);
             if (dock == null || reserve == null) return;
             elapsed += dt;
             if (elapsed < 1f) return;
             elapsed = 0f;
+            using var scanScope = PerformanceProbe.Begin(PerfMetric.BatteryReplacementScan);
             if (!reserve.HasStock) return;
             candidates.Clear();
             // Snapshot: native storage events can alter the request collection.

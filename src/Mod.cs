@@ -14,6 +14,11 @@ namespace RobotDockingStation
             new POptions().RegisterOptions(this, typeof(GlobalOptions));
             RdsLocalization.Initialize();
             GlobalOptions.Load();
+            UnityEngine.Debug.Log("[RobotDockingStation] RDSStartup version=1.0.1" +
+                " verbose=" + GlobalOptions.Current.VerboseDiagnostics +
+                " performance=" + GlobalOptions.Current.PerformanceDiagnostics +
+                " debugInstant=" + GlobalOptions.Current.DebugInstant);
+            PerformanceProbe.Configure(GlobalOptions.Current.PerformanceDiagnostics);
             for (int model = 1; model <= 3; model++)
                 GameTags.BionicIncompatibleBatteries.Add(RdsElectrobank.Id(model, true));
             base.OnLoad(harmony);

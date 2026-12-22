@@ -21,6 +21,14 @@ namespace RobotDockingStation
         private static float OrderTimeout => GlobalOptions.Current.RescueTimeout;
         private static float RetryCooldown => GlobalOptions.Current.RescueRetry;
 
+        // Reference presence only; do not resolve or mutate native Ref<T>
+        // ownership during the save diagnostic.
+        internal object IntegrityState() => new
+        {
+            rescueCell, orderAge, cooldown,
+            hasProxyRef = rescueProxy != null, hasBatteryRef = reservedBattery != null
+        };
+
         internal static bool ReservedForOther(GameObject item, GameObject robot)
         {
             foreach (var r in Live)
@@ -95,6 +103,7 @@ namespace RobotDockingStation
 
         private void TryRescue()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.RescueSearch);
             var movable = GetComponent<Movable>();
             var monitor = gameObject.GetSMI<RobotElectroBankMonitor.Instance>();
             if (movable == null || movable.IsMarkedForMove || !movable.HasTagRequiredToMove() ||
@@ -118,6 +127,7 @@ namespace RobotDockingStation
                 if (battery == null) continue;
                 // A powered Flydo must currently be able to reach both endpoints.
                 // Native chore selection makes the final worker/path decision.
+                using var workerScope = PerformanceProbe.Begin(PerfMetric.RescueWorkerScan);
                 foreach (var worker in Live)
                 {
                     if (worker == null || worker == this || worker.gameObject.GetMyWorldId() != gameObject.GetMyWorldId() ||
@@ -168,6 +178,7 @@ namespace RobotDockingStation
             if (!gameObject.HasTag(GameTags.Robots.Behaviours.NoElectroBank)) return State.WaitingForNativeState;
             int cell = Grid.PosToCell(gameObject);
             if (!Grid.IsValidCell(cell)) return State.Unknown;
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.RescueRemoteInspect);
             bool sameWorldDock = false;
             foreach (var dock in DockingStation.All)
             {
@@ -185,11 +196,14 @@ namespace RobotDockingStation
 
         public void Sim200ms(float dt)
         {
+            LifecycleProbe.Observe();
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.RescueTick);
             // Do not invalidate a saved rescue request or spend its timeout
             // before the save's battery policy is available.
             if (GlobalBatteryPolicy.Current == null) return;
             elapsed += dt;
             if (elapsed < 1f) return;
+            using var pollScope = PerformanceProbe.Begin(PerfMetric.RescuePoll);
             float interval = elapsed;
             elapsed = 0f;
             var next = Inspect();
@@ -211,6 +225,10 @@ namespace RobotDockingStation
                 Debug.Log("[RobotDockingStation] RescueScan " + Identity() + " " + state + " -> " + next);
             state = next;
         }
+
+        internal static int ForgetSession(bool all) => SessionRegistry.Forget(Live, all);
+
+        internal static void AppendLifecycle(System.Text.StringBuilder output) => LifecycleProbe.AppendRegistry(output, "rescue_live", Live);
 
         internal static void Report()
         {

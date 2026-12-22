@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.1] - 2026-12-22
+
+- Improved fleet management performance and responsiveness.
+- Automatic pause when opening fleet management.
+- Improved skill and cartridge management responsiveness.
+- Added installed cartridge icons and cartridge-based sorting.
+- Automatic camera following when locating Flydos.
+- Fixed retained runtime references between save reloads.
+- Reduced routine production logging.
+- Added optional performance, memory and persistence diagnostics.
+- Validated Steam Workshop updates.
+
 ## 1.0.0 - 2026-12-21
 
 First public release on Steam Workshop.

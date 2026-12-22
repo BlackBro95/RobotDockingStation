@@ -15,6 +15,14 @@ namespace RobotDockingStation
         private bool pendingAutomatic;
         private TreeFilterable filter;
 
+        // Raw save fields, not the effective native filter (which can change
+        // during initialization or with a dock's availability).
+        internal object IntegrityState() => new { mode, personal = PersistenceProbe.Tags(personal) };
+
+        internal static int ForgetSession(bool all) => SessionRegistry.Forget(Live, all);
+
+        internal static void AppendLifecycle(System.Text.StringBuilder output) => LifecycleProbe.AppendRegistry(output, "flydo_policy_live", Live);
+
         internal static void SetAllAutomatic()
         {
             if (DockingStation.All.Count == 0 || GlobalBatteryPolicy.Current == null) return;
@@ -87,6 +95,7 @@ namespace RobotDockingStation
         }
         private HashSet<Tag> Effective()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.BatteryPolicyEffective);
             var allowed = mode == 2 ? new HashSet<Tag>(personal) :
                 mode == 1 && hadDock && policy != null ? policy.Allowed() : GlobalBatteryPolicy.Compatible();
             foreach (var prefab in Assets.GetPrefabsWithTag(GameTags.ChargedPortableBattery))
@@ -103,6 +112,7 @@ namespace RobotDockingStation
             if (current == null) return;
             bool dock = DockingStation.All.Count > 0;
             if (!force && policy == current && revision == (current?.Revision ?? -1) && hadDock == dock) return;
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FlydoPolicyChanged);
             policy = current; revision = current?.Revision ?? -1; hadDock = dock;
             filter.preventAutoAddOnDiscovery = mode != 2 || originalDiscovery;
             if (mode == 2 && !force) return;
@@ -163,6 +173,7 @@ namespace RobotDockingStation
         }
         public void Sim200ms(float dt)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FlydoPolicyTick);
             if (!Initialize()) return;
             ApplyPendingAutomatic();
             if (copySource != null && copySource.Initialize())

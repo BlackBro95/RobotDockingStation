@@ -176,6 +176,7 @@ namespace RobotDockingStation
 
         internal static string Evaluate(GameObject patient, out Plan plan, GameObject onlyRobot = null, int originOverride = -1, HashSet<int> excluded = null)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.EvacuationEvaluate);
             plan = null;
             int start = Grid.IsValidCell(originOverride) ? originOverride : Grid.PosToCell(patient);
             int world = patient.GetMyWorldId();
@@ -224,7 +225,8 @@ namespace RobotDockingStation
                 var abilities = nav.GetCurrentAbilities();
                 if (abilities == null || !grid.NavTable.IsValid(start, NavType.Hover)) continue;
                 var query = new SafeDestinationQuery(breather, start, medics, minTemperature, maxTemperature, excluded);
-                PathFinder.Run(grid, abilities, new PathFinder.PotentialPath(start, NavType.Hover, PathFinder.PotentialPath.Flags.None), query);
+                using (PerformanceProbe.Begin(PerfMetric.EvacuationNativePath))
+                    PathFinder.Run(grid, abilities, new PathFinder.PotentialPath(start, NavType.Hover, PathFinder.PotentialPath.Flags.None), query);
                 thermalRejected += query.ThermalRejected;
                 if (!Grid.IsValidCell(query.Cell) || !nav.CanReach(query.Cell)) continue;
                 // Compare complete native navigation costs; prefer more remaining energy on ties.

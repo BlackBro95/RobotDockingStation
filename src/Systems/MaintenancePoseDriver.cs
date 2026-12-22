@@ -124,6 +124,8 @@ namespace RobotDockingStation
 
         private void LateUpdate()
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.ServicePose);
+            using var visibilityScope = PerformanceProbe.BeginVisual(display, PerfMetric.ServicePoseVisible, PerfMetric.ServicePoseNotVisible);
             if (owner == null || display == null || dockAnim == null || workable == null) return;
             try
             {
@@ -220,8 +222,9 @@ namespace RobotDockingStation
                 if (lastClip != name)
                 {
                     lastClip = name;
-                    if (name == "working_pre" || name == "working_loop" ||
-                        name == "working_pst" || name == "off")
+                    if (GlobalOptions.Current.VerboseDiagnostics &&
+                        (name == "working_pre" || name == "working_loop" ||
+                        name == "working_pst" || name == "off"))
                         Debug.Log("[RobotDockingStation] MaintenancePose phase=" + name +
                             " dock=" + owner.gameObject.GetInstanceID());
                 }

@@ -203,6 +203,7 @@ namespace RobotDockingStation
 
         internal static void RefreshVisuals(DockingStation station)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.ParkingVisualRefresh);
             if (station == null) return;
             foreach (var idle in station.Reservations)
                 if (idle != null && Entries.TryGetValue(idle, out var entry) && entry.Station == station)
@@ -278,6 +279,7 @@ namespace RobotDockingStation
 
         private static void AdvanceEcoLoop(IdleStates.Instance smi, Entry entry, int generation)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.EcoLoopCallback);
             if (generation != entry.EcoLoopGeneration) return;
             entry.EcoLoopHandle = default(SchedulerHandle);
             try
@@ -297,7 +299,8 @@ namespace RobotDockingStation
                     return; // Native animation owner changed; do not seize it.
                 entry.EcoLoopPhase = (entry.EcoLoopPhase + 1) % EcoLoopSteps;
                 int frame = EcoLoopFrame(entry.EcoLoopPhase);
-                real.SetPositionPercent((frame + .5f) / entry.EcoLoopClipFrames);
+                using (PerformanceProbe.BeginVisual(real, PerfMetric.EcoLoopWriteVisible, PerfMetric.EcoLoopWriteNotVisible))
+                    real.SetPositionPercent((frame + .5f) / entry.EcoLoopClipFrames);
                 if (entry.EcoLoopPhase == 0 && !entry.EcoLoopReported && GlobalOptions.Current.VerboseDiagnostics)
                 {
                     entry.EcoLoopReported = true;
@@ -615,6 +618,7 @@ namespace RobotDockingStation
             if (service != null && service.HasDifferentRecipient(robot)) return false;
             int cell = BayCell(station, true);
             if (cell == BayCell(station, false)) return true; // legacy single-cell geometry
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.ServiceBayScan);
             foreach (var idle in station.Reservations)
             {
                 if (!LiveReservation(station, idle) || idle.kpid.gameObject == robot) continue;
@@ -650,6 +654,7 @@ namespace RobotDockingStation
 
         internal static bool CanReachServiceCell(GameObject robot, DockingStation station)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.LocalServiceReach);
             if (robot == null || station == null || !IsLocalBayTransfer(robot, station)) return false;
             var nav = robot.GetComponent<Navigator>();
             int cell = BayCell(station, true);
@@ -697,6 +702,7 @@ namespace RobotDockingStation
 
         private static bool Reachable(IdleStates.Instance smi, DockingStation station, bool service, out int cost)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.Reachable);
             cost = -1;
             if (station == null || station.gameObject.GetMyWorldId() != smi.kpid.gameObject.GetMyWorldId()) return false;
             int target = BayCell(station, service);
@@ -707,6 +713,7 @@ namespace RobotDockingStation
 
         internal static bool HasReachableDock(GameObject robot, bool requirePower = false, bool requireSpace = false)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.ReachableDock);
             var nav = robot.GetComponent<Navigator>();
             if (nav == null) return false;
             ByRobot.TryGetValue(robot, out var ownIdle);
@@ -735,6 +742,7 @@ namespace RobotDockingStation
         }
         private static int RepairDockCost(BoosterInstallation robot, DockingStation station, Navigator nav)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.RepairDockCost);
             if (robot == null || !robot.Alive || station == null || !station.HasMaintenancePower || station.gameObject.GetMyWorldId() != robot.gameObject.GetMyWorldId()) return -1;
             if (robot.gameObject.HasTag(GameTags.Stored) || robot.gameObject.HasTag(GameTags.Robots.Behaviours.NoElectroBank)) return -1;
             int cell = BayCell(station, true);
@@ -753,6 +761,91 @@ namespace RobotDockingStation
             new Dictionary<int, LinkedList<BoosterInstallation>>();
         private static readonly Dictionary<BoosterInstallation, PendingEntry> PendingByRobot =
             new Dictionary<BoosterInstallation, PendingEntry>();
+
+        // The old native scheduler has already been destroyed on normal teardown.
+        // A fallback may encounter old handles in a NEW scheduler: never clear
+        // that scheduler with an old handle. Invalidate captured callbacks instead.
+        private static void ForgetEcoLoop(Entry entry)
+        {
+            entry.EcoLoopGeneration++;
+            entry.EcoLoopHandle = default(SchedulerHandle);
+            entry.EcoLoopCallback = null;
+        }
+
+        internal static int ForgetSession(bool all)
+        {
+            int removed = 0;
+            if (all)
+            {
+                foreach (var entry in Entries.Values) ForgetEcoLoop(entry);
+                removed = Entries.Count + ByRobot.Count + PendingByRobot.Count + PendingByWorld.Count;
+                Entries.Clear();
+                ByRobot.Clear();
+                PendingByRobot.Clear();
+                PendingByWorld.Clear();
+                return removed;
+            }
+
+            // Save spawn order varies: keep any new, still-live robot and its queue.
+            var expired = new List<IdleStates.Instance>();
+            foreach (var pair in Entries)
+                if (pair.Value.Robot == null) expired.Add(pair.Key);
+            foreach (var idle in expired)
+            {
+                var entry = Entries[idle];
+                ForgetEcoLoop(entry);
+                if (!ReferenceEquals(entry.Station, null))
+                    entry.Station.Reservations.Remove(idle);
+                Entries.Remove(idle);
+                removed++;
+            }
+            removed += SessionRegistry.ForgetKeys(ByRobot, false);
+
+            var expiredRequests = new List<BoosterInstallation>();
+            foreach (var robot in PendingByRobot.Keys)
+                if (robot == null) expiredRequests.Add(robot);
+            foreach (var robot in expiredRequests) RemovePendingMaintenance(robot);
+            removed += expiredRequests.Count;
+
+            // Repair orphaned destroyed nodes as well, without touching live FIFO order.
+            var emptyWorlds = new List<int>();
+            foreach (var pair in PendingByWorld)
+            {
+                var node = pair.Value.First;
+                while (node != null)
+                {
+                    var next = node.Next;
+                    if (node.Value == null) { pair.Value.Remove(node); removed++; }
+                    node = next;
+                }
+                if (pair.Value.Count == 0) emptyWorlds.Add(pair.Key);
+            }
+            foreach (int world in emptyWorlds) PendingByWorld.Remove(world);
+            return removed + emptyWorlds.Count;
+        }
+
+        internal static void AppendLifecycle(System.Text.StringBuilder output)
+        {
+            LifecycleProbe.AppendRegistry(output, "parking_robot_keys", ByRobot.Keys);
+            LifecycleProbe.AppendRegistry(output, "maintenance_pending_keys", PendingByRobot.Keys);
+            int missing = 0, mismatch = 0, loopHandles = 0, loopCallbacks = 0, queueNodes = 0;
+            foreach (var pair in Entries)
+            {
+                var entry = pair.Value;
+                if (entry.Robot == null) missing++;
+                else if (!ByRobot.TryGetValue(entry.Robot, out var idle) || !ReferenceEquals(idle, pair.Key)) mismatch++;
+                if (entry.EcoLoopHandle.IsValid) loopHandles++;
+                if (entry.EcoLoopCallback != null) loopCallbacks++;
+            }
+            foreach (var queue in PendingByWorld.Values) queueNodes += queue.Count;
+            output.Append(" parking_entries=").Append(Entries.Count)
+                .Append(" parking_entries_missing=").Append(missing)
+                .Append(" parking_entries_mismatch=").Append(mismatch)
+                .Append(" eco_loop_handles=").Append(loopHandles)
+                .Append(" eco_loop_callbacks=").Append(loopCallbacks)
+                .Append(" maintenance_world_queues=").Append(PendingByWorld.Count)
+                .Append(" maintenance_queue_nodes=").Append(queueNodes);
+        }
 
         private static void RemoveEmptyWorldQueue(int world, LinkedList<BoosterInstallation> list)
         {
@@ -807,6 +900,7 @@ namespace RobotDockingStation
 
         internal static void TryServePending(DockingStation availableDock)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.ServePending);
             int world = availableDock.gameObject.GetMyWorldId();
             if (!PendingByWorld.TryGetValue(world, out var list) || list.First == null ||
                 availableDock.BoosterService == null || !availableDock.BoosterService.CanReserveRepair) return;
@@ -856,6 +950,7 @@ namespace RobotDockingStation
             if (ownIdle != null && station.Reservations.Contains(ownIdle) &&
                 LiveReservation(station, ownIdle) && !Entries[ownIdle].ServiceSlot) return true;
             if (station.Reservations.Count < Capacity) return true;
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.EcoSpaceScan);
             int count = 0;
             foreach (var idle in station.Reservations)
                 if (LiveReservation(station, idle) && !Entries[idle].ServiceSlot && ++count >= Capacity)
@@ -907,6 +1002,7 @@ namespace RobotDockingStation
 
         internal static bool TryGetTarget(IdleStates.Instance smi, out int target)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.DockTarget);
             target = Grid.InvalidCell;
             if (!Eligible(smi)) { Release(smi); return false; }
             Observe(smi);
@@ -962,12 +1058,14 @@ namespace RobotDockingStation
 
         private static DockingStation FindTarget(IdleStates.Instance smi)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.FindDock);
             DockingStation best = null;
             int bestCost = int.MaxValue;
             foreach (var station in DockingStation.All)
             {
                 if (station == null || station.gameObject.GetMyWorldId() != smi.kpid.gameObject.GetMyWorldId()) continue;
-                station.Reservations.RemoveWhere(r => !LiveReservation(station, r));
+                using (PerformanceProbe.Begin(PerfMetric.DockReservationPrune))
+                    station.Reservations.RemoveWhere(r => !LiveReservation(station, r));
                 if (!HasEcoSpace(station, smi)) continue;
                 if (!Reachable(smi, station, false, out int cost) || cost >= bestCost) continue;
                 best = station;

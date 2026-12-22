@@ -1,0 +1,29 @@
+[h1]Robot Docking Station — v1.0.1[/h1]
+[b]Performance, fleet management and stability update[/b]
+[list]
+[*]Improved fleet management responsiveness by reusing interface elements instead of rebuilding them on every robot selection.
+[*]The fleet management screen now pauses the simulation and restores the previous pause state when closed.
+[*]Improved responsiveness when learning skills and managing cartridges.
+[*]Installed cartridge icons are now displayed directly in the fleet list.
+[*]Added cartridge-based sorting alongside the asteroid filter in collective commands.
+[*]Locate now follows the selected Flydo with the native camera.
+[*]Fixed retained runtime references after save reloads or colony transitions.
+[*]Reduced routine production logging while retaining important events and warnings.
+[*]Optional performance, lifecycle and save-integrity diagnostics remain available for troubleshooting.
+[/list]
+The existing balance, docking mechanics, progression and save data format are unchanged. Detailed diagnostics are off by default for new settings. Existing choices are preserved. Restart after changing diagnostic settings.
+
+[h1]Português (Brasil)[/h1]
+[b]Atualização de desempenho, gerenciamento e estabilidade[/b]
+[list]
+[*]Central de gerenciamento mais responsiva, com reutilização dos elementos da interface.
+[*]A central pausa a simulação e restaura o estado de pausa anterior ao fechar.
+[*]Resposta melhor ao aprender habilidades e gerenciar cartuchos.
+[*]Ícones dos cartuchos instalados exibidos diretamente na lista.
+[*]Ordenação por cartucho junto ao filtro de asteroides nos comandos coletivos.
+[*]Localizar passa a acompanhar o Flydo selecionado com a câmera nativa.
+[*]Correção de referências temporárias retidas ao recarregar saves ou trocar de colônia.
+[*]Menos logs rotineiros, preservando eventos e avisos importantes.
+[*]Diagnósticos opcionais de desempenho, ciclo de vida e integridade dos saves para investigação.
+[/list]
+Balanceamento, mecânicas, progressão e formato dos saves preservados. Diagnósticos detalhados desligados por padrão em novas configurações; preferências existentes mantidas. Reinicie após alterar opções de diagnóstico.

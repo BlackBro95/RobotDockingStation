@@ -162,6 +162,7 @@ namespace RobotDockingStation
             // Preserve the native selection, compatibility and assignment first.
             var original = owner.AutoAssignSlot(slot);
             if (original != null || !assignmentInstalled || slot != Db.Get().AssignableSlots.Clinic) return original;
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.HospitalAirAssign);
             Navigator patient = null;
             try
             {
@@ -248,6 +249,7 @@ namespace RobotDockingStation
             if (victim == null || victim.HasTag(GameTags.Dead) || clinic.gameObject.GetMyWorldId() != victim.GetMyWorldId()) return false;
             int cell = Grid.PosToCell(victim);
             if (!Grid.IsValidCell(cell)) return false;
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.HospitalAirReach);
             var rows = DuplicantRescueDiagnostics.Enabled ? new List<string>() : null;
             bool reachable = false;
             foreach (var robot in BoosterInstallation.Live)
@@ -344,6 +346,7 @@ namespace RobotDockingStation
         }
         private static bool TryRoute(HospitalPlan plan, GameObject go, out int pickup, out int delivery, out float charge, out float required, long bestTotal = long.MaxValue)
         {
+            using var perfScope = PerformanceProbe.Begin(PerfMetric.HospitalRoute);
             pickup = delivery = -1; charge = required = 0f;
             if (go == null || plan.Patient == null || plan.Bed == null || plan.Patient.HasTag(GameTags.Dead) ||
                 plan.Patient.HasTag(GameTags.Stored) || go.GetMyWorldId() != plan.Patient.GetMyWorldId() ||

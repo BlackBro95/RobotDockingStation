@@ -16,7 +16,7 @@ namespace RobotDockingStation
         public string Format => "";
         public bool RestartRequired { get; set; } = true;
         private int capacity = 5, input = 120, useful = 100, batteries = 2, reserve = 5;
-        private bool instant, verbose, updating;
+        private bool instant, verbose, performance, updating;
         private CultureInfo numberCulture = CultureInfo.GetCultureInfo("en-US");
         private string language = RdsLocalization.Auto;
         private bool prefer = true, rescue = true;
@@ -25,7 +25,7 @@ namespace RobotDockingStation
         private readonly KSlider[] bars = new KSlider[8];
         private readonly TMP_InputField[] fields = new TMP_InputField[8];
         private readonly TMP_Text[] captions = new TMP_Text[8];
-        private TMP_Text summary, debugLabel, verboseLabel, languageLabel;
+        private TMP_Text summary, debugLabel, verboseLabel, performanceLabel, languageLabel;
         private string F(double n) => n.ToString("0.##", numberCulture);
         private static string RangeText(int index, int min, int max)
         {
@@ -68,7 +68,10 @@ namespace RobotDockingStation
             AddButtonRow(panel, RdsLocalization.Get("options.detailed_diagnostics", "Detailed diagnostics"), RdsLocalization.Get("options.off", "OFF"),
                 () => verbose = !verbose, label => verboseLabel = label);
             panel.AddChild(new PLabel { Text = RdsLocalization.Get("options.detailed_logs_for_troubleshooting_leave_off_during_normal", "Detailed logs for troubleshooting.\nLeave off during normal play.\nErrors and important events are always logged."), DynamicSize = true });
-            panel.AddChild(new PButton { Text = RdsLocalization.Get("options.restore_defaults", "Restore defaults"), OnClick = _ => { capacity = 5; input = 120; useful = 100; batteries = 2; reserve = 5; instant = verbose = false; language = RdsLocalization.Auto; prefer = rescue = true; delay = 30; timeout = 180; retry = 60; Refresh(); } });
+            AddButtonRow(panel, RdsLocalization.Get("options.performance_diagnostics", "Performance diagnostics"), RdsLocalization.Get("options.off", "OFF"),
+                () => performance = !performance, label => performanceLabel = label);
+            panel.AddChild(new PLabel { Text = RdsLocalization.Get("options.performance_diagnostics_help", "Activity reports every 60 real seconds.\nSave and restart.\nLeave off for normal play."), DynamicSize = true });
+            panel.AddChild(new PButton { Text = RdsLocalization.Get("options.restore_defaults", "Restore defaults"), OnClick = _ => { capacity = 5; input = 120; useful = 100; batteries = 2; reserve = 5; instant = verbose = performance = false; language = RdsLocalization.Auto; prefer = rescue = true; delay = 30; timeout = 180; retry = 60; Refresh(); } });
             panel.AddChild(new PLabel { Text = RdsLocalization.Get("options.global_settings_affect_all_colonies_save_and_restart", "Global settings affect all colonies.\nSave and restart to apply.") });
             if (parent.Columns == 0) parent.AddColumn(new GridColumnSpec(flex: 1.0f));
             parent.AddChild(panel, new GridComponentSpec(row, 0) { ColumnSpan = parent.Columns });
@@ -158,20 +161,21 @@ namespace RobotDockingStation
                 if (rescueSummary != null) rescueSummary.text = string.Format(RdsLocalization.Get("options.rescue.minimum_retry", "Minimum retry wait: {0} s"), delay + retry);
                 if (languageLabel != null) languageLabel.text = language == RdsLocalization.Auto ? RdsLocalization.Get("options.auto", "Auto") : RdsLocalization.PreferenceName(language);
                 if (verboseLabel != null) verboseLabel.text = (verbose ? RdsLocalization.Get("options.on", "ON") : RdsLocalization.Get("options.off", "OFF"));
+                if (performanceLabel != null) performanceLabel.text = (performance ? RdsLocalization.Get("options.on", "ON") : RdsLocalization.Get("options.off", "OFF"));
                 if (debugLabel != null) debugLabel.text = (instant ? RdsLocalization.Get("options.on", "ON") : RdsLocalization.Get("options.off", "OFF"));
             }
             finally { updating = false; }
         }
         public void ReadFrom(object settings)
         {
-            if (settings is GlobalOptions s) { capacity = s.Capacity; batteries = s.BatteriesPerRobot; reserve = s.ReserveCapacity; input = s.TotalInput; useful = s.TotalUseful; instant = s.DebugInstant; verbose = s.VerboseDiagnostics; language = s.Language; prefer = s.PreferRechargeable; rescue = s.RescueEnabled; delay = s.RescueDelay; timeout = s.RescueTimeout; retry = s.RescueRetry; Refresh(); }
+            if (settings is GlobalOptions s) { capacity = s.Capacity; batteries = s.BatteriesPerRobot; reserve = s.ReserveCapacity; input = s.TotalInput; useful = s.TotalUseful; instant = s.DebugInstant; verbose = s.VerboseDiagnostics; performance = s.PerformanceDiagnostics; language = s.Language; prefer = s.PreferRechargeable; rescue = s.RescueEnabled; delay = s.RescueDelay; timeout = s.RescueTimeout; retry = s.RescueRetry; Refresh(); }
         }
         public bool WriteTo(object settings)
         {
             if (!(settings is GlobalOptions s)) return false;
             Refresh();
-            bool changed = s.Capacity != capacity || s.BatteriesPerRobot != batteries || s.ReserveCapacity != reserve || s.TotalInput != input || s.TotalUseful != useful || s.DebugInstant != instant || s.VerboseDiagnostics != verbose || s.Language != language || s.PreferRechargeable != prefer || s.RescueEnabled != rescue || s.RescueDelay != delay || s.RescueTimeout != timeout || s.RescueRetry != retry;
-            s.Capacity = capacity; s.BatteriesPerRobot = batteries; s.ReserveCapacity = reserve; s.TotalInput = input; s.TotalUseful = useful; s.DebugInstant = instant; s.VerboseDiagnostics = verbose; s.Language = language; s.PreferRechargeable = prefer; s.RescueEnabled = rescue; s.RescueDelay = delay; s.RescueTimeout = timeout; s.RescueRetry = retry; s.Normalize();
+            bool changed = s.Capacity != capacity || s.BatteriesPerRobot != batteries || s.ReserveCapacity != reserve || s.TotalInput != input || s.TotalUseful != useful || s.DebugInstant != instant || s.VerboseDiagnostics != verbose || s.PerformanceDiagnostics != performance || s.Language != language || s.PreferRechargeable != prefer || s.RescueEnabled != rescue || s.RescueDelay != delay || s.RescueTimeout != timeout || s.RescueRetry != retry;
+            s.Capacity = capacity; s.BatteriesPerRobot = batteries; s.ReserveCapacity = reserve; s.TotalInput = input; s.TotalUseful = useful; s.DebugInstant = instant; s.VerboseDiagnostics = verbose; s.PerformanceDiagnostics = performance; s.Language = language; s.PreferRechargeable = prefer; s.RescueEnabled = rescue; s.RescueDelay = delay; s.RescueTimeout = timeout; s.RescueRetry = retry; s.Normalize();
             return changed;
         }
     }
