@@ -1,78 +1,56 @@
-<div align="center">
+(
+set -e
 
-# Robot Docking Station (RDS)
+cd ~/Projetos/RDS_GitHub
 
-<img src="workshop/preview.jpg" width="400">
+git switch develop
+git pull --ff-only origin develop
 
-**Park. Recharge. Maintain. Upgrade. Rescue.**
+python3 - <<'PY'
+from pathlib import Path
 
-Oxygen Not Included — Version 1.0.0
+p = Path("README.md")
+text = p.read_text()
 
-Developed by **DOUGLASDFS**
+text = text.replace(
+    "Oxygen Not Included — Version 1.0.0",
+    "Oxygen Not Included — Version 1.0.1"
+)
 
-</div>
+section = """## What's New in Version 1.0.1
 
-## About
+- Improved fleet management performance and responsiveness.
+- Automatic game pause when opening fleet management.
+- Faster skill and cartridge management.
+- Installed cartridge icons in the Flydo list.
+- Cartridge-based sorting.
+- Automatic camera following when locating Flydos.
+- Improved memory lifecycle management.
+- Reduced routine logging.
+- Optional performance, memory and save-integrity diagnostics.
 
-Robot Docking Station expands Flydo fleet management with
-ECO docking, battery management, technical maintenance,
-robot progression and specialized rescue abilities.
+Existing gameplay mechanics, balance and save data format remain unchanged.
 
-## Features
+"""
 
-- Automatic ECO docking and energy management
-- Advanced rechargeable batteries
-- Individual and collective fleet management
-- Technical maintenance and cartridge management
-- 23 experience levels and 23 skills
-- Aquatic and emergency rescue specializations
-- Custom animations and visual effects
-- Five supported languages
-- Community translation support
+if "## What's New in Version 1.0.1" not in text:
+    text = text.replace(
+        "## Requirements",
+        section + "## Requirements"
+    )
 
-## Requirements
+p.write_text(text)
+PY
 
-- Oxygen Not Included
-- The Bionic Booster Pack DLC
-- Minimum game build: U60 - 766861
+git add README.md
+git commit -m "Update README for version 1.0.1"
 
-## Building
+git switch main
+git pull --ff-only origin main
+git merge --ff-only develop
 
-Install the .NET SDK and use the Managed directory from your
-own Oxygen Not Included installation.
+git push --atomic origin main develop
 
-Set ONI_MANAGED to that directory if automatic discovery fails.
+git log -3 --oneline
 
-Run:
-
-    chmod +x build.sh
-    ./build.sh
-
-The generated mod is located at dist/RobotDockingStation.
-
-## Translations
-
-English, Brazilian Portuguese, Russian, Korean and
-Simplified Chinese are included.
-
-See TRANSLATING.md and TRANSLATION_LICENSE.txt.
-
-## License
-
-RDS uses custom project terms. See LICENSE.txt.
-
-PLib by Peter Han is licensed under MIT.
-See THIRD_PARTY_NOTICES.txt.
-
-## Credits
-
-- Author: DOUGLASDFS
-- PLib: Peter Han
-- Oxygen Not Included: Klei Entertainment
-- AI-assisted visual development with manual refinement.
-
-Unofficial mod. Distributed free of charge.
-
-## Steam Workshop
-
-https://steamcommunity.com/sharedfiles/filedetails/?id=3860185723
+)
