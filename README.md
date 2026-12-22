@@ -13,7 +13,7 @@ p = Path("README.md")
 text = p.read_text()
 
 text = text.replace(
-    "Oxygen Not Included — Version 1.0.0",
+    "Oxygen Not Included — Version 1.0.1",
     "Oxygen Not Included — Version 1.0.1"
 )
 
