@@ -69,11 +69,13 @@ namespace RobotDockingStation
             base.OnSpawn();
             boosterService = GetComponent<DockBoosterStorage>();
             All.Add(this);
+            FleetMenu.RefreshAvailability();
         }
 
         protected override void OnCleanUp()
         {
             All.Remove(this);
+            FleetMenu.RefreshAvailability();
             Parking.ForgetStation(this);
             Reservations.Clear();
             base.OnCleanUp();

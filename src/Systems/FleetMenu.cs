@@ -55,6 +55,13 @@ namespace RobotDockingStation
                 var created = root.AddComponent<FleetScreen>();
                 var info = new ManagementMenu.ManagementMenuToggleInfo(RdsLocalization.Get("fleet.menu.flydos", "Flydos"),
                     "OverviewUI_jobs_icon", null, global::Action.NumActions, RdsLocalization.Get("fleet.menu.manage_your_flydo_fleet", "Manage your Flydo fleet"));
+                info.getTooltipText = () => new List<Tuple<string, TextStyleSetting>>
+                {
+                    new Tuple<string, TextStyleSetting>(HasFleetAssets()
+                        ? RdsLocalization.Get("fleet.menu.manage_your_flydo_fleet", "Manage your Flydo fleet")
+                        : RdsLocalization.Get("fleet.menu.unavailable", "Build a Flydo Docking Station or create a Flydo to unlock fleet management."),
+                        ToolTipScreen.Instance.defaultTooltipBodyStyle)
+                };
                 var entry = new ManagementMenu.ScreenData { screen = created, toggleInfo = info, tabIdx = 8, cancelHandler = null };
                 int index = __0.FindIndex(x => x.hotKey == global::Action.ManageReport);
                 if (index < 0) index = __0.Count;
@@ -70,9 +77,40 @@ namespace RobotDockingStation
                 Debug.LogWarning("[RobotDockingStation] Fleet menu registration failed: " + error);
             }
         }
+        // The native menu builds the toggle after our registration prefix.
+        private static void Postfix(KIconToggleMenu __instance)
+        {
+            if (ReferenceEquals(__instance, owner)) RefreshAvailability();
+        }
+
+        internal static bool HasFleetAssets()
+        {
+            foreach (var dock in DockingStation.All)
+                if (dock != null) return true;
+            foreach (var robot in BoosterInstallation.Live)
+                if (robot != null && robot.Alive) return true;
+            return false;
+        }
+
+        internal static void RefreshAvailability()
+        {
+            if (!Ready) return;
+            bool available = HasFleetAssets();
+            if (!available && IsFleetActive) Close();
+            var toggle = data.toggleInfo.toggle;
+            toggle.interactable = available;
+            var visual = toggle.GetComponentInChildren<ImageToggleState>();
+            if (visual != null)
+            {
+                if (available) visual.SetActiveState(IsFleetActive);
+                else visual.SetDisabled();
+            }
+            toggle.soundPlayer.AcceptClickCondition = () => HasFleetAssets() || IsFleetActive;
+        }
+
         internal static void Open(BoosterInstallation robot)
         {
-            if (!Ready || robot == null) return;
+            if (!Ready || robot == null || !HasFleetAssets()) return;
             screen.SelectRobot(robot);
             if (!ReferenceEquals(ActiveField.GetValue(owner), data)) owner.ToggleScreen(data);
         }
@@ -133,6 +171,25 @@ namespace RobotDockingStation
         }
     }
 
+    // Native lifecycle and refresh boundaries, matching the research menu.
+    [HarmonyPatch(typeof(ManagementMenu), "OnSpawn")]
+    internal static class FleetMenuSpawnAvailability
+    {
+        private static void Postfix(ManagementMenu __instance)
+        {
+            if (__instance == ManagementMenu.Instance) FleetMenu.RefreshAvailability();
+        }
+    }
+
+    [HarmonyPatch(typeof(ManagementMenu), nameof(ManagementMenu.Refresh))]
+    internal static class FleetMenuNativeAvailability
+    {
+        private static void Postfix(ManagementMenu __instance)
+        {
+            if (__instance == ManagementMenu.Instance) FleetMenu.RefreshAvailability();
+        }
+    }
+
     [HarmonyPatch(typeof(ManagementMenu), nameof(ManagementMenu.IsFullscreenUIActive))]
     internal static class FleetFullscreenRegistration
     {
@@ -146,11 +203,18 @@ namespace RobotDockingStation
     [HarmonyPatch(typeof(ManagementMenu), nameof(ManagementMenu.ToggleScreen))]
     internal static class FleetToggleDiagnostic
     {
-        private static void Prefix(ManagementMenu.ScreenData screenData)
+        private static bool Prefix(ManagementMenu.ScreenData screenData)
         {
-            if (screenData != null && screenData.screen is FleetScreen)
-                if (GlobalOptions.Current.VerboseDiagnostics)
-                    Debug.Log("[RobotDockingStation] FleetMenu native ToggleScreen invoked");
+            if (screenData == null || !(screenData.screen is FleetScreen)) return true;
+            // Allow an already open screen to close even if the last asset vanished.
+            if (!FleetMenu.IsFleetActive && !FleetMenu.HasFleetAssets())
+            {
+                FleetMenu.RefreshAvailability();
+                return false;
+            }
+            if (GlobalOptions.Current.VerboseDiagnostics)
+                Debug.Log("[RobotDockingStation] FleetMenu native ToggleScreen invoked");
+            return true;
         }
     }
 
@@ -1094,7 +1158,7 @@ namespace RobotDockingStation
             if (shown < visibleCount)
             {
                 bool empty = mask == 0;
-                string tip = empty ? RdsLocalization.Get("fleet.row.no_rds_cartridge", "No RDS cartridge installed")
+                string tip = empty ? RdsLocalization.Get("fleet.row.no_rds_cartridge", "No FDS cartridge installed")
                     : RdsLocalization.Get("fleet.row.other_cartridge", "Other installed cartridge(s). Open the profile for details.");
                 RosterCartridgeIcon(parent,reserved - size * .5f - shown * step,size,
                     empty ? Assets.GetSprite("bionicUpgradeSlot") : null,tip,empty ? "—" : "+");
@@ -1893,7 +1957,7 @@ namespace RobotDockingStation
             }
             string detail = !valid ? RdsLocalization.Get("fleet.telemetry.speed_unavailable", "Speed unavailable.") :
                 RdsLocalization.Get("fleet.telemetry.configured_speed", "Configured speed: ") + configured.ToString("0.###", culture) + RdsLocalization.Get("fleet.telemetry.tiles_s", " tiles/s") +
-                "\n" + RdsLocalization.Get("fleet.telemetry.rds_mobility_bonus", "RDS mobility bonus: ") + FormatPercent(((robot.FlightMultiplier - 1f)*100f), "+0.#;-0.#;0", culture) +
+                "\n" + RdsLocalization.Get("fleet.telemetry.rds_mobility_bonus", "FDS mobility bonus: ") + FormatPercent(((robot.FlightMultiplier - 1f)*100f), "+0.#;-0.#;0", culture) +
                 "\n" + (moving ? RdsLocalization.Get("fleet.telemetry.transition_speed", "Transition speed: ") + speed.ToString("0.###", culture) + RdsLocalization.Get("fleet.telemetry.tiles_s", " tiles/s") +
                     "\n" + RdsLocalization.Get("fleet.telemetry.temporary_modifier", "Temporary modifier: ") + percent : RdsLocalization.Get("fleet.telemetry.no_active_movement_transition", "No active movement transition.")) +
                 "\n" + (robot.HasSkill(10) ? RdsLocalization.Get("fleet.telemetry.learned_aquatic_mobility", "Learned aquatic mobility: ") + FormatPercent((AquaticNavigation.SpeedFactor(robot) * 100f), "0.#", culture) : RdsLocalization.Get("fleet.telemetry.no_sealing_i", "No Sealing I.")) +
@@ -1921,7 +1985,7 @@ namespace RobotDockingStation
             }
             string detail = RdsLocalization.Get("fleet.telemetry.industrial_multiplier", "Industrial multiplier: ") + FormatPercent((robot.IndustrialWorkMultiplier * 100f), "0.#", culture) +
                 "\n" + RdsLocalization.Get("fleet.telemetry.aquatic_factor", "Aquatic factor: ") + FormatPercent((factor * 100f), "0.#", culture) +
-                "\n" + (active ? RdsLocalization.Get("fleet.telemetry.expected_rds_multiplier", "Expected RDS multiplier: ") : RdsLocalization.Get("fleet.telemetry.base_multiplier_not_actively_applied", "Base multiplier (not actively applied): ")) + FormatPercent((multiplier * 100f), "0.#", culture) +
+                "\n" + (active ? RdsLocalization.Get("fleet.telemetry.expected_rds_multiplier", "Expected FDS multiplier: ") : RdsLocalization.Get("fleet.telemetry.base_multiplier_not_actively_applied", "Base multiplier (not actively applied): ")) + FormatPercent((multiplier * 100f), "0.#", culture) +
                 "\n" + RdsLocalization.Get("fleet.telemetry.not_measured_progress_see_realdt_and_workdt", "Not measured progress; see realDt and workDt in the Industrial work log.");
             if (workTip != null && detail != lastWorkTip) { workTip.SetSimpleTooltip(detail); lastWorkTip = detail; }
         }

@@ -617,6 +617,7 @@ namespace RobotDockingStation
             }
             identity = GetComponent<KPrefabID>();
             Live.Add(this);
+            FleetMenu.RefreshAvailability();
             foreach (var storage in GetComponents<Storage>())
                 if (storage.storageID == SlotId) { slot = storage; break; }
             RefreshSlotCapacity();
@@ -764,7 +765,7 @@ namespace RobotDockingStation
             }
             float before = industrialCarry.GetTotalValue();
             industrialCarryBonus = new AttributeModifier(industrialCarry.Id, extra,
-                RdsLocalization.Get("service.robot.rds_hardware", "RDS hardware"), true);
+                RdsLocalization.Get("service.robot.rds_hardware", "FDS hardware"), true);
             industrialCarry.Add(industrialCarryBonus);
             if (GlobalOptions.Current.VerboseDiagnostics)
                 Debug.Log("[RobotDockingStation] Industrial cargo robot=" + gameObject.GetInstanceID() +
@@ -1182,6 +1183,7 @@ namespace RobotDockingStation
         {
             Parking.RemovePendingMaintenance(this);
             dead = true;
+            FleetMenu.RefreshAvailability();
             skillResetRequested = false;
             resetNavigationDock = null;
             AquaticNavigation.CancelPending(GetComponent<Navigator>());
@@ -1348,6 +1350,7 @@ namespace RobotDockingStation
             ClearFlightSpeed();
             ClearIndustrialCargo();
             Live.Remove(this);
+            FleetMenu.RefreshAvailability();
             if (slot != null) slot.OnStorageChange -= OnBoosterStorageChanged;
             DiggingBoosters.Forget(identity);
             // Do not eject here: cleanup is also used during save unload.

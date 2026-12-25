@@ -52,6 +52,7 @@ namespace RobotDockingStation
             base.OnSpawn();
             SessionRegistry.PruneAtSaveSpawn();
             Current = this;
+            FleetMenu.RefreshAvailability();
             LifecycleProbe.SaveSpawn();
             // Existing save lifecycle: locale may be implicit English at this point.
             RdsLocalization.Report();

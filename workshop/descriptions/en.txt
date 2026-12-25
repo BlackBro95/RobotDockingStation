@@ -1,0 +1,20 @@
+[h1]Flydo Docking Station (FDS)[/h1]
+[b]Park. Recharge. Maintain. Upgrade. Rescue.[/b]
+Formerly Robot Docking Station (RDS). Give your Flydos a home in Oxygen Not Included.
+[h2]What's new in 1.0.3[/h2]
+[list]
+[*]New name and promotional artwork.
+[*]The fleet management button stays disabled until a completed dock or a living Flydo exists on any asteroid. Existing saves and internal IDs are preserved.
+[/list]
+[h2]Features[/h2]
+[list]
+[*]ECO parking: idle Flydos return to a dock, suspend battery drain and recharge compatible batteries at powered docks.
+[*]Configurable parking, charging, battery reserves and automatic assistance; three additional rechargeable battery models.
+[*]Fleet profiles, camera following, sorting, collective commands and automatic pause in the fleet menu.
+[*]Technical maintenance: repair, cartridges, skill reset and dismantling by qualified duplicants.
+[*]23 levels and 23 skills: industrial work, mobility, energy efficiency, aquatic operations and emergency rescue.
+[/list]
+[b]Requires The Bionic Booster Pack.[/b] Minimum build 766861. No other Flydo mod required. Compatibility with overlapping mods is not guaranteed. Back up your saves.
+
+[b]DOUGLASDFS[/b] • PLib 4.26.0 (Peter Han, MIT)
+[url=https://github.com/BlackBro95/RobotDockingStation]GitHub / Source / Translation[/url]

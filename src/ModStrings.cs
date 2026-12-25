@@ -11,8 +11,8 @@ namespace RobotDockingStation
             Strings.Add(status + "NAME", RdsLocalization.Get("dock.reserve.name", "Battery reserve"));
             Strings.Add(status + "TOOLTIP", RdsLocalization.Get("dock.reserve.tooltip", "Physical inventory of fully charged batteries."));
             const string key = "STRINGS.BUILDINGS.PREFABS.ROBOTDOCKINGSTATION.";
-            Strings.Add(key + "NAME", RdsLocalization.Get("dock.name", "Robot Docking Station"));
-            Strings.Add(key + "DESC", RdsLocalization.Get("dock.description", "A collective parking station for robots."));
+            Strings.Add(key + "NAME", RdsLocalization.Get("dock.name", "Flydo Docking Station"));
+            Strings.Add(key + "DESC", RdsLocalization.Get("dock.description", "A shared docking station for Flydos."));
             Strings.Add(key + "EFFECT", RdsLocalization.Get("dock.effect", "Idle Flydos return here when space is available. Parked Flydos suspend battery consumption. Connected docks slowly recharge rechargeable batteries up to the configured charge limit (100% by default)."));
         }
     }

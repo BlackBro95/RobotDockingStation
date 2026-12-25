@@ -47,7 +47,7 @@ namespace RobotDockingStation
                 // Add only the difference from the native trait. Preserve any
                 // unrelated modifiers, including those from optional mods.
                 var modifier = new AttributeModifier(amount.maxAttribute.Id, extra,
-                    RdsLocalization.Get("battery.meter.active_capacity", "RDS active battery capacity"));
+                    RdsLocalization.Get("battery.meter.active_capacity", "FDS active battery capacity"));
                 amount.maxAttribute.Add(modifier);
                 Adjustments.Add(amount, new Adjustment { Modifier = modifier, Extra = extra });
             }

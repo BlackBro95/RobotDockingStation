@@ -1,0 +1,20 @@
+[h1]Flydo Docking Station (FDS)[/h1]
+[b]Estacione. Recarregue. Faça manutenções. Aprimore. Resgate.[/b]
+Anteriormente Robot Docking Station (RDS). Dê aos seus Corvoados um lugar para chamar de lar.
+[h2]Novidades da 1.0.3[/h2]
+[list]
+[*]Novo nome e materiais de apresentação.
+[*]O botão de gerenciamento fica desabilitado até existir uma doca concluída ou um Corvoado vivo em qualquer asteroide. Saves e identificadores internos preservados.
+[/list]
+[h2]Recursos[/h2]
+[list]
+[*]Estacionamento ECO: robôs ociosos retornam à doca, suspendem o consumo e recarregam baterias compatíveis em docas energizadas.
+[*]Vagas, recarga, reservas de baterias e assistência automática configuráveis; três modelos adicionais de baterias recarregáveis.
+[*]Perfis, acompanhamento por câmera, ordenação, comandos coletivos e pausa automática no gerenciamento.
+[*]Manutenção técnica: reparos, cartuchos, redefinição de habilidades e desmontagem por duplicantes qualificados.
+[*]23 níveis e 23 habilidades: trabalho industrial, mobilidade, eficiência energética, operações aquáticas e resgate.
+[/list]
+[b]Requer The Bionic Booster Pack.[/b] Build mínima 766861. Não depende de outros mods de Corvoados. Compatibilidade com mods de funções sobrepostas não garantida. Faça backup dos saves.
+
+[b]DOUGLASDFS[/b] • PLib 4.26.0 (Peter Han, MIT)
+[url=https://github.com/BlackBro95/RobotDockingStation]GitHub / Source / Translation[/url]

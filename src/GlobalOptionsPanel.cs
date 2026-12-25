@@ -10,7 +10,7 @@ namespace RobotDockingStation
     // One entry owns all controls so dependent limits are updated in the same dialog.
     public sealed class GlobalOptionsPanel : IOptionsEntry
     {
-        public string Title => RdsLocalization.Get("dock.name", "Robot Docking Station");
+        public string Title => RdsLocalization.Get("dock.name", "Flydo Docking Station");
         public string Tooltip => "";
         public string Category => "";
         public string Format => "";
@@ -38,9 +38,9 @@ namespace RobotDockingStation
         {
             numberCulture = RdsLocalization.NumberCulture();
             var panel = new PPanel("DockSettings") { Spacing = 7, Alignment = TextAnchor.MiddleCenter };
-            AddButtonRow(panel, RdsLocalization.Get("options.rds_language", "RDS language"), "Português (Brasil)",
+            AddButtonRow(panel, RdsLocalization.Get("options.rds_language", "FDS language"), "Português (Brasil)",
                 () => language = RdsLocalization.NextPreference(language), label => languageLabel = label);
-            panel.AddChild(new PLabel { Text = RdsLocalization.Get("options.rds_only_click_to_change_language_save_and", "RDS only. Click to change language.\nSave and restart to apply."), DynamicSize = true });
+            panel.AddChild(new PLabel { Text = RdsLocalization.Get("options.rds_only_click_to_change_language_save_and", "FDS only. Click to change language.\nSave and restart to apply."), DynamicSize = true });
             AddControl(panel, 0, RdsLocalization.Get("options.eco_parking_slots_per_dock", "ECO parking slots per dock"),
                 RdsLocalization.Get("options.eco_slots_share_charging_power_the_maintenance_bay", "ECO slots share charging power.\nThe maintenance bay is independent.\nMore ECO slots = slower charging per robot."));
             AddControl(panel, 1, RdsLocalization.Get("options.total_electrical_consumption_w", "Total electrical consumption (W)"),

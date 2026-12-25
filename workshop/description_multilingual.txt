@@ -1,0 +1,92 @@
+[h1]Flydo Docking Station (FDS)[/h1]
+[b]Park. Recharge. Maintain. Upgrade. Rescue.[/b]
+Formerly Robot Docking Station (RDS). Give your Flydos a home in Oxygen Not Included.
+[h2]What's new in 1.0.3[/h2]
+[list]
+[*]New name and promotional artwork.
+[*]The fleet management button stays disabled until a completed dock or a living Flydo exists on any asteroid. Existing saves and internal IDs are preserved.
+[/list]
+[h2]Features[/h2]
+[list]
+[*]ECO parking: idle Flydos return to a dock, suspend battery drain and recharge compatible batteries at powered docks.
+[*]Configurable parking, charging, battery reserves and automatic assistance; three additional rechargeable battery models.
+[*]Fleet profiles, camera following, sorting, collective commands and automatic pause in the fleet menu.
+[*]Technical maintenance: repair, cartridges, skill reset and dismantling by qualified duplicants.
+[*]23 levels and 23 skills: industrial work, mobility, energy efficiency, aquatic operations and emergency rescue.
+[/list]
+[b]Requires The Bionic Booster Pack.[/b] Minimum build 766861. No other Flydo mod required. Compatibility with overlapping mods is not guaranteed. Back up your saves.
+
+[h1]Flydo Docking Station (FDS)[/h1]
+[b]Estacione. Recarregue. Faça manutenções. Aprimore. Resgate.[/b]
+Anteriormente Robot Docking Station (RDS). Dê aos seus Corvoados um lugar para chamar de lar.
+[h2]Novidades da 1.0.3[/h2]
+[list]
+[*]Novo nome e materiais de apresentação.
+[*]O botão de gerenciamento fica desabilitado até existir uma doca concluída ou um Corvoado vivo em qualquer asteroide. Saves e identificadores internos preservados.
+[/list]
+[h2]Recursos[/h2]
+[list]
+[*]Estacionamento ECO: robôs ociosos retornam à doca, suspendem o consumo e recarregam baterias compatíveis em docas energizadas.
+[*]Vagas, recarga, reservas de baterias e assistência automática configuráveis; três modelos adicionais de baterias recarregáveis.
+[*]Perfis, acompanhamento por câmera, ordenação, comandos coletivos e pausa automática no gerenciamento.
+[*]Manutenção técnica: reparos, cartuchos, redefinição de habilidades e desmontagem por duplicantes qualificados.
+[*]23 níveis e 23 habilidades: trabalho industrial, mobilidade, eficiência energética, operações aquáticas e resgate.
+[/list]
+[b]Requer The Bionic Booster Pack.[/b] Build mínima 766861. Não depende de outros mods de Corvoados. Compatibilidade com mods de funções sobrepostas não garantida. Faça backup dos saves.
+
+[h1]Flydo Docking Station (FDS)[/h1]
+[b]Парковка. Зарядка. Обслуживание. Улучшения. Спасение.[/b]
+Ранее Robot Docking Station (RDS). Создайте дом для Флайдо в Oxygen Not Included.
+[h2]Новое в 1.0.3[/h2]
+[list]
+[*]Новое название и оформление.
+[*]Кнопка управления парком недоступна, пока на любом астероиде не появится построенная станция или живой Флайдо. Сохранения и внутренние идентификаторы сохранены.
+[/list]
+[h2]Возможности[/h2]
+[list]
+[*]ЭКО-парковка: свободные Флайдо возвращаются на станцию, приостанавливают расход батареи и заряжают совместимые батареи при наличии питания.
+[*]Настраиваемые места, зарядка, запасы батарей и автоматическая помощь; три дополнительные модели аккумуляторов.
+[*]Профили, слежение камерой, сортировка, групповые команды и автоматическая пауза.
+[*]Ремонт, картриджи, сброс навыков и разборка квалифицированными дубликантами.
+[*]23 уровня и 23 навыка: промышленность, мобильность, энергоэффективность, работа под водой и спасение.
+[/list]
+[b]Требуется The Bionic Booster Pack.[/b] Минимальная сборка 766861. Другие моды Флайдо не требуются. Совместимость с модами с похожими функциями не гарантируется. Создайте резервную копию сохранений.
+
+[h1]Flydo Docking Station (FDS)[/h1]
+[b]주차. 충전. 정비. 업그레이드. 구조.[/b]
+기존 Robot Docking Station (RDS)의 새 이름입니다. Oxygen Not Included에서 플라이도에게 돌아갈 곳을 마련하세요.
+[h2]1.0.3 변경 사항[/h2]
+[list]
+[*]새 이름과 홍보 이미지.
+[*]어느 소행성에든 완성된 도킹 스테이션 또는 살아 있는 플라이도가 있어야 함대 관리 버튼이 활성화됩니다. 기존 저장 파일과 내부 ID를 유지합니다.
+[/list]
+[h2]주요 기능[/h2]
+[list]
+[*]ECO 주차: 유휴 플라이도가 복귀하고 배터리 소모를 중단하며 전력이 공급되는 도크에서 호환 배터리를 충전합니다.
+[*]주차 공간, 충전, 배터리 비축 및 자동 지원 설정; 추가 충전식 배터리 3종.
+[*]개별 프로필, 카메라 추적, 정렬, 일괄 명령 및 자동 일시 정지.
+[*]자격을 갖춘 복제체가 수리, 카트리지 작업, 기술 초기화 및 해체를 수행합니다.
+[*]23레벨과 23개 기술: 산업 작업, 이동성, 에너지 효율, 수중 작업 및 구조.
+[/list]
+[b]The Bionic Booster Pack 필요.[/b] 최소 빌드 766861. 다른 플라이도 모드는 필요하지 않습니다. 기능이 겹치는 모드와의 호환성은 보장되지 않습니다. 저장 파일을 백업하세요.
+
+[h1]Flydo Docking Station (FDS)[/h1]
+[b]停靠、充电、维护、升级、救援。[/b]
+原名 Robot Docking Station (RDS)。为《缺氧》中的飞寻机提供一个家。
+[h2]1.0.3 更新内容[/h2]
+[list]
+[*]全新名称和宣传素材。
+[*]任意小行星上至少有一座已建成的停靠站或一台存活的飞寻机时，才启用编队管理按钮。保留现有存档和内部标识符。
+[/list]
+[h2]主要功能[/h2]
+[list]
+[*]ECO 停靠：空闲飞寻机自动返回，暂停电池消耗，并在通电的停靠站为兼容电池充电。
+[*]可配置停车位、充电、电池储备和自动援助；新增三种可充电电池。
+[*]个体档案、镜头跟随、排序、批量指令和自动暂停。
+[*]由合格复制人执行维修、模块操作、技能重置和拆解。
+[*]23 个等级与 23 项技能：工业作业、移动能力、能源效率、水下作业和紧急救援。
+[/list]
+[b]需要 The Bionic Booster Pack DLC。[/b] 最低版本 766861。无需其他飞寻机模组。不保证与功能重叠的模组兼容。请备份存档。
+
+[b]DOUGLASDFS[/b] • PLib 4.26.0 (Peter Han, MIT)
+[url=https://github.com/BlackBro95/RobotDockingStation]GitHub / Source / Translation[/url]

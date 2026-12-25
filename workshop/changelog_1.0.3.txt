@@ -1,0 +1,1 @@
+v1.0.3 - Renamed to Flydo Docking Station (FDS), refreshed promotional artwork and localized names, and disabled fleet management until a completed dock or living Flydo exists. Existing internal IDs preserved.

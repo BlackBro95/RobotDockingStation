@@ -1,0 +1,20 @@
+[h1]Flydo Docking Station (FDS)[/h1]
+[b]停靠、充电、维护、升级、救援。[/b]
+原名 Robot Docking Station (RDS)。为《缺氧》中的飞寻机提供一个家。
+[h2]1.0.3 更新内容[/h2]
+[list]
+[*]全新名称和宣传素材。
+[*]任意小行星上至少有一座已建成的停靠站或一台存活的飞寻机时，才启用编队管理按钮。保留现有存档和内部标识符。
+[/list]
+[h2]主要功能[/h2]
+[list]
+[*]ECO 停靠：空闲飞寻机自动返回，暂停电池消耗，并在通电的停靠站为兼容电池充电。
+[*]可配置停车位、充电、电池储备和自动援助；新增三种可充电电池。
+[*]个体档案、镜头跟随、排序、批量指令和自动暂停。
+[*]由合格复制人执行维修、模块操作、技能重置和拆解。
+[*]23 个等级与 23 项技能：工业作业、移动能力、能源效率、水下作业和紧急救援。
+[/list]
+[b]需要 The Bionic Booster Pack DLC。[/b] 最低版本 766861。无需其他飞寻机模组。不保证与功能重叠的模组兼容。请备份存档。
+
+[b]DOUGLASDFS[/b] • PLib 4.26.0 (Peter Han, MIT)
+[url=https://github.com/BlackBro95/RobotDockingStation]GitHub / Source / Translation[/url]

@@ -14,7 +14,7 @@ namespace RobotDockingStation
             new POptions().RegisterOptions(this, typeof(GlobalOptions));
             RdsLocalization.Initialize();
             GlobalOptions.Load();
-            UnityEngine.Debug.Log("[RobotDockingStation] RDSStartup version=1.0.2" +
+            UnityEngine.Debug.Log("[RobotDockingStation] RDSStartup version=1.0.3" +
                 " verbose=" + GlobalOptions.Current.VerboseDiagnostics +
                 " performance=" + GlobalOptions.Current.PerformanceDiagnostics +
                 " debugInstant=" + GlobalOptions.Current.DebugInstant);

@@ -59,7 +59,7 @@ def main():
     assert re.search(r'if \(string.IsNullOrWhiteSpace\(gameLocale\)\)\s*return saveActive \? English : Auto;\s*return NormalizePreference\(gameLocale\);',resolver)
     assert 'NativeLocale(raw, GlobalBatteryPolicy.Current != null)' in resolver
     assert 'native != Auto && native == Resolve(GlobalOptions.Current.Language, raw)' in resolver
-    assert re.search(r'Current = this;\s*//[^\n]*\n\s*RdsLocalization.Report\(\);',policy)
+    assert re.search(r'Current = this;\s*FleetMenu.RefreshAvailability\(\);\s*LifecycleProbe.SaveSpawn\(\);\s*//[^\n]*\n\s*RdsLocalization.Report\(\);',policy)
     assert 'if (Current == this) Current = null;' in policy
     assert 'STRINGS.DUPLICANTS.CHORES.REPAIR.NAME' in resolver
     print('PASS native locale guard, save lifecycle and repair label (source only).')
